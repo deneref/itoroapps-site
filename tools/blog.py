@@ -2,12 +2,16 @@
 """blog/*.md -> docs/blog/<slug>/index.html + docs/blog/index.html (style: docs/blog/blog.css).
 
 Run: python3 -I tools/blog.py      then  tools/og.sh  (cover images for link previews)
-After building, add new URLs to docs/sitemap.xml and docs/llms.txt by hand.
+Only files with "status: опубликовано…" are built; drafts ("на одобрение") stay in blog/ untouched.
+The build stops if a published article links to /blog/<slug>/ that is not published.
+It rewrites the blog lines of docs/sitemap.xml and docs/blog/feed.xml; add new URLs to docs/llms.txt by hand.
+Other frontmatter keys (istochniki, flagi, zhanr, ploshchadka…) are ignored: the texts session's fact-check trail.
 
 Frontmatter (between ---), Russian keys as in teksty/:
   zagolovok   title (H1)                 opisanie  meta description and the line under the H1
   data        YYYY-MM-DD, or "при выкладке" = the build day (owner 30.11: the date is the day it goes live)
-  izmeneno    optional, date of the last change
+  izmeneno    optional, date of the last real change (sitemap lastmod, "Updated" line); never bump without a text change
+  status      "на одобрение" (draft, not built) → "опубликовано" (built); text after the word is a free note
   tema        kicker, e.g. "Grammar · Spain"
   prilozhenie Verbisto | léxito          (the app block inside the text)
   oblozhka    cover word; the part after | is coloured: "vosotr|os"
@@ -311,7 +315,14 @@ if __name__ == "__main__":
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("data", "")):
             meta["data"] = date.today().isoformat()
         words = len(re.findall(r"\w+", md.split("## Sources")[0]))
+        if not meta.get("status", "").startswith("опубликовано"):
+            print(f"draft, skipped: {path.name}")
+            continue
         posts.append(dict(slug=path.stem, meta=meta, md=md, mins=max(1, round(words / 220))))
+    live = {p["slug"] for p in posts}
+    bad = [(p["slug"], s) for p in posts for s in re.findall(r"(?:itoroapps\.com)?/blog/([a-z0-9-]+)/", p["md"]) if s not in live]
+    if bad:
+        raise SystemExit("links to articles that are not published: " + ", ".join(f"{a} → {b}" for a, b in bad))
     posts.sort(key=lambda p: p["meta"]["data"], reverse=True)
     for p in posts:
         article(p, posts)

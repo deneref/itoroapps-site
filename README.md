@@ -35,12 +35,31 @@ Search engines (owner 24.11.2026: one setup for both apps)
 Local preview: `python3 -m http.server 8766 --bind 127.0.0.1 --directory docs`.
 
 Verbisto
-- `docs/verbisto/` is generated — never edit by hand. Source and build: repo `cerstys/verb`, `python3 -I design/instrumenty/sobrat.py`
+- `docs/verbisto/` is generated, BUT since 30.11.2026 the live pages are ahead of the source (texts 535ea9c, site menu, lowercase header,
+  no RU/EN switch, ?ct= pass-through were edited here by hand): do not run `sobrat.py` until `cerstys/verb` design/ catches up, or it will undo them.
+  Usually generated — Source and build: repo `cerstys/verb`, `python3 -I design/instrumenty/sobrat.py`
   (writes this folder from the accepted design; images → WebP, font subset, SEO, sitemap, llms.txt, IndexNow key).
 - Old `verbisto.itoroapps.com/*.html` pages are redirect stubs in `cerstys/verb` — keep them (App Store metadata links).
 
-Blog release (owner 30.11.2026: the blog goes live together with the first approved batch of articles)
-1. Each article's `data:` stays `при выкладке` until release; build on the release day: `python3 -I tools/blog.py && tools/og.sh` (dates = that day).
-2. Add each article URL to `docs/llms.txt` (sitemap and RSS are built); commit to main; wait for Pages build.
-3. IndexNow: /blog/, /about/, every article; GSC (resource https://itoroapps.com/): resubmit sitemap.xml, inspect /blog/ and each article → «Запросить индексирование».
-4. Check the link preview (og.jpg) by pasting an article URL into Threads before posting.
+Blog: how an article gets to the site (agreed 30.11.2026 by the texts session and the landing session; owner: «ок»)
+- One copy of each article: `blog/<slug>.md` in this repo. The texts session writes and edits the text there and touches only `blog/<slug>.md`;
+  the landing session builds, commits and pushes. Nobody keeps a second copy elsewhere.
+- Fields. Texts: `zagolovok`, `opisanie`, body, `## Sources`, `status`, `data`, `izmeneno`. Landing (texts may fill them too): `tema`,
+  `prilozhenie`, `oblozhka`, `oblozhka_podpis`, `oblozhka_karta`. Fact-check fields (`istochniki`, `flagi`, `zhanr`, `ploshchadka`) are
+  kept in the file and never shown. Full list and markup: the docstring at the top of `tools/blog.py`.
+- `status: на одобрение` = draft: it may sit in `blog/` and is not built. `status: опубликовано` = built. A published article may link only
+  to published ones (`/blog/<slug>/`); the build stops otherwise.
+- Uncommitted drafts in a shared working copy: on the texts session's line «положила <slug>» the landing session commits that file to main
+  right away. Before any `git checkout` here run `git status -- blog/`; uncommitted files there belong to the texts session — ask it first.
+
+Publishing an article
+1. Texts: put `blog/<slug>.md` with `status: на одобрение`, send the landing session «положила <slug>».
+2. Landing: commit it; set `status` locally to try a build, look at desktop and phone, show the owner a frame; do not push.
+3. Owner says «выкладывай» (to either session). Texts: `status: опубликовано`, `data: YYYY-MM-DD` (the release day).
+4. Landing: `python3 -I tools/blog.py && tools/og.sh` (og needs the local server 127.0.0.1:8766 on docs/); add the URL to `docs/llms.txt`;
+   commit, push; wait for Pages; IndexNow (/blog/ + the article); GSC: «Запросить индексирование» for the article and /blog/;
+   mark «вышла» in the release schedule and send texts the URL for Threads (`?utm_source=threads`).
+5. A Threads post with the link goes out only after «вышла».
+Shared files (folder `~/Library/Application Support/Claude/side-session-notes/local_f6b2232e-ca44-4d05-a946-56e6db9c95c3/`):
+`blog-grafik.md` — release schedule (texts keep it, landing marks «вышла»); `fakty-prilozheniy.md` — what is true about léxito and
+Verbisto (both read it; changed only on the owner's word).
