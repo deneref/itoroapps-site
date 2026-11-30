@@ -175,3 +175,4 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 h1{text-wrap:balance}
 footer a{white-space:nowrap}
 .nw{white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

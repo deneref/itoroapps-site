@@ -146,6 +146,7 @@ def page(title, desc, url, kind, body, extra=""):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="itoroapps blog" href="/blog/feed.xml">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="itoroapps">
 <meta property="og:title" content="{html.escape(title)}">
@@ -268,10 +269,30 @@ def index(posts):
   <h1>Spanish as Spain speaks it.</h1>
   <p class="dek">{html.escape(desc)}</p>
 </header>
-<section class="next list"><div class="cards">{cards}</div></section>"""
+<section class="next list"><h2 class="vh">Articles</h2><div class="cards">{cards}</div></section>"""
+    blog = {"@context": "https://schema.org", "@type": "Blog", "@id": f"{url}#blog", "name": "itoroapps blog", "url": url,
+            "description": desc, "inLanguage": "en", "publisher": {"@id": f"{SITE}/#org"},
+            "blogPost": [{"@type": "BlogPosting", "headline": p["meta"]["zagolovok"], "url": f"{url}{p['slug']}/",
+                          "datePublished": p["meta"]["data"]} for p in posts]}
+    feed(posts, desc)
+    crumbs = [crumbs, blog]
     (OUT / "index.html").write_text(page("Spain Spanish blog · itoroapps", desc, url, "website", body,
         f'<meta property="og:image" content="{SITE}/blog/{posts[0]["slug"]}/og.jpg">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n' + ld(crumbs)), encoding="utf-8")
+        '<meta name="twitter:card" content="summary_large_image">\n' + "".join(ld(x) for x in crumbs)), encoding="utf-8")
+
+def feed(posts, desc):
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    def d(x): return format_datetime(datetime.fromisoformat(x).replace(hour=9, tzinfo=timezone.utc))
+    items = "".join(
+        f"<item><title>{html.escape(p['meta']['zagolovok'])}</title><link>{SITE}/blog/{p['slug']}/</link>"
+        f"<guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{d(p['meta']['data'])}</pubDate>"
+        f"<description>{html.escape(p['meta']['opisanie'])}</description></item>\n" for p in posts)
+    (OUT / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
+        f"<title>itoroapps blog</title><link>{SITE}/blog/</link><description>{html.escape(desc)}</description><language>en</language>\n"
+        f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n' + items + "</channel></rss>\n",
+        encoding="utf-8")
 
 if __name__ == "__main__":
     posts = []
