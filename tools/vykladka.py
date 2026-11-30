@@ -193,7 +193,7 @@ def proverka(slugs):
             raise Stop(f"{slug}: {bad}")
         pv = draft.with_suffix(".proveno")
         old = pv.read_text(encoding="utf-8").split("\n") if pv.exists() else []
-        if meta.get("status", "").startswith("одобрено") and len(old) > 2 and old[2] != text_hash(text):
+        if meta.get("status", "").startswith("одобрено") and len(old) > 2 and old[2] and old[2] != text_hash(text):
             log(f"proverka {slug}: одобренный текст изменился с прошлой проверки — владелец этой версии не видел")
         with Worktree() as wt:
             for d in DRAFTS.glob("*.md"):       # every draft as published: links between drafts pass; the real day checks again
