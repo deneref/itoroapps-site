@@ -63,3 +63,22 @@ footer.site a { color: var(--muted); }
 .apps { list-style: none; padding: 0; }
 .apps li { border-top: 1px solid var(--line); padding: 1rem 0; }
 .apps a.name { font-weight: 600; font-size: 1.1rem; }
+/* blog (tools/blog.py) */
+.crumbs { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; }
+.crumbs a { color: var(--muted); }
+.post h2 { font-size: 1.3rem; line-height: 1.3; }
+a.app { font-weight: 600; }
+.table { overflow-x: auto; margin: 0 0 1.25rem; }
+.table table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+.table th, .table td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line); }
+.table thead th { color: var(--muted); font-weight: 600; }
+.table tbody th { font-weight: 600; }
+@media (max-width: 30rem) { .table table { font-size: 0.88rem; } .table th, .table td { padding-right: 0.5rem; } }
+.appcard { background: var(--panel); border-radius: 12px; padding: 1rem 1.25rem; margin: 2.5rem 0 0; }
+.appcard > p { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.88rem; }
+.appcard ul { list-style: none; padding: 0; margin: 0; }
+.appcard li { margin: 0.5rem 0 0; }
+.appcard .name { font-weight: 600; margin-right: 0.4rem; }
+.sources { font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+.posts p { margin: 0.25rem 0; }
+.posts time { color: var(--muted); font-size: 0.88rem; }

@@ -29,6 +29,13 @@ Verbisto is an iPhone app for practising Spanish verb conjugation (Spanish from 
 - [itoroapps](https://itoroapps.com/): both apps
 - [léxito](https://itoroapps.com/lexito/): what the app does, price and FAQ
 - [Verbisto](https://itoroapps.com/verbisto/): what the app does, how a mistake is broken down, plans and FAQ
+- [About](https://itoroapps.com/about/): who we are and how the blog is written
+
+## Blog
+
+Articles on Spain Spanish with sources listed at the end of each.
+
+- [Is vosotros used in Latin America?](https://itoroapps.com/blog/is-vosotros-used-in-latin-america/): no; ustedes is the only plural you in the Americas, the Canary Islands and western Andalusia; vosotros forms in six tenses
 
 ## Optional
 

@@ -12,6 +12,8 @@ No scripts, cookies, analytics or external requests — so no cookie banner.
 | `/lexito/terms/` | `docs/lexito/terms/index.html` | paywall, store description |
 | `/verbisto/` (EN), `/verbisto/ru/` | `docs/verbisto/index.html`, `docs/verbisto/ru/index.html` | Verbisto: App Store Marketing URL |
 | `/verbisto/[ru/]privacy/`, `/verbisto/[ru/]support/` | `docs/verbisto/…/index.html` | Verbisto: App Store Privacy / Support URL |
+| `/blog/`, `/blog/<slug>/` | built by `python3 -I tools/blog.py` from `blog/*.md` (do not edit the HTML) | blog; add each new URL to `docs/sitemap.xml` and `docs/llms.txt` |
+| `/about/` | `docs/about/index.html` | who we are, how the blog is written |
 | `/legal/` | `docs/legal/index.html` | footer of every page (LSSI art. 10) |
 | `/meticulo/…` | redirect pages (`meta refresh` + `canonical`) | builds 1.0–1.0.3 open these forever — never delete |
 
