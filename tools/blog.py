@@ -102,13 +102,13 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 def link_apps(h, slug, used):
-    """First mention of each app in running text becomes a store link."""
+    """First mention of each app in running text links to its page; the page passes ct on to the App Store."""
     for name in APPS:
         if name in used:
             continue
         m = re.search(rf"(?<![\w/>\"-]){re.escape(name)}(?![\w<-])", h)
         if m and h.count("<a ", 0, m.start()) == h.count("</a>", 0, m.start()):
-            h = h[:m.start()] + f'<a href="{store(name, slug)}">{name}</a>' + h[m.end():]
+            h = h[:m.start()] + f'<a href="/{APPS[name]["key"]}/?ct=blog-{slug}">{name}</a>' + h[m.end():]
             used.add(name)
     return h
 
