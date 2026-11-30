@@ -41,25 +41,27 @@ Verbisto
   (writes this folder from the accepted design; images → WebP, font subset, SEO, sitemap, llms.txt, IndexNow key).
 - Old `verbisto.itoroapps.com/*.html` pages are redirect stubs in `cerstys/verb` — keep them (App Store metadata links).
 
-Blog: how an article gets to the site (agreed 30.11.2026 by the texts session and the landing session; owner: «ок»)
-- One copy of each article: `blog/<slug>.md` in this repo. The texts session writes and edits the text there and touches only `blog/<slug>.md`;
-  the landing session builds, commits and pushes. Nobody keeps a second copy elsewhere.
+Blog: how an article gets to the site (owner 30.11.2026)
+- The repo is public, so drafts never enter git: they live in `blog/chernoviki/<slug>.md` on this Mac only
+  (excluded in `.git/info/exclude` and `.gitignore`). Published articles are `blog/<slug>.md` in git.
 - Fields. Texts: `zagolovok`, `opisanie`, body, `## Sources`, `status`, `data`, `izmeneno`. Landing (texts may fill them too): `tema`,
-  `prilozhenie`, `oblozhka`, `oblozhka_podpis`, `oblozhka_karta`. Fact-check fields (`istochniki`, `flagi`, `zhanr`, `ploshchadka`) are
-  kept in the file and never shown. Full list and markup: the docstring at the top of `tools/blog.py`.
-- `status: на одобрение` = draft: it may sit in `blog/` and is not built. `status: опубликовано` = built. A published article may link only
-  to published ones (`/blog/<slug>/`); the build stops otherwise.
-- Uncommitted drafts in a shared working copy: on the texts session's line «положила <slug>» the landing session commits that file to main
-  right away. Before any `git checkout` here run `git status -- blog/`; uncommitted files there belong to the texts session — ask it first.
+  `prilozhenie`, `oblozhka`, `oblozhka_podpis`, `oblozhka_karta`. Fact-check fields (`istochniki`, `flagi`, `zhanr`, `ploshchadka`) stay in
+  the file and are never shown. Full list and markup: the docstring of `tools/blog.py`.
+- Status: `на одобрение` (draft) → `одобрено` + `data: YYYY-MM-DD` (owner approved, release day set) → `опубликовано` (set by the script
+  on the day; never set it by hand in a draft). A published article may link only to published ones; the build stops otherwise.
 
-Publishing an article
-1. Texts: put `blog/<slug>.md` with `status: на одобрение`, send the landing session «положила <slug>».
-2. Landing: commit it; set `status` locally to try a build, look at desktop and phone, show the owner a frame; do not push.
-3. Owner says «выкладывай» (to either session). Texts: `status: опубликовано`, `data: YYYY-MM-DD` (the release day).
-4. Landing: `python3 -I tools/blog.py && tools/og.sh` (og needs the local server 127.0.0.1:8766 on docs/); add the URL to `docs/llms.txt`;
-   commit, push; wait for Pages; IndexNow (/blog/ + the article); GSC: «Запросить индексирование» for the article and /blog/;
-   mark «вышла» in the release schedule and send texts the URL for Threads (`?utm_source=threads`).
-5. A Threads post with the link goes out only after «вышла».
+Publishing (tools/vykladka.py — read its docstring)
+1. Texts put `blog/chernoviki/<slug>.md` (`на одобрение`) and tell landing.
+2. Landing: `python3 -I tools/vykladka.py proverka <slug>` → frames in `blog/chernoviki/kadry/<slug>/` + fingerprint `<slug>.proveno`;
+   look at the frames (desktop/phone, light/dark), fix layout if needed, show the owner.
+3. Owner approves; texts set `status: одобрено`, `data: YYYY-MM-DD`, and the day in the schedule.
+4. Every day at 9:00 launchd runs `vykladka.py segodnya`: approved drafts whose day has come and whose page still matches the fingerprint
+   are built in a throwaway worktree of origin/main, pushed, marked «запушено» → «вышла» in the schedule (with the Threads link), sent to
+   IndexNow; the drafts are deleted. Anything wrong → a macOS notification + `~/Library/Logs/itoroapps-vykladka.log`; nothing half-done goes out.
+   Changing text, `blog.py` or `blog.css` after a check means a new `proverka`, otherwise that article waits.
+5. A Threads post with the link goes out only after «вышла». GSC «Запросить индексирование» is optional (sitemap and RSS are submitted).
+- launchd: `~/Library/LaunchAgents/com.itoroapps.vykladka.plist` runs a copy at `~/Library/Application Support/itoroapps/vykladka.py`
+  (so the working copy may sit on any branch). After editing the script: commit, push, copy it there again.
 Shared files (folder `~/Library/Application Support/Claude/side-session-notes/local_f6b2232e-ca44-4d05-a946-56e6db9c95c3/`):
-`blog-grafik.md` — release schedule (texts keep it, landing marks «вышла»); `fakty-prilozheniy.md` — what is true about léxito and
-Verbisto (both read it; changed only on the owner's word).
+`blog-grafik.md` — release schedule (texts keep it, the script marks «запушено»/«вышла»); `fakty-prilozheniy.md` — what is true about
+léxito and Verbisto (both read it; changed only on the owner's word).

@@ -25,12 +25,14 @@ Markdown subset:
   [app]            where the app block goes (default: before the last H2)
 The first paragraph becomes the "Short answer" box.
 """
-import html, json, re
+import html, json, os, re
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC, OUT = ROOT / "blog", ROOT / "docs" / "blog"
+# BLOG_DOCS: build into another docs folder (tools/vykladka.py uses a temporary worktree)
+DOCS = Path(os.environ.get("BLOG_DOCS", ROOT / "docs"))
+SRC, OUT = ROOT / "blog", DOCS / "blog"
 SITE = "https://itoroapps.com"
 
 APPS = {
@@ -301,7 +303,7 @@ def feed(posts, desc):
 
 def sitemap(posts):
     """Blog lines in docs/sitemap.xml are rebuilt: every post, lastmod = izmeneno or data (only real edits)."""
-    sm = ROOT / "docs" / "sitemap.xml"
+    sm = DOCS / "sitemap.xml"
     keep = [l for l in sm.read_text(encoding="utf-8").splitlines() if "/blog/" not in l and l.strip() != "</urlset>"]
     mod = lambda m: m.get("izmeneno", m["data"])
     new = [f"  <url><loc>{SITE}/blog/</loc><lastmod>{max(mod(p['meta']) for p in posts)}</lastmod></url>"]
