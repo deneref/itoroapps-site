@@ -6,7 +6,8 @@ After building, add new URLs to docs/sitemap.xml and docs/llms.txt by hand.
 
 Frontmatter (between ---), Russian keys as in teksty/:
   zagolovok   title (H1)                 opisanie  meta description and the line under the H1
-  data        YYYY-MM-DD                 izmeneno  optional, date of the last change
+  data        YYYY-MM-DD, or "при выкладке" = the build day (owner 30.11: the date is the day it goes live)
+  izmeneno    optional, date of the last change
   tema        kicker, e.g. "Grammar · Spain"
   prilozhenie Verbisto | léxito          (the app block inside the text)
   oblozhka    cover word; the part after | is coloured: "vosotr|os"
@@ -271,6 +272,8 @@ if __name__ == "__main__":
     posts = []
     for path in SRC.glob("*.md"):
         meta, md = parse(path)
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("data", "")):
+            meta["data"] = date.today().isoformat()
         words = len(re.findall(r"\w+", md.split("## Sources")[0]))
         posts.append(dict(slug=path.stem, meta=meta, md=md, mins=max(1, round(words / 220))))
     posts.sort(key=lambda p: p["meta"]["data"], reverse=True)

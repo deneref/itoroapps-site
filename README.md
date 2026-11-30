@@ -38,3 +38,9 @@ Verbisto
 - `docs/verbisto/` is generated — never edit by hand. Source and build: repo `cerstys/verb`, `python3 -I design/instrumenty/sobrat.py`
   (writes this folder from the accepted design; images → WebP, font subset, SEO, sitemap, llms.txt, IndexNow key).
 - Old `verbisto.itoroapps.com/*.html` pages are redirect stubs in `cerstys/verb` — keep them (App Store metadata links).
+
+Blog release (owner 30.11.2026: the blog goes live together with the first approved batch of articles)
+1. Each article's `data:` stays `при выкладке` until release; build on the release day: `python3 -I tools/blog.py && tools/og.sh` (dates = that day).
+2. Add each article URL to `docs/sitemap.xml` and `docs/llms.txt`; merge `blog` into main; wait for Pages build.
+3. IndexNow: /blog/, /about/, every article; GSC (resource https://itoroapps.com/): resubmit sitemap.xml, inspect /blog/ and each article → «Запросить индексирование».
+4. Check the link preview (og.jpg) by pasting an article URL into Threads before posting.
