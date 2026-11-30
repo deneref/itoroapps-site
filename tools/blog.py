@@ -94,6 +94,8 @@ def blocks(md):
             para = []
             while i < len(lines) and lines[i].strip() and not lines[i].startswith(starts):
                 para.append(lines[i].strip()); i += 1
+            if not para:  # строка вида "### x" или "[app] x" — не зацикливаться
+                para.append(lines[i].strip()); i += 1
             yield "p", " ".join(para)
 
 def slugify(s):
@@ -153,7 +155,7 @@ def page(title, desc, url, kind, body, extra=""):
 <body>
 <header class="bar">
   <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a href="/lexito/">léxito</a><a href="/verbisto/">verbisto</a><a href="/blog/" aria-current="page">Blog</a></nav>
+  <nav><a href="/lexito/">léxito</a><a href="/verbisto/">verbisto</a><a href="/blog/" aria-current="page">blog</a></nav>
 </header>
 {body}
 <footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a> · <a href="https://www.instagram.com/lexito.verbisto.apps/" rel="me noopener">Instagram</a></span><span>No cookies, no analytics on this site.</span></footer>
@@ -178,7 +180,7 @@ def article(p, posts):
     url, app = f"{SITE}/blog/{slug}/", meta.get("prilozhenie")
     bl = list(blocks(md))
     if app and not any(k == "app" for k, _ in bl):
-        last = max(i for i, (k, d) in enumerate(bl) if k == "h2" and d.lower() != "sources")
+        last = max((i for i, (k, d) in enumerate(bl) if k == "h2" and d.lower() != "sources"), default=len(bl))
         bl.insert(last, ("app", None))
     out, toc, used, in_src, first = [], [], set(), False, True
     for kind, data in bl:
@@ -209,7 +211,7 @@ def article(p, posts):
             t = "<thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in hd) + "</tr></thead><tbody>"
             for r in rows:
                 name, _, sub = r[0].partition("(")
-                th = inline(name.strip()) + (f"<small>{inline(sub.rstrip(')'))}</small>" if sub else "")
+                th = inline(name.strip()) + (f" <small>{inline(sub.rstrip(')'))}</small>" if sub else "")
                 t += f'<tr><th scope="row">{th}</th>' + "".join(f'<td lang="es">{inline(c)}</td>' for c in r[1:]) + "</tr>"
             out.append(f'<div class="grid"><table>{t}</tbody></table></div>')
         elif kind == "app" and app:
@@ -224,7 +226,7 @@ def article(p, posts):
             + "</div></section>") if others else ""
     upd = f"Updated {nice(changed)}" if changed != day else nice(day)
     body = f"""<header class="head">
-  <nav class="kicker" aria-label="Breadcrumb"><a href="/blog/">Blog</a><span>{html.escape(meta.get("tema", ""))}</span><span>{p["mins"]} min read</span><time datetime="{changed}">{upd}</time></nav>
+  <nav class="kicker" aria-label="Breadcrumb"><a href="/blog/">blog</a><span>{html.escape(meta.get("tema", ""))}</span><span>{p["mins"]} min read</span><time datetime="{changed}">{upd}</time></nav>
   <h1>{html.escape(title)}</h1>
   <p class="dek">{html.escape(desc)}</p>
   <div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a> · every claim sourced below</span></div>
@@ -250,7 +252,8 @@ def article(p, posts):
              f'<meta property="article:published_time" content="{day}">\n' + "".join(ld(x) for x in data))
     dest = OUT / slug / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra), encoding="utf-8")
+    dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra)
+                    .replace('aria-current="page"', 'aria-current="true"', 1), encoding="utf-8")
 
 def index(posts):
     url = f"{SITE}/blog/"
@@ -266,7 +269,9 @@ def index(posts):
   <p class="dek">{html.escape(desc)}</p>
 </header>
 <section class="next list"><div class="cards">{cards}</div></section>"""
-    (OUT / "index.html").write_text(page("Spain Spanish blog · itoroapps", desc, url, "website", body, ld(crumbs)), encoding="utf-8")
+    (OUT / "index.html").write_text(page("Spain Spanish blog · itoroapps", desc, url, "website", body,
+        f'<meta property="og:image" content="{SITE}/blog/{posts[0]["slug"]}/og.jpg">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n' + ld(crumbs)), encoding="utf-8")
 
 if __name__ == "__main__":
     posts = []

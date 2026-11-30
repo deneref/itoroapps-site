@@ -251,6 +251,8 @@ footer .tm { flex-basis: 100%; color: var(--ink68); }
   .marquee ul[aria-hidden] { display: none; }
   .marquee ul { flex-wrap: wrap; row-gap: 14px; }
 }
+.sitenav{display:flex;gap:22px;font:13px/1 var(--mono);letter-spacing:.02em}.sitenav a{color:inherit;opacity:.72;text-decoration:none;padding:6px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1}
+@media (max-width:420px){.sitenav{gap:14px;font-size:12.5px}}
 </style>
 <meta name="apple-itunes-app" content="app-id=6820599112">
 <link rel="canonical" href="https://itoroapps.com/lexito/">
@@ -429,6 +431,7 @@ footer .tm { flex-basis: 100%; color: var(--ink68); }
   <div class="wrap top-wrap">
     <header class="top">
       <a class="brand" href="/lexito/"><img src="img/icon.webp" alt="" width="34" height="34">léxito</a>
+      <nav class="sitenav" aria-label="Site"><a href="/lexito/" aria-current="page">léxito</a><a href="/verbisto/">verbisto</a><a href="/blog/">blog</a></nav>
     </header>
   </div>
   <div class="wrap">

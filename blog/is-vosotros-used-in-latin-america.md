@@ -1,5 +1,5 @@
 ---
-data: при выкладке
+data: 2026-11-30
 ploshchadka: blog
 zhanr: справочная статья
 status: опубликовано (новая редакция по voice.md, слово владельца 30.11: «статью дай лендинг на публикацию весь текст новый»)
@@ -46,7 +46,7 @@ Vosotros gets an ending of its own in every tense. Ustedes borrows the forms you
 | Past perfect (pluscuamperfecto) | [[habíais]] hablado | habían hablado |
 | Future (futuro) | hablar[[éis]], comer[[éis]], vivir[[éis]] | hablarán, comerán, vivirán |
 
-The giveaway is the preterite, because every vosotros form there ends in -steis (hablasteis, comisteis, vivisteis), and nothing in the ustedes column looks like that. In the two compound tenses only the helper verb changes, habéis against han and habíais against habían, while hablado stays hablado.
+The giveaway is the preterite, because every vosotros form there ends in ‑steis (hablasteis, comisteis, vivisteis), and nothing in the ustedes column looks like that. In the two compound tenses only the helper verb changes, habéis against han and habíais against habían, while hablado stays hablado.
 
 ## What changes besides the verb?
 

@@ -2,7 +2,7 @@
 :root{
   --bg:#fbfaf7; --text:#1c1b19; --muted:#6b6862; --line:#e4e1da; --accent:#8a3b12; --panel:#f3f1ec;
   --field:#1b1916; --field-2:#24211d; --f-text:#ecebe8; --f-muted:#aaa69e;
-  --lx:#A61E22; --vb:#12354E; --vb-mark:#1F7FAE; --hl:#1F7FAE1f;
+  --lx:#A61E22; --vb:#12354E; --vb-mark:#19709A; --hl:#1F7FAE1f;
   --sans:-apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", sans-serif;
   --serif:ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   --mono:ui-monospace, "SF Mono", Menlo, monospace;
@@ -43,8 +43,8 @@ h1{font:400 clamp(40px,6vw,72px)/1.02 var(--serif);letter-spacing:-.025em;margin
 .cover .gl{position:absolute;left:6.4%;bottom:7%;font:13px/1.4 var(--mono);color:var(--f-muted)}
 .cover .map{position:absolute;right:6%;top:12%;font:12.5px/1.9 var(--mono);color:var(--f-muted);text-align:right}
 .cover .map b{color:var(--f-text);font-weight:500}
-.cover .map s{text-decoration-color:#C4474B;text-decoration-thickness:1.5px;color:#7d7870}
-.cover figcaption{position:absolute;right:6%;bottom:7%;font:12px/1 var(--mono);color:#6f6b64}
+.cover .map s{text-decoration-color:#C4474B;text-decoration-thickness:1.5px;color:#8e8981}
+.cover figcaption{position:absolute;right:6%;bottom:7%;font:12px/1 var(--mono);color:#8e8981}
 
 /* body grid: toc | text | notes */
 .body{max-width:1200px;margin:0 auto;padding:56px 40px 0;display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;column-gap:56px}
@@ -151,7 +151,7 @@ footer{max-width:1200px;margin:96px auto 0;padding:28px 40px 48px;border-top:1px
 .list .cards .big .c .w{font-size:clamp(48px,8vw,112px)}
 .list .cards .big .c .map{display:block;position:absolute;right:5%;top:12%;font:12.5px/1.9 var(--mono);color:var(--f-muted);text-align:right}
 .list .cards .big .c .map b{color:var(--f-text);font-weight:500}
-.list .cards .big .c .map s{text-decoration-color:#C4474B;color:#7d7870}
+.list .cards .big .c .map s{text-decoration-color:#C4474B;color:#8e8981}
 .list .cards .big h3{font-size:24px}
 footer a{color:inherit}
 .by a{text-decoration:none}
@@ -169,3 +169,9 @@ html.og .cover .w{font-size:150px}
 html.og .cover::after{content:"itoroapps.com/blog";position:fixed;right:6%;bottom:7%;font:16px/1 var(--mono);color:#8b867e}
 mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .grid td mark{background:none;padding:0;color:var(--vb-mark);font-weight:600}
+
+/* правки после проверки 30.11 */
+.body sup,.answer sup{line-height:0}
+h1{text-wrap:balance}
+footer a{white-space:nowrap}
+.nw{white-space:nowrap}
