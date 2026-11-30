@@ -31,7 +31,7 @@ so the shared working copy may sit on any branch; all building happens in a thro
       publishes something while both "cel" and "statya" are on the site; it goes out in that run's commit. An anchor that
       is no longer there: notification, the dovesok is dropped, the target still goes out.
 """
-import fcntl, hashlib, json, os, re, shutil, socket, subprocess, sys, tempfile, time, urllib.request
+import fcntl, hashlib, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time, urllib.request
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -439,6 +439,7 @@ def segodnya(proba):
 
 def main():
     args = sys.argv[1:]
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))   # killed: still stop the local server and remove the worktree
     lock = open(REPO / ".git" / "vykladka.lock", "w")
     waited = 0
     while True:
