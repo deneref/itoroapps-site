@@ -35,7 +35,7 @@ const ev = async expr => (await cmd('Runtime.evaluate', { expression: expr, awai
 async function open(w, h, scale = 1) {
   await cmd('Page.enable');
   // один вызов: второй setEmulatedMedia затирает признаки первого (RM пропадал при DARK)
-  const feats = [process.env.RM && { name: 'prefers-reduced-motion', value: 'reduce' }, process.env.DARK && { name: 'prefers-color-scheme', value: 'dark' }].filter(Boolean);
+  const feats = [process.env.RM && { name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: process.env.DARK ? 'dark' : 'light' }].filter(Boolean);  // light unless DARK: the Mac's own theme must not leak in
   if (feats.length) await cmd('Emulation.setEmulatedMedia', { features: feats });
   await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: scale, mobile: w < 600 });
   if (process.env.CSS) await cmd('Page.addScriptToEvaluateOnNewDocument', { source: `addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=${JSON.stringify(process.env.CSS)};document.head.append(s)})` });
