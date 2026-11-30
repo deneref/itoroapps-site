@@ -241,7 +241,7 @@ def article(p, posts):
   <p class="dek">{html.escape(desc)}</p>
   <div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a> · every claim sourced below</span></div>
 </header>
-<div class="cover">{cover(meta)}</div>
+<div class="cover">{cover(meta, cls="lx" if meta.get("prilozhenie") == "léxito" else "")}</div>
 <main class="body">
 {toc_html}
 {chr(10).join(out)}

@@ -39,7 +39,7 @@ h1{font:400 clamp(40px,6vw,72px)/1.02 var(--serif);letter-spacing:-.025em;margin
 .cover figure{margin:0;position:relative;aspect-ratio:2.1/1;border-radius:18px;overflow:hidden;
   background:radial-gradient(120% 120% at 70% 20%,var(--field-2),var(--field) 70%);color:var(--f-text)}
 .cover .w{position:absolute;left:6%;bottom:14%;font:400 clamp(56px,12vw,168px)/.9 var(--serif);letter-spacing:-.035em}
-.cover .w span{color:#5EC3EA}
+.cover .w span{color:#5EC3EA}.cover .lx .w span{color:#f08a8d}
 .cover .gl{position:absolute;left:6.4%;bottom:7%;font:13px/1.4 var(--mono);color:var(--f-muted)}
 .cover .map{position:absolute;right:6%;top:12%;font:12.5px/1.9 var(--mono);color:var(--f-muted);text-align:right}
 .cover .map b{color:var(--f-text);font-weight:500}
@@ -111,7 +111,7 @@ sup a{font:600 11px/0 var(--mono);color:var(--vb-mark);text-decoration:none;padd
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{display:block;text-decoration:none}
 .card .c{aspect-ratio:4/3;border-radius:14px;background:radial-gradient(120% 120% at 70% 20%,var(--field-2),var(--field) 70%);position:relative;overflow:hidden}
-.card .c.lx{background:radial-gradient(120% 120% at 70% 20%,#3a1e1d,#1b1514 70%)}
+.cover figure.lx,.card .c.lx{background:radial-gradient(120% 120% at 70% 20%,#3a1e1d,#1b1514 70%)}
 .card h3{font:600 17px/1.3 var(--sans);margin:14px 0 4px}
 .card p{font:13px/1.4 var(--mono);color:var(--muted);margin:0}
 footer{max-width:1200px;margin:96px auto 0;padding:28px 40px 48px;border-top:1px solid var(--line);font:13px/1.6 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
