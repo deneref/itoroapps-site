@@ -71,7 +71,7 @@ sup a{font:600 11px/0 var(--mono);color:var(--vb-mark);text-decoration:none;padd
 .spec{margin:30px 0 34px;padding:22px 0;border-block:1px solid var(--line);display:grid;gap:14px}
 .spec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:baseline}
 .spec .p{font:400 26px/1.25 var(--serif);font-style:italic}
-.spec .t{font:13px/1.4 var(--mono);color:var(--muted);text-align:right}
+.spec .t{font:13px/1.4 var(--mono);color:var(--muted);text-align:right;max-width:18em}
 .spec mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px;font-style:inherit;font-weight:600}
 
 /* conjugation grid with the endings marked, the way Verbisto marks them */

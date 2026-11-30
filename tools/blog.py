@@ -28,6 +28,7 @@ The first paragraph becomes the "Short answer" box.
 import html, json, os, re
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 # BLOG_DOCS: build into another docs folder (tools/vykladka.py uses a temporary worktree)
@@ -66,11 +67,12 @@ def parse(path):
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\[\^(\d+)\]", r'<sup><a href="#n\1">\1</a></sup>', s)
+    s = s.replace("</a></sup><sup><a", "</a>,</sup><sup><a")   # [^1][^2] reads 1,2 and not 12
     s = re.sub(r"\[\[(.+?)\]\]", r"<mark>\1</mark>", s)
     s = re.sub(r"~~(.+?)~~", r"<s>\1</s>", s)
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<)]+[^\s<).,;])',
-               lambda m: f'<a href="{m[1]}">{re.sub(r"^https?://(www[.])?", "", m[1])}</a>', s)
+               lambda m: f'<a href="{m[1]}">{html.escape(unquote(re.sub(r"^https?://(www[.])?", "", m[1])), quote=False)}</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     return s
