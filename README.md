@@ -12,7 +12,7 @@ No scripts, cookies, analytics or external requests — so no cookie banner.
 | `/lexito/terms/` | `docs/lexito/terms/index.html` | paywall, store description |
 | `/verbisto/` (EN), `/verbisto/ru/` | `docs/verbisto/index.html`, `docs/verbisto/ru/index.html` | Verbisto: App Store Marketing URL |
 | `/verbisto/[ru/]privacy/`, `/verbisto/[ru/]support/` | `docs/verbisto/…/index.html` | Verbisto: App Store Privacy / Support URL |
-| `/blog/`, `/blog/<slug>/` | built by `python3 -I tools/blog.py` from `blog/*.md` (do not edit the HTML) | blog; the build rewrites the blog lines of `docs/sitemap.xml` (lastmod = `izmeneno` or `data`, set `izmeneno` only for real edits) and `docs/blog/feed.xml`; add each new URL to `docs/llms.txt` by hand |
+| `/blog/`, `/blog/<slug>/` | built by `python3 -I tools/blog.py` from `blog/*.md` (do not edit the HTML) | blog; the build rewrites the blog lines of `docs/sitemap.xml` (lastmod = `izmeneno` or `data`, set `izmeneno` only for real edits) and `docs/blog/feed.xml`; `tools/vykladka.py` adds each new article to `docs/llms.txt` |
 | `/about/` | `docs/about/index.html` | who we are, how the blog is written |
 | `/legal/` | `docs/legal/index.html` | footer of every page (LSSI art. 10) |
 | `/meticulo/…` | redirect pages (`meta refresh` + `canonical`) | builds 1.0–1.0.3 open these forever — never delete |
@@ -54,14 +54,20 @@ Publishing (tools/vykladka.py — read its docstring)
 1. Texts put `blog/chernoviki/<slug>.md` (`на одобрение`) and tell landing.
 2. Landing: `python3 -I tools/vykladka.py proverka <slug>` → frames in `blog/chernoviki/kadry/<slug>/` + fingerprint `<slug>.proveno`;
    look at the frames (desktop/phone, light/dark), fix layout if needed, show the owner.
+   After pushing a change to `blog.css` or `blog.py`: `proverka` with no slugs re-checks every checked draft whose text did not change.
 3. Owner approves; texts set `status: одобрено`, `data: YYYY-MM-DD`, and the day in the schedule.
-4. Every day at 9:00 launchd runs `vykladka.py segodnya`: approved drafts whose day has come and whose page still matches the fingerprint
+4. Every day at 9:00 and 14:00 launchd runs `vykladka.py segodnya`: approved drafts whose day has come and whose page still matches the fingerprint
    are built in a throwaway worktree of origin/main, pushed, marked «запушено» → «вышла» in the schedule (with the Threads link), sent to
    IndexNow; the drafts are deleted. Anything wrong → a macOS notification + `~/Library/Logs/itoroapps-vykladka.log`; nothing half-done goes out.
    Changing text, `blog.py` or `blog.css` after a check means a new `proverka`, otherwise that article waits.
+   Forward links (an article that should link to one coming out later): the link stays out of the draft; it goes in
+   `blog/chernoviki/doveski.json` and the script adds it to the published article on the day the target comes out (docstring).
 5. A Threads post with the link goes out only after «вышла». GSC «Запросить индексирование» is optional (sitemap and RSS are submitted).
 - launchd: `~/Library/LaunchAgents/com.itoroapps.vykladka.plist` runs a copy at `~/Library/Application Support/itoroapps/vykladka.py`
   (so the working copy may sit on any branch). After editing the script: commit, push, copy it there again.
+- The script pushes to main on its own, so this working copy falls behind: `git pull` before editing `blog/`; a conflict in `docs/`
+  is resolved by re-running `tools/blog.py`, never by hand.
+- Shots and link-preview images: `tools/og.sh` and `tools/cdp.mjs` (headless Chrome; a copy of the one in the app repo).
 Shared files (folder `~/Library/Application Support/Claude/side-session-notes/local_f6b2232e-ca44-4d05-a946-56e6db9c95c3/`):
 `blog-grafik.md` — release schedule (texts keep it, the script marks «запушено»/«вышла»); `fakty-prilozheniy.md` — what is true about
 léxito and Verbisto (both read it; changed only on the owner's word).
