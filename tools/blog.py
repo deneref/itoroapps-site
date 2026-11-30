@@ -143,6 +143,7 @@ def page(title, desc, url, kind, body, extra=""):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
@@ -294,6 +295,15 @@ def feed(posts, desc):
         f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n' + items + "</channel></rss>\n",
         encoding="utf-8")
 
+def sitemap(posts):
+    """Blog lines in docs/sitemap.xml are rebuilt: every post, lastmod = izmeneno or data (only real edits)."""
+    sm = ROOT / "docs" / "sitemap.xml"
+    keep = [l for l in sm.read_text(encoding="utf-8").splitlines() if "/blog/" not in l and l.strip() != "</urlset>"]
+    mod = lambda m: m.get("izmeneno", m["data"])
+    new = [f"  <url><loc>{SITE}/blog/</loc><lastmod>{max(mod(p['meta']) for p in posts)}</lastmod></url>"]
+    new += [f"  <url><loc>{SITE}/blog/{p['slug']}/</loc><lastmod>{mod(p['meta'])}</lastmod></url>" for p in posts]
+    sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
+
 if __name__ == "__main__":
     posts = []
     for path in SRC.glob("*.md"):
@@ -307,3 +317,4 @@ if __name__ == "__main__":
         article(p, posts)
         print(f"{SITE}/blog/{p['slug']}/")
     index(posts)
+    sitemap(posts)
