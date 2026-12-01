@@ -38,7 +38,7 @@ h1{font:400 clamp(40px,6vw,72px)/1.02 var(--serif);letter-spacing:-.025em;margin
 .cover{max-width:1200px;margin:44px auto 0;padding:0 40px}
 .cover figure{margin:0;position:relative;aspect-ratio:2.1/1;border-radius:18px;overflow:hidden;
   background:radial-gradient(120% 120% at 70% 20%,var(--field-2),var(--field) 70%);color:var(--f-text)}
-.cover .w{position:absolute;left:6%;bottom:14%;font:400 clamp(56px,12vw,168px)/.9 var(--serif);letter-spacing:-.035em}
+.cover .w{position:absolute;left:6%;bottom:21%;font:400 clamp(56px,12vw,168px)/.9 var(--serif);letter-spacing:-.035em}
 .cover .w span{color:#5EC3EA}.cover .lx .w span{color:#f08a8d}
 .cover .gl{position:absolute;left:6.4%;bottom:7%;font:13px/1.4 var(--mono);color:var(--f-muted)}
 .cover .map{position:absolute;right:6%;top:12%;font:12.5px/1.9 var(--mono);color:var(--f-muted);text-align:right}
@@ -127,7 +127,7 @@ footer{max-width:1200px;margin:96px auto 0;padding:28px 40px 48px;border-top:1px
   .head{padding:36px 16px 0}.body{padding:40px 16px 0}.cover,.next{padding:0 16px}
   .cover figure{aspect-ratio:4/3.4;border-radius:14px}
   .cover .map{left:6.4%;right:auto;text-align:left;top:9%}
-  .cover .w{bottom:20%}.cover .gl{bottom:6%;right:6%}.cover figcaption{display:none}
+  .cover .w{bottom:26%}.cover .gl{bottom:6%;right:6%}.cover figcaption{display:none}
   .dek{font-size:19px}.body p,.body li{font-size:18px}.body .answer p:not(:first-child){font-size:20px}
   .grid{margin:24px -16px 12px;border-radius:0;padding:4px 16px}
   .grid td{font-size:16px}.grid thead th:nth-child(1){width:34%}
@@ -141,7 +141,7 @@ footer{max-width:1200px;margin:96px auto 0;padding:28px 40px 48px;border-top:1px
 .inapp .phone:not(.raw) img{filter:drop-shadow(0 14px 22px rgb(0 0 0/.25))}
 .inapp .phone img{width:100%;height:auto}
 .inapp a.get{color:var(--text)}
-.card .c .w{position:absolute;left:8%;bottom:16%;font:400 clamp(30px,3.6vw,48px)/.95 var(--serif);letter-spacing:-.03em;color:var(--f-text)}
+.card .c .w{position:absolute;left:8%;bottom:21%;font:400 clamp(30px,3.6vw,48px)/.95 var(--serif);letter-spacing:-.03em;color:var(--f-text)}
 .card .c .w span{color:#5EC3EA}.card .c.lx .w span{color:#f08a8d}
 .card .c .gl{position:absolute;left:8%;bottom:7%;right:8%;font:11px/1.3 var(--mono);color:var(--f-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .c .map{display:none}
@@ -165,7 +165,7 @@ footer a{color:inherit}
 html.og body > :not(.cover){display:none}
 html.og .cover{padding:0;margin:0;max-width:none}
 html.og .cover figure{aspect-ratio:auto;height:100vh;border-radius:0}
-html.og .cover .w{font-size:150px}
+html.og .cover .w{font-size:150px;bottom:23%}
 html.og .cover::after{content:"itoroapps.com/blog";position:fixed;right:6%;bottom:7%;font:16px/1 var(--mono);color:#8b867e}
 mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .grid td mark{background:none;padding:0;color:var(--vb-mark);font-weight:600}
