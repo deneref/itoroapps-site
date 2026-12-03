@@ -42,7 +42,7 @@ APPS = {
                      alt="Verbisto marking the wrong part of a verb form",
                      head="Type the form yourself. See which part went wrong.",
                      line="Verbisto, our iPhone app for Spain Spanish, drills every person, vosotros included, and marks the stem, the ending or the accent you missed."),
-    "léxito": dict(id="6820599112", pt="", icon="/lexito/img/icon.webp", key="lexito",
+    "léxito": dict(id="6820599112", pt="pt=129550662&amp;", icon="/lexito/img/icon.webp", key="lexito",
                    shot="/lexito/img/carro.webp", shot_dark=None, raw=False,
                    alt="léxito showing that carro is Latin American and coche is used in Spain",
                    head="See how a word lands in Spain.",
@@ -259,7 +259,8 @@ def article(p, posts):
     ]
     extra = (f'<meta property="og:image" content="{SITE}/blog/{slug}/og.jpg">\n<meta property="og:image:width" content="1200">\n'
              f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
-             f'<meta property="article:published_time" content="{day}">\n' + "".join(ld(x) for x in data))
+             f'<meta property="article:published_time" content="{day}">\n'
+             + (f'<meta name="apple-itunes-app" content="app-id={APPS[app]["id"]}">\n' if app else "") + "".join(ld(x) for x in data))
     dest = OUT / slug / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra)
