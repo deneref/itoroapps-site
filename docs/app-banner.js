@@ -1,13 +1,13 @@
-// "Get the app" strip for iPhone browsers where Apple's Smart App Banner never shows
-// (Instagram, Facebook, Threads, Chrome, Firefox and other in-app or non-Safari browsers).
-// Reads the page's <meta name="apple-itunes-app">; real Safari is left to Apple's own banner.
+// "Get the app" strip on iPhone and iPad, in every browser: Safari, the in-app browsers of
+// Instagram, Threads, Facebook, Telegram, Chrome and the rest. One banner everywhere instead of
+// Apple's Smart App Banner, which only real Safari shows (not in-app browsers, not Safari View Controller).
+// Usage: <script src="/app-banner.js" data-app="<App Store id>" defer></script>
 (function () {
   var ua = navigator.userAgent;
-  var ios = /iPhone|iPod/.test(ua) || (/iPad|Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var safari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo|Instagram|FBAN|FBAV|Barcelona|Line\//.test(ua);
-  var meta = document.querySelector('meta[name="apple-itunes-app"]');
-  if (!ios || safari || !meta) return;
-  var id = (meta.content.match(/app-id=(\d+)/) || [])[1];
+  var ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var me = document.currentScript;
+  var id = me && me.getAttribute("data-app");
+  if (!ios || !id) return;
   var apps = {
     "6836263523": ["Verbisto", "Spanish verbs, as Spain speaks", "/verbisto/img/ikonka-120.png"],
     "6820599112": ["léxito", "Spain Spanish dictionary", "/lexito/img/icon.webp"]
