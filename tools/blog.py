@@ -2,12 +2,16 @@
 """blog/*.md -> docs/blog/<slug>/index.html + docs/blog/index.html (style: docs/blog/blog.css).
 
 Run: python3 -I tools/blog.py      then  tools/og.sh  (cover images for link previews)
-After building, add new URLs to docs/sitemap.xml and docs/llms.txt by hand.
+Only files with "status: опубликовано…" are built; drafts ("на одобрение") stay in blog/ untouched.
+The build stops if a published article links to /blog/<slug>/ that is not published.
+It rewrites the blog lines of docs/sitemap.xml and docs/blog/feed.xml; add new URLs to docs/llms.txt by hand.
+Other frontmatter keys (istochniki, flagi, zhanr, ploshchadka…) are ignored: the texts session's fact-check trail.
 
 Frontmatter (between ---), Russian keys as in teksty/:
   zagolovok   title (H1)                 opisanie  meta description and the line under the H1
   data        YYYY-MM-DD, or "при выкладке" = the build day (owner 30.11: the date is the day it goes live)
-  izmeneno    optional, date of the last change
+  izmeneno    optional, date of the last real change (sitemap lastmod, "Updated" line); never bump without a text change
+  status      "на одобрение" (draft, not built) → "опубликовано" (built); text after the word is a free note
   tema        kicker, e.g. "Grammar · Spain"
   prilozhenie Verbisto | léxito          (the app block inside the text)
   oblozhka    cover word; the part after | is coloured: "vosotr|os"
@@ -21,12 +25,15 @@ Markdown subset:
   [app]            where the app block goes (default: before the last H2)
 The first paragraph becomes the "Short answer" box.
 """
-import html, json, re
+import html, json, os, re
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC, OUT = ROOT / "blog", ROOT / "docs" / "blog"
+# BLOG_DOCS: build into another docs folder (tools/vykladka.py uses a temporary worktree)
+DOCS = Path(os.environ.get("BLOG_DOCS", ROOT / "docs"))
+SRC, OUT = ROOT / "blog", DOCS / "blog"
 SITE = "https://itoroapps.com"
 
 APPS = {
@@ -35,7 +42,7 @@ APPS = {
                      alt="Verbisto marking the wrong part of a verb form",
                      head="Type the form yourself. See which part went wrong.",
                      line="Verbisto, our iPhone app for Spain Spanish, drills every person, vosotros included, and marks the stem, the ending or the accent you missed."),
-    "léxito": dict(id="6820599112", pt="", icon="/lexito/img/icon.webp", key="lexito",
+    "léxito": dict(id="6820599112", pt="pt=129550662&amp;", icon="/lexito/img/icon.webp", key="lexito",
                    shot="/lexito/img/carro.webp", shot_dark=None, raw=False,
                    alt="léxito showing that carro is Latin American and coche is used in Spain",
                    head="See how a word lands in Spain.",
@@ -60,11 +67,12 @@ def parse(path):
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\[\^(\d+)\]", r'<sup><a href="#n\1">\1</a></sup>', s)
+    s = s.replace("</a></sup><sup><a", "</a>,</sup><sup><a")   # [^1][^2] reads 1,2 and not 12
     s = re.sub(r"\[\[(.+?)\]\]", r"<mark>\1</mark>", s)
     s = re.sub(r"~~(.+?)~~", r"<s>\1</s>", s)
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<)]+[^\s<).,;])',
-               lambda m: f'<a href="{m[1]}">{re.sub(r"^https?://(www[.])?", "", m[1])}</a>', s)
+               lambda m: f'<a href="{m[1]}">{html.escape(unquote(re.sub(r"^https?://(www[.])?", "", m[1])), quote=False)}</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     return s
@@ -143,9 +151,11 @@ def page(title, desc, url, kind, body, extra=""):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="color-scheme" content="light dark">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="itoroapps blog" href="/blog/feed.xml">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="itoroapps">
 <meta property="og:title" content="{html.escape(title)}">
@@ -231,7 +241,7 @@ def article(p, posts):
   <p class="dek">{html.escape(desc)}</p>
   <div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a> · every claim sourced below</span></div>
 </header>
-<div class="cover">{cover(meta)}</div>
+<div class="cover">{cover(meta, cls="lx" if meta.get("prilozhenie") == "léxito" else "")}</div>
 <main class="body">
 {toc_html}
 {chr(10).join(out)}
@@ -249,7 +259,8 @@ def article(p, posts):
     ]
     extra = (f'<meta property="og:image" content="{SITE}/blog/{slug}/og.jpg">\n<meta property="og:image:width" content="1200">\n'
              f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
-             f'<meta property="article:published_time" content="{day}">\n' + "".join(ld(x) for x in data))
+             f'<meta property="article:published_time" content="{day}">\n'
+             + (f'<script src="/app-banner.js?v=2" data-app="{APPS[app]["id"]}" defer></script>\n' if app else "") + "".join(ld(x) for x in data))
     dest = OUT / slug / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra)
@@ -268,10 +279,39 @@ def index(posts):
   <h1>Spanish as Spain speaks it.</h1>
   <p class="dek">{html.escape(desc)}</p>
 </header>
-<section class="next list"><div class="cards">{cards}</div></section>"""
+<section class="next list"><h2 class="vh">Articles</h2><div class="cards">{cards}</div></section>"""
+    blog = {"@context": "https://schema.org", "@type": "Blog", "@id": f"{url}#blog", "name": "itoroapps blog", "url": url,
+            "description": desc, "inLanguage": "en", "publisher": {"@id": f"{SITE}/#org"},
+            "blogPost": [{"@type": "BlogPosting", "headline": p["meta"]["zagolovok"], "url": f"{url}{p['slug']}/",
+                          "datePublished": p["meta"]["data"]} for p in posts]}
+    feed(posts, desc)
+    crumbs = [crumbs, blog]
     (OUT / "index.html").write_text(page("Spain Spanish blog · itoroapps", desc, url, "website", body,
         f'<meta property="og:image" content="{SITE}/blog/{posts[0]["slug"]}/og.jpg">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n' + ld(crumbs)), encoding="utf-8")
+        '<meta name="twitter:card" content="summary_large_image">\n' + "".join(ld(x) for x in crumbs)), encoding="utf-8")
+
+def feed(posts, desc):
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    def d(x): return format_datetime(datetime.fromisoformat(x).replace(hour=9, tzinfo=timezone.utc))
+    items = "".join(
+        f"<item><title>{html.escape(p['meta']['zagolovok'])}</title><link>{SITE}/blog/{p['slug']}/</link>"
+        f"<guid>{SITE}/blog/{p['slug']}/</guid><pubDate>{d(p['meta']['data'])}</pubDate>"
+        f"<description>{html.escape(p['meta']['opisanie'])}</description></item>\n" for p in posts)
+    (OUT / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
+        f"<title>itoroapps blog</title><link>{SITE}/blog/</link><description>{html.escape(desc)}</description><language>en</language>\n"
+        f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n' + items + "</channel></rss>\n",
+        encoding="utf-8")
+
+def sitemap(posts):
+    """Blog lines in docs/sitemap.xml are rebuilt: every post, lastmod = izmeneno or data (only real edits)."""
+    sm = DOCS / "sitemap.xml"
+    keep = [l for l in sm.read_text(encoding="utf-8").splitlines() if "/blog/" not in l and l.strip() != "</urlset>"]
+    mod = lambda m: m.get("izmeneno", m["data"])
+    new = [f"  <url><loc>{SITE}/blog/</loc><lastmod>{max(mod(p['meta']) for p in posts)}</lastmod></url>"]
+    new += [f"  <url><loc>{SITE}/blog/{p['slug']}/</loc><lastmod>{mod(p['meta'])}</lastmod></url>" for p in posts]
+    sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     posts = []
@@ -280,9 +320,17 @@ if __name__ == "__main__":
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", meta.get("data", "")):
             meta["data"] = date.today().isoformat()
         words = len(re.findall(r"\w+", md.split("## Sources")[0]))
+        if not meta.get("status", "").startswith("опубликовано"):
+            print(f"draft, skipped: {path.name}")
+            continue
         posts.append(dict(slug=path.stem, meta=meta, md=md, mins=max(1, round(words / 220))))
+    live = {p["slug"] for p in posts}
+    bad = [(p["slug"], s) for p in posts for s in re.findall(r"(?:itoroapps\.com)?/blog/([a-z0-9-]+)/", p["md"]) if s not in live]
+    if bad:
+        raise SystemExit("links to articles that are not published: " + ", ".join(f"{a} → {b}" for a, b in bad))
     posts.sort(key=lambda p: p["meta"]["data"], reverse=True)
     for p in posts:
         article(p, posts)
         print(f"{SITE}/blog/{p['slug']}/")
     index(posts)
+    sitemap(posts)
