@@ -37,10 +37,12 @@
     bn.remove();
     try { localStorage.setItem(key, "1"); } catch (e) {}
   };
-  var cs = getComputedStyle(document.body);  // the page's own paper and ink, in its current theme
-  var bg = cs.backgroundColor;
-  if (/rgba\(.*,\s*0\)|transparent/.test(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
-  if (/rgba\(.*,\s*0\)|transparent/.test(bg)) bg = matchMedia("(prefers-color-scheme: dark)").matches ? "#1c1c1e" : "#fff";
+  // colours of whatever the page shows at its very top (léxito: the red hero band; blog: the paper)
+  var clear = function (c) { return /rgba\(.*,\s*0\)|transparent/.test(c); };
+  var el = document.elementFromPoint(innerWidth / 2, 1);
+  while (el && el !== document.documentElement && clear(getComputedStyle(el).backgroundColor)) el = el.parentElement;
+  var cs = getComputedStyle(el || document.documentElement), bg = cs.backgroundColor;
+  if (clear(bg)) bg = matchMedia("(prefers-color-scheme: dark)").matches ? "#1c1c1e" : "#fff";
   bn.style.setProperty("--appbn-bg", bg);
   bn.style.setProperty("--appbn-fg", cs.color);
   document.head.appendChild(st);
