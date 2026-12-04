@@ -1,7 +1,7 @@
 // "Get the app" strip on iPhone and iPad, in every browser: Safari, the in-app browsers of
 // Instagram, Threads, Facebook, Telegram, Chrome and the rest. One banner everywhere instead of
 // Apple's Smart App Banner, which only real Safari shows (not in-app browsers, not Safari View Controller).
-// Usage: <script src="/app-banner.js" data-app="<App Store id>" defer></script>
+// Usage: <script src="/app-banner.js?v=2" data-app="<App Store id>" defer></script>
 (function () {
   var ua = navigator.userAgent;
   var ios = /iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);

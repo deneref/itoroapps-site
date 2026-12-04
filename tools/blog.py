@@ -260,7 +260,7 @@ def article(p, posts):
     extra = (f'<meta property="og:image" content="{SITE}/blog/{slug}/og.jpg">\n<meta property="og:image:width" content="1200">\n'
              f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
              f'<meta property="article:published_time" content="{day}">\n'
-             + (f'<script src="/app-banner.js" data-app="{APPS[app]["id"]}" defer></script>\n' if app else "") + "".join(ld(x) for x in data))
+             + (f'<script src="/app-banner.js?v=2" data-app="{APPS[app]["id"]}" defer></script>\n' if app else "") + "".join(ld(x) for x in data))
     dest = OUT / slug / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra)
