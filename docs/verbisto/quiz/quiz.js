@@ -12,6 +12,18 @@
   var norm = function (s) { return s.trim().toLowerCase().replace(/\s+/g, " "); };
   var bare = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); };
   var WAVE = '<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q 5 0 10 4 T 20 4 T 30 4 T 40 4 T 50 4 T 60 4 T 70 4 T 80 4 T 90 4 T 100 4 T 110 4 T 120 4"/></svg>';
+  var wrap = box.parentNode, still = matchMedia("(prefers-reduced-motion: reduce)");
+  var EASE = "cubic-bezier(0.23,1,0.32,1)";
+  // change what the box shows without a jump: keep the old height, draw, then glide to the new one
+  function swap(draw) {
+    var h0 = box.offsetHeight;
+    draw();
+    var h1 = box.offsetHeight;
+    if (still.matches || !box.animate || Math.abs(h1 - h0) < 2) return;
+    box.style.overflow = "hidden";
+    box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 320, easing: EASE }).onfinish = function () { box.style.overflow = ""; };
+  }
+  function tint(id) { wrap.className = "qwrap" + (id ? " tc-" + id : ""); } // the light behind the card takes the tense's colour
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function span(a, b) { // shared start and end of two strings
     var p = 0, s = 0;
@@ -43,22 +55,26 @@
   function withEnd(f, n) { return n ? esc(f.slice(0, f.length - n)) + "<b>" + esc(f.slice(f.length - n)) + "</b>" : esc(f); }
 
   function setup() {
+    tint(); swap(function () {
     box.className = "quiz";
     box.innerHTML =
       '<p class="q-k">Quiz · ' + ROUND + " questions · free</p>" +
       '<h2 class="q-h">How well do you know <em lang="es">' + esc(D.verb) + "</em>?</h2>" +
       '<p class="q-ghost" aria-hidden="true" lang="es">' + esc(D.tenses[0].forms[4]) + '<i class="caret"></i></p>' +
       '<div class="q-pills" role="group" aria-label="Tenses">' + D.tenses.map(function (t) {
-        return '<button type="button" class="pill" data-t="' + t.id + '" aria-pressed="' + !!on[t.id] + '">' + esc(t.es) + "</button>";
+        return '<button type="button" class="pill tc-' + t.id + '" data-t="' + t.id + '" aria-pressed="' + !!on[t.id] + '">' + t.sign + esc(t.es) + "</button>";
       }).join("") + "</div>" +
-      '<div class="q-pills"><button type="button" class="pill vos" id="q-vos" aria-pressed="' + vos + '">vosotros</button></div>' +
+      '<div class="q-pills"><button type="button" class="pill vos" id="q-vos" aria-pressed="' + vos + '">vosotros</button><span class="q-hint">the Spain form, “you all”</span></div>' +
       '<button type="button" class="q-go" id="q-start">Start</button>' +
-      '<p class="q-note">No sign-up. You type every form; a mistake shows which part is off.</p>';
+      '<ol class="q-how"><li><span><b>Pick the tenses.</b> All are on; tap one to leave it out.</span></li>' +
+      "<li><span><b>Type the form</b> for the person on the card. Accent keys sit under the field.</span></li>" +
+      "<li><span><b>Miss one?</b> You see which part is off, the rule and verbs built the same way. The tables below the quiz have every form.</span></li></ol>";
     box.querySelectorAll("[data-t]").forEach(function (b) {
       b.onclick = function () { on[b.dataset.t] = !on[b.dataset.t]; b.setAttribute("aria-pressed", on[b.dataset.t]); };
     });
     box.querySelector("#q-vos").onclick = function () { vos = !vos; this.setAttribute("aria-pressed", vos); };
     box.querySelector("#q-start").onclick = function () { start(null, true); };
+    });
   }
 
   function start(only, scroll) {
@@ -80,19 +96,35 @@
       (streak > 1 ? '<span class="q-streak">' + streak + " in a row</span>" : "") + "</div>";
   }
 
+  function paint() { // update the kept bar in place
+    var top = box.querySelector(".q-top");
+    if (!top) return;
+    top.querySelectorAll(".q-bar i").forEach(function (c, k) { c.className = res[k] === true ? "ok" : res[k] === false ? "no" : k === i ? "now" : ""; });
+    top.querySelector(".q-n").textContent = (i + 1) + "/" + queue.length;
+    var st = top.querySelector(".q-streak");
+    if (streak > 1 && !st) top.insertAdjacentHTML("beforeend", '<span class="q-streak">' + streak + " in a row</span>");
+    else if (streak > 1) st.textContent = streak + " in a row";
+    else if (st) st.remove();
+  }
+
   function ask() {
     var q = queue[i]; answered = false;
+    tint(q.t.id);
+    swap(function () {
     box.className = "quiz asking";
-    box.innerHTML = bar() +
-      '<div class="q-card"><div class="q-chips"><span class="chip">' + esc(D.persons[q.p]) + '</span><span class="chip t"><i></i>' + esc(q.t.es) + "</span></div>" +
+    if (!box.querySelector(".q-top")) { box.innerHTML = bar() + '<div class="q-stage"></div>'; box.querySelector("#q-x").onclick = setup; }
+    else paint();
+    box.querySelector(".q-stage").innerHTML =
+      '<div class="q-card"><div class="q-chips"><span class="chip">' + esc(D.persons[q.p]) + '</span><span class="chip t tc-' + q.t.id + '">' + q.t.sign + esc(q.t.es) + "</span></div>" +
       '<p class="q-verb" lang="es">' + esc(D.verb) + '</p><p class="q-en">' + esc(D.en) + "</p>" +
       '<form id="q-f" autocomplete="off"><label class="q-lab" for="q-in">Your answer</label>' +
       '<div class="q-field"><input id="q-in" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="q-shown" id="q-shown"></div></div>' +
       '<div class="keys" id="q-keys">' + "áéíóúñü".split("").map(function (c) { return '<button type="button" tabindex="-1">' + c + "</button>"; }).join("") + "</div>" +
       '<div id="q-out" aria-live="polite"></div>' +
+      '<p class="q-tip">Enter checks the answer.</p>' +
       '<div class="q-acts"><button class="q-go" id="q-btn">Check</button></div></form></div>';
+    });
     var inp = box.querySelector("#q-in");
-    box.querySelector("#q-x").onclick = setup;
     box.querySelectorAll(".keys button").forEach(function (b) {
       b.onmousedown = function (ev) { ev.preventDefault(); };
       b.onclick = function () {
@@ -114,8 +146,10 @@
     var q = queue[i], right = q.t.forms[q.p], got = norm(val), out = box.querySelector("#q-out"), card = box.querySelector(".q-card");
     var shown = box.querySelector("#q-shown"), ok = got === right;
     answered = true;
+    swap(function () {
     res[i] = ok;
     box.querySelector("#q-keys").hidden = true;
+    box.querySelector(".q-tip").hidden = true;
     box.classList.add(ok ? "right" : "wrong");
     var last = i + 1 >= queue.length;
     if (ok) {
@@ -141,8 +175,8 @@
       box.querySelector("#q-again").onclick = function () { wrong.pop(); res[i] = undefined; ask(); };
       card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
     }
-    box.querySelector(".q-top").outerHTML = bar();
-    box.querySelector("#q-x").onclick = setup;
+    paint();
+    });
     box.querySelector("#q-btn").focus({ preventScroll: true });
   }
 
@@ -151,6 +185,8 @@
     var n = queue.length, ok = n - wrong.length, pct = Math.round(ok / n * 100);
     var by = {};
     queue.forEach(function (q, k) { var b = by[q.t.es] = by[q.t.es] || [0, 0]; b[1]++; if (res[k]) b[0]++; });
+    tint();
+    swap(function () {
     var say = pct === 100 ? "Every form right." : pct >= 75 ? "Nearly there." : pct >= 50 ? "Half of it is in." : "A good place to start.";
     box.className = "quiz done";
     box.innerHTML =
@@ -159,7 +195,7 @@
       (best > 2 ? '<p class="q-note">Best run: ' + best + " in a row.</p>" : "") + "</div></div>" +
       '<div class="q-tenses">' + Object.keys(by).map(function (k) {
         var id = D.tenses.filter(function (t) { return t.es === k; })[0].id;
-        return '<p><a href="#' + id + '">' + esc(k) + '</a><i style="--w:' + Math.round(by[k][0] / by[k][1] * 100) + '%"></i><b>' + by[k][0] + "/" + by[k][1] + "</b></p>";
+        return '<p class="tc-' + id + '"><a href="#' + id + '">' + esc(k) + '</a><i style="--w:' + Math.round(by[k][0] / by[k][1] * 100) + '%"></i><b>' + by[k][0] + "/" + by[k][1] + "</b></p>";
       }).join("") + "</div>" +
       (wrong.length ? '<ul class="q-miss">' + wrong.map(function (q) {
         return '<li><a href="#' + q.t.id + '"><span>' + esc(D.persons[q.p].split(" ")[0]) + " · " + esc(q.t.es) + '</span><b lang="es">' + esc(q.t.forms[q.p]) + "</b></a></li>";
@@ -167,6 +203,7 @@
       '<div class="q-acts">' + (wrong.length ? '<button type="button" class="q-go" id="q-again">Retry the ' + wrong.length + " mistake" + (wrong.length > 1 ? "s" : "") + "</button>" : "") +
       '<button type="button" class="q-alt" id="q-new">New round</button></div>' +
       '<a class="q-app" href="#app"><img src="/verbisto/img/ikonka-120.png" alt="" width="44" height="44"><span><b>Keep it in Verbisto</b>The app brings back the forms you miss until they stick.</span><i aria-hidden="true">↓</i></a>';
+    });
     var ring = box.querySelector(".ring");
     ring.style.setProperty("--p", 0);
     requestAnimationFrame(function () { requestAnimationFrame(function () { ring.style.setProperty("--p", pct); }); });

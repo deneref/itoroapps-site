@@ -13,11 +13,24 @@
   --q-sheet:#132B3D;--q-raised:#173349;--q-ink:#F5F5F5;--q-muted:#A1A1A1;--q-rule:#26394A;--q-nest:#1C3A50;--q-nest-ink:#A5C8D1;
   --q-accent:#5EC3EA;--q-miss:#FF9E80;--q-miss-bg:#2D1D1B;--q-ok:#7FD19E;--q-ok-bg:#15332A;--q-navy:#5EC3EA;--q-on-navy:#0D1A24;--q-navy-edge:#2B7DA0;
   --q-shadow:#0000004D;--q-field:#0D1A24;--q-focus:#5EC3EA}}
+@property --tc{syntax:"<color>";inherits:true;initial-value:#1F7FAE}
+.tc-presente{--tc:#9C2FA6}.tc-indefinido{--tc:#A15E00}.tc-imperfecto{--tc:#5428E1}.tc-perfecto{--tc:#007B75;--ts:#099864}.tc-pluscuamperfecto{--tc:#BE1C68}.tc-futuro{--tc:#1636D8}
+@media (prefers-color-scheme:dark){.tc-presente{--tc:#E48CF0}.tc-indefinido{--tc:#F8AA42}.tc-imperfecto{--tc:#A389FE}.tc-perfecto{--tc:#40DFD3;--ts:#40DFD3}.tc-pluscuamperfecto{--tc:#FA7CB6}.tc-futuro{--tc:#809AFD}}
+/* the app's tense sign: axis and 'now' tick in text colour, the mark in the tense's colour */
+.sg{width:30px;height:auto;flex:none;overflow:visible;vertical-align:middle}
+.sg .a{stroke:currentColor;fill:none;stroke-linecap:round}
+.sg:not(.big) .a{stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.pill .sg,.chip .sg{width:36px}
+.sg .m{fill:var(--ts,var(--tc))}
+.sg .ms{fill:none;stroke:var(--ts,var(--tc));stroke-linecap:round;stroke-linejoin:round}
 html,body{overflow-x:clip}
-.qwrap{position:relative;max-width:820px;margin:40px auto 0;padding:0 24px;font-family:Manrope,var(--sans)}
+.qwrap:not([class*=tc-]){--tc:var(--q-accent)}
+.qwrap{transition:--tc 600ms var(--q-ease);position:relative;max-width:820px;margin:40px auto 0;padding:0 24px;font-family:Manrope,var(--sans)}
 /* the landing's soft blue light behind the card: Verbisto's own look, kept on purpose */
 .qwrap::before{content:"";position:absolute;inset:-40px -10% -60px;z-index:-1;pointer-events:none;
-  background:radial-gradient(40% 45% at 25% 30%,var(--q-glow-1),transparent 70%),radial-gradient(35% 40% at 80% 75%,var(--q-glow-2),transparent 70%);filter:blur(12px)}
+  background:radial-gradient(40% 45% at 22% 28%,color-mix(in srgb,var(--tc) 42%,transparent),transparent 70%),radial-gradient(35% 40% at 80% 75%,var(--q-glow-2),transparent 70%),
+  radial-gradient(30% 30% at 60% 10%,var(--q-glow-1),transparent 70%);filter:blur(12px);animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:translate3d(2%,1.5%,0) scale(1.04)}}
 .quiz{background:color-mix(in srgb,var(--q-sheet) 92%,transparent);color:var(--q-ink);border-radius:28px;padding:clamp(24px,5vw,44px);
   box-shadow:0 2px 4px var(--q-shadow),0 24px 48px -32px var(--q-shadow);min-height:440px}
 .quiz p{margin:0}
@@ -52,17 +65,33 @@ html,body{overflow-x:clip}
 .q-top{display:flex;align-items:center;gap:12px;margin:-4px 0 20px}
 .q-x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);font-size:22px;line-height:1;flex:none}
 .q-bar{flex:1;display:flex;gap:4px;min-width:0}
-.q-bar i{flex:1;height:8px;border-radius:4px;background:var(--q-rule);transition:background-color var(--q-short) var(--q-ease)}
+.q-bar i{flex:1;height:8px;border-radius:4px;background:var(--q-rule);transition:background-color 400ms var(--q-ease),transform 400ms var(--q-ease)}
+.q-bar i.now{transform:scaleY(1.25)}
 .q-bar i.now{background:color-mix(in oklab,var(--q-accent) 45%,var(--q-rule))}
 .q-bar i.ok{background:var(--q-accent)}
 .q-bar i.no{background:var(--q-miss)}
 .q-n{font-size:14px;font-weight:600;color:var(--q-muted);font-variant-numeric:tabular-nums}
 .q-streak{font-size:14px;font-weight:700;color:var(--q-accent);background:var(--q-nest);border-radius:999px;padding:4px 12px;animation:rise 180ms var(--q-ease)}
-.q-card{background:var(--q-raised);color:var(--q-ink);border:1.5px solid var(--q-rule);border-radius:20px;padding:clamp(16px,3.5vw,24px)}
+.q-card{position:relative;isolation:isolate;background:var(--q-raised);color:var(--q-ink);border:1.5px solid var(--q-rule);border-radius:20px;padding:clamp(16px,3.5vw,24px);
+  animation:enter 260ms var(--q-ease) both}
+.q-card::before,.q-card::after{content:"";position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:-1}
+.q-card::before{height:52px;border-radius:20px 20px 0 0;background:radial-gradient(35% 100% at 50% 0,color-mix(in srgb,var(--tc) 16%,transparent),transparent)}
+.q-card::after{left:24px;right:24px;top:-1.5px;height:2px;background:linear-gradient(90deg,transparent,var(--tc),transparent);opacity:.9}
+@media (prefers-color-scheme:dark){.q-card::before{background:radial-gradient(35% 100% at 50% 0,color-mix(in srgb,var(--tc) 45%,transparent),transparent)}}
 .q-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{border:1.5px solid var(--q-rule);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;white-space:nowrap}
-.chip.t i{display:inline-block;width:20px;height:2px;background:var(--q-muted);vertical-align:middle;margin-right:8px;position:relative}
-.chip.t i::after{content:"";position:absolute;left:8px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--q-accent)}
+.chip.t{display:inline-flex;align-items:center;gap:8px;border-color:color-mix(in srgb,var(--tc) 45%,var(--q-rule))}
+.pill{display:inline-flex;align-items:center;gap:8px}
+.pill[data-t][aria-pressed=true]{background:color-mix(in srgb,var(--tc) 10%,var(--q-raised));border-color:var(--tc);color:var(--q-ink)}
+.pill[data-t][aria-pressed=true]::before{content:none}
+.pill[data-t][aria-pressed=false] .sg{opacity:.45}
+.q-hint{align-self:center;font-size:14px;color:var(--q-muted);margin-top:4px}
+.q-how{list-style:none;counter-reset:how;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.q-how li{counter-increment:how;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5;color:var(--q-muted)}
+.q-how li::before{content:counter(how);width:28px;height:28px;border-radius:50%;display:grid;place-content:center;background:var(--q-nest);color:var(--q-nest-ink);font-weight:800;font-size:14px}
+.q-how b{color:var(--q-ink)}
+.q-tip{font-size:13px;color:var(--q-muted);margin-top:12px !important}
+.q-tip[hidden]{display:none}
 /* Hallmark · waive 67 · the verb sits in caps as in the Verbisto app's question card, one word, no label role */
 .q-verb{text-align:center;font-size:clamp(28px,5vw,36px);font-weight:800;letter-spacing:.02em;line-height:1.1;text-transform:uppercase}
 .q-en{text-align:center;color:var(--q-muted);font-size:16px;margin:4px 0 16px !important}
@@ -92,7 +121,10 @@ html,body{overflow-x:clip}
 .fix svg{display:none}
 @keyframes draw{to{stroke-dashoffset:0}}
 #q-out{margin-top:16px}
-.verdict{display:inline-block;background:var(--q-miss-bg);color:var(--q-miss);font-size:16px;font-weight:700;border-radius:12px;padding:8px 12px;animation:rise 180ms var(--q-ease)}
+#q-out > *{animation:enter 280ms var(--q-ease) both}
+#q-out > :nth-child(2){animation-delay:50ms}#q-out > :nth-child(3){animation-delay:100ms}#q-out > :nth-child(4){animation-delay:140ms}
+.q-shown{animation:fade 180ms ease-out}
+.verdict{display:inline-block;background:var(--q-miss-bg);color:var(--q-miss);font-size:16px;font-weight:700;border-radius:12px;padding:8px 12px}
 .verdict.ok{background:var(--q-ok-bg);color:var(--q-ok)}
 .q-right{display:flex;align-items:baseline;gap:12px;margin:16px 0 0;flex-wrap:wrap}
 .q-right > span{font-size:14px;font-weight:600;color:var(--q-muted)}
@@ -107,10 +139,13 @@ html,body{overflow-x:clip}
 .q-same span b{color:var(--q-accent);font-weight:700}
 .q-acts{display:grid;gap:12px;margin-top:20px}
 .wrong .q-acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.shake{animation:shake .32s var(--q-ease)}
-@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.q-card.shake{animation:shake 300ms ease-in-out}
+@keyframes shake{25%{transform:translateX(-4px)}55%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
 @keyframes rise{from{opacity:0;transform:translateY(4px)}}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}}
+.quiz:not(.asking) > *{animation:enter 320ms var(--q-ease) both}
+.quiz:not(.asking) > :nth-child(2){animation-delay:40ms}.quiz:not(.asking) > :nth-child(3){animation-delay:80ms}.quiz:not(.asking) > :nth-child(4){animation-delay:110ms}
+.quiz:not(.asking) > :nth-child(5){animation-delay:140ms}.quiz:not(.asking) > :nth-child(6){animation-delay:160ms}.quiz:not(.asking) > :nth-child(n+7){animation-delay:180ms}
 @keyframes fade{from{opacity:0}}
 @property --p{syntax:"<number>";inherits:false;initial-value:0}
 
@@ -118,12 +153,10 @@ html,body{overflow-x:clip}
 .q-score{display:flex;align-items:center;gap:24px;margin:16px 0 20px}
 .ring{--p:0;flex:none;width:120px;height:120px;border-radius:50%;display:grid;place-content:center;text-align:center;
   background:radial-gradient(closest-side,var(--q-sheet) 78%,transparent 79%),conic-gradient(var(--q-accent) calc(var(--p)*1%),var(--q-rule) 0);transition:--p 900ms var(--q-ease)}
-.done > *{animation:enter 300ms var(--q-ease) both}
-.done > :nth-child(2){animation-delay:40ms}.done > :nth-child(3){animation-delay:90ms}.done > :nth-child(4){animation-delay:130ms}.done > :nth-child(5){animation-delay:160ms}.done > :nth-child(6){animation-delay:180ms}
 .ring b{font-size:42px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .ring span{font-size:13px;color:var(--q-muted);font-weight:600}
 .q-tenses p{display:grid;grid-template-columns:132px minmax(0,1fr) 44px;align-items:center;gap:12px;margin:0 0 8px;font-size:15px;font-weight:600}
-.q-tenses i{height:8px;border-radius:4px;background:linear-gradient(var(--q-accent),var(--q-accent)) 0/var(--w) 100% no-repeat,var(--q-rule)}
+.q-tenses i{height:8px;border-radius:4px;background:linear-gradient(var(--tc),var(--tc)) 0/var(--w) 100% no-repeat,var(--q-rule)}
 .q-tenses a{color:inherit;text-decoration:none}
 @media (hover:hover) and (pointer:fine){.q-tenses a:hover,.q-miss a:hover b{color:var(--q-accent)}}
 .q-tenses b{text-align:right;color:var(--q-muted);font-variant-numeric:tabular-nums}
@@ -138,7 +171,7 @@ html,body{overflow-x:clip}
 .q-app span{flex:1;font-size:14px;color:var(--q-muted)}
 .q-app b{display:block;font-size:16px;color:var(--q-ink)}
 .q-app i{font-style:normal;font-size:20px;color:var(--q-accent)}
-@media (prefers-reduced-motion:reduce){.quiz *{animation-name:fade !important;transition-property:opacity,background-color,border-color,color !important}.miss svg path{stroke-dashoffset:0}.ring{transition:none}}
+@media (prefers-reduced-motion:reduce){.qwrap::before{animation:none}.quiz *,.quiz > *{animation-name:fade !important;transition-property:opacity,background-color,border-color,color !important}.miss svg path{stroke-dashoffset:0}.ring{transition:none}}
 @media (max-width:600px){.qwrap{padding:0 12px;margin-top:28px}.quiz{border-radius:20px}.q-tenses p{grid-template-columns:96px minmax(0,1fr) 40px}
   .done .q-acts,.wrong .q-acts{grid-template-columns:minmax(0,1fr)}.q-score{gap:16px}.ring{width:96px;height:96px}.ring b{font-size:34px}.keys button{width:40px;height:44px}.chip{font-size:14px;padding:4px 12px}}
 
@@ -171,20 +204,33 @@ html,body{overflow-x:clip}
 .odd-card span{font-size:14px;font-weight:600;color:var(--q-muted)}
 .odd-card b{font-size:20px;font-weight:700;letter-spacing:-.01em}
 mark{background:var(--q-nest);color:var(--q-nest-ink);border-radius:4px;padding:0 2px;font-weight:800}
+[class*=tc-] mark{background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc)}
+.odd-card a > span{display:flex;align-items:center;gap:8px}
 .t-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.t-nav a{display:flex;flex-direction:column;padding:8px 16px;border-radius:14px;border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);
+.t-nav a{display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);
   text-decoration:none;font-size:15px;font-weight:700;transition:border-color var(--q-fast) var(--q-ease),transform var(--q-fast) var(--q-ease)}
 .t-nav a:active{transform:scale(.97)}
+.t-nav a > span{display:flex;flex-direction:column}
 .t-nav small{font-size:12px;font-weight:600;color:var(--q-muted)}
-.t-nav a.odd small{color:var(--q-accent)}
-@media (hover:hover) and (pointer:fine){.odd-card a:hover,.t-nav a:hover{border-color:var(--q-accent)}}
+.t-nav a.odd small{color:var(--tc)}
+@media (hover:hover) and (pointer:fine){.odd-card a:hover,.t-nav a:hover{border-color:var(--tc)}}
 .tense{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px 40px;align-items:start;margin-top:56px;padding-top:40px;
-  border-top:1.5px solid var(--q-rule);scroll-margin-top:24px}
+  border-top:1.5px solid var(--q-rule);scroll-margin-top:24px;position:relative;isolation:isolate}
+/* the app's spot of the tense's colour, top left of its block (TrainBackdrop.spot*: centre 6 % in, fades to nothing) */
+.tense::before{content:"";position:absolute;z-index:-1;left:-12%;top:-40px;width:60%;height:280px;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 18%,transparent),transparent);opacity:.9}
+.tense:not(.is-odd)::before{opacity:.45}
+.t-scale{margin:16px 0 0;width:216px;color:var(--q-ink)}
+.t-scale .sg{width:100%}
+.body .t-scale p{position:relative;height:1.4em;margin:2px 0 0;font:600 13px/1.4 Manrope,var(--sans);color:var(--q-muted)}
+.t-scale span{position:absolute;left:0}
+.t-scale span:nth-child(2){left:69.4%;transform:translateX(-50%);color:var(--q-ink)}
+.t-scale span:nth-child(3){left:auto;right:0}
 .tense .t-text{min-width:0}
 .body .tense h2{font:800 clamp(24px,4vw,30px)/1.15 Manrope,var(--sans);letter-spacing:-.02em;margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
 .body .tense h2 small{display:block;font:600 15px/1.4 Manrope,var(--sans);color:var(--q-muted);margin:4px 0 0}
 .tense .t-tag{display:inline-block;margin:12px 0 0;padding:4px 12px;border-radius:999px;font:700 13px/1.4 Manrope,var(--sans);background:var(--q-sheet);color:var(--q-muted)}
-.tense.is-odd .t-tag{background:var(--q-nest);color:var(--q-nest-ink)}
+.tense.is-odd .t-tag{background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc)}
 .body .tense p.rule{margin:16px 0 0;font:16px/1.6 Manrope,var(--sans);color:var(--q-muted);max-width:60ch}
 .body .tense p.rule b{color:var(--q-ink);font-weight:700}
 .t-same{margin-top:20px}
@@ -194,12 +240,13 @@ mark{background:var(--q-nest);color:var(--q-nest-ink);border-radius:4px;padding:
 .t-same a,.t-same span{padding:4px 12px;border-radius:999px;border:1.5px solid var(--q-rule);font:600 15px/1.5 Manrope,var(--sans);color:var(--q-muted);text-decoration:none}
 .t-same a{color:var(--q-accent);border-color:color-mix(in oklab,var(--q-accent) 40%,var(--q-rule))}
 .t-forms{width:100%;border-collapse:separate;border-spacing:0;background:var(--q-raised);border:1.5px solid var(--q-rule);border-radius:18px;overflow:hidden;font-family:Manrope,var(--sans)}
+.tense.is-odd .t-forms{border-color:color-mix(in srgb,var(--tc) 35%,var(--q-rule))}
 .t-forms th,.t-forms td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--q-rule)}
 .t-forms tr:last-child > *{border-bottom:0}
 .t-forms th{font-size:13px;font-weight:600;color:var(--q-muted);width:44%}
 .t-forms td{font-size:19px;font-weight:700;color:var(--q-ink)}
 .tense:not(.is-odd) .t-forms{background:transparent}
 .tense:not(.is-odd) .t-forms td{font-weight:600}
-.t-try{grid-column:2;justify-self:start;font:700 14px/1.4 Manrope,var(--sans);color:var(--q-accent);text-decoration:none}
+.t-try{grid-column:2;justify-self:start;font:700 14px/1.4 Manrope,var(--sans);color:var(--tc);text-decoration:none}
 .t-try::after{content:" ↑"}
 @media (max-width:760px){.tense{grid-template-columns:minmax(0,1fr)}.t-try{grid-column:1}.odd-card a{grid-template-columns:minmax(0,1fr);gap:4px}}

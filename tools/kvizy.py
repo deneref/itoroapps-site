@@ -88,6 +88,38 @@ def mark(form, reg):
     return f"{e(form[:i])}<mark>{e(form[i:k])}</mark>{e(form[k:])}"
 
 
+def sign(tid, labels=False):
+    """The app's tense sign (GlyphTenseSign.swift, box 72 x 22): the axis and the 'now' tick in text colour,
+    the mark in the tense's colour. With labels: the big scale of a tense block, as in the app: the axis stretched
+    to the full width (x 3), thickness and dots by the height (x 26/22), 'earlier · now · later' under it."""
+    kx, ky = (3, 26 / 22) if labels else (1, 1)
+    X = lambda x: round(x * kx, 2)
+    Y = lambda y: round(y * ky, 2)
+    a = lambda x0, y0, x1, y1, w=1.2: f'<path class="a" stroke-width="{Y(w)}" d="M{X(x0)} {Y(y0)}L{X(x1)} {Y(y1)}"/>'
+    dot = lambda x, r: f'<circle class="m" cx="{X(x)}" cy="{Y(11)}" r="{Y(r)}"/>'
+    axis, top, mark = a(2, 11, 70, 11), 4, ""
+    if tid == "indefinido":
+        mark = dot(24, 4.2)
+    elif tid == "perfecto":
+        mark = f'<path class="ms" stroke-width="{Y(2.6)}" d="M{X(26)} {Y(11)}L{X(50) - Y(2.1)} {Y(11)}"/>' + dot(26, 4.2)
+    elif tid == "imperfecto":
+        d = f"M{X(6)} {Y(11)}" + "".join(f"Q{X(6 + k * 5 + 2.5)} {Y(11 + (5 if k % 2 else -5))} {X(6 + k * 5 + 5)} {Y(11)}" for k in range(8))
+        mark = f'<path class="ms" stroke-width="{Y(2.4)}" d="{d}"/>'
+    elif tid == "pluscuamperfecto":
+        gap = Y(4.9) / kx
+        axis = a(2, 11, 34 - gap, 11) + a(34 + gap, 11, 70, 11)
+        mark = f'<circle class="ms" stroke-width="{Y(1.6)}" cx="{X(34)}" cy="{Y(11)}" r="{Y(3.6)}"/>' + dot(13, 4.2)
+    elif tid == "futuro":
+        mark = dot(62, 4.2)
+    elif tid == "presente":
+        top, mark = 0.8, dot(36, 3.36) + dot(50, 4.41) + dot(64, 3.36)
+    svg = (f'<svg class="sg{" big" if labels else ""} tc-{tid}" viewBox="0 0 {X(72)} {Y(22)}" aria-hidden="true">'
+           f'{axis}{a(50, top, 50, 18, 1.6)}{mark}</svg>')
+    if labels:
+        return f'<div class="t-scale tc-{tid}" aria-hidden="true">{svg}<p><span>earlier</span><span>now</span><span>later</span></p></div>'
+    return svg
+
+
 def quiz_tense(vid, tid, name, t):
     others = [m for m in t["mates"] if m != vid]
     cls = lambda m: m.removesuffix("se")[-2:]  # -ar / -er / -ir
@@ -97,7 +129,7 @@ def quiz_tense(vid, tid, name, t):
             "ends": [0 if " " in f or tid not in REG else
                      min(suffix([fs[p] for fs in group]), len(REG[tid][cls(vid).replace("ír", "ir")].split()[p]))
                      for p, f in enumerate(t["forms"])],
-            "same": [[m, t["mf"][m]] for m in others[:2]]}
+            "same": [[m, t["mf"][m]] for m in others[:2]], "sign": sign(tid)}
 
 
 def page(vid, v, made):
@@ -119,18 +151,18 @@ def page(vid, v, made):
         mates = [m for m in t["mates"] if m != vid][:8]
         like = "".join((f'<a href="/verbisto/quiz/{m}/" lang="es">{m}</a>' if m in made else f'<span lang="es">{m}</span>') for m in mates)
         tag = "regular" if not bad else "all six irregular" if len(bad) == 6 else f"{len(bad)} of 6 irregular"
-        chips.append(f'<a href="#{tid}"{" class=odd" if bad else ""}>{ES[tid]}<small>{tag}</small></a>')
+        chips.append(f'<a href="#{tid}" class="tc-{tid}{" odd" if bad else ""}">{sign(tid)}<span>{ES[tid]}<small>{tag}</small></span></a>')
         if bad:
             if tid in HABER and len(bad) == 6:  # one participle carries the whole tense: show it once
                 got = t["forms"][0].split(" ", 1)[1]
                 shown = f'{HABER[tid][0]}, {HABER[tid][1]}… + {mark(got, reg[0].split(" ", 1)[1])}'
             else:
                 shown = " · ".join(mark(t["forms"][p], reg[p]) for p in bad[:3]) + (" …" if len(bad) > 3 else "")
-            odd.append(f'<li><a href="#{tid}"><span>{ES[tid]}</span><b lang="es">{shown}</b></a></li>')
+            odd.append(f'<li><a href="#{tid}" class="tc-{tid}"><span>{sign(tid)}{ES[tid]}</span><b lang="es">{shown}</b></a></li>')
         blocks.append(
-            f'<section class="tense{" is-odd" if bad else ""}" id="{tid}">\n'
+            f'<section class="tense tc-{tid}{" is-odd" if bad else ""}" id="{tid}">\n'
             f'<div class="t-text"><h2>{n} <small lang="es">{ES[tid]}</small></h2>\n'
-            f'<p class="t-tag">{tag}</p>\n'
+            f'{sign(tid, True)}<p class="t-tag">{tag}</p>\n'
             f'<p class="rule"><b>{e(t["group"])}.</b> {e(t["rule"])}</p>\n'
             + (f'<div class="t-same"><p>Built the same way: <b>{e(t["group"])}</b></p><div>{like}</div></div>\n' if like else "")
             + f'</div>\n<table class="t-forms"><tbody>{rows}</tbody></table>\n'
@@ -153,7 +185,7 @@ def page(vid, v, made):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=3">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=4">
 <link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
@@ -162,7 +194,7 @@ def page(vid, v, made):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-<script src="/verbisto/quiz/quiz.js?v=3" defer></script>
+<script src="/verbisto/quiz/quiz.js?v=4" defer></script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Verbisto", "item": f"{SITE}/verbisto/"},
         {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": f"{SITE}/verbisto/quiz/"},
@@ -207,7 +239,7 @@ def index(verbs, made):
 <link rel="canonical" href="{SITE}/verbisto/quiz/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=3">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=4">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
 </head>
 <body>
