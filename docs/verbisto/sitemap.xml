@@ -2,12 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://itoroapps.com/verbisto/</loc>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://itoroapps.com/verbisto/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://itoroapps.com/verbisto/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://itoroapps.com/verbisto/"/>
   </url>
   <url>
     <loc>https://itoroapps.com/verbisto/ru/</loc>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://itoroapps.com/verbisto/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://itoroapps.com/verbisto/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://itoroapps.com/verbisto/"/>
