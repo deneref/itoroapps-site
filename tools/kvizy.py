@@ -132,15 +132,88 @@ def quiz_tense(vid, tid, name, t):
             "same": [[m, t["mf"][m]] for m in others[:2]], "sign": sign(tid)}
 
 
-def page(vid, v, made):
+def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
+    """One page of the verb section: the site's bars, the quiz styles, a head, then main."""
+    trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": k + 1, "name": n, "item": u} for k, (n, u) in enumerate(trail)]}
+    kick = "".join(f'<a href="{u.removeprefix(SITE)}">{e(n.lower())}</a>' for n, u in crumbs[:-1])
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} · Verbisto</title>
+<meta name="description" content="{e(desc)}">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=5">
+<link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="itoroapps">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
+<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
+{script}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
+  <nav><a href="/lexito/">léxito</a><a href="/verbisto/" aria-current="true">verbisto</a><a href="/blog/">blog</a></nav>
+</header>
+<header class="head">
+  <nav class="kicker" aria-label="Breadcrumb">{kick}<span>Spain Spanish</span></nav>
+  <h1>{h1}</h1>
+  <p class="dek">{dek}</p>
+</header>
+{before_main}<main class="body">
+{main}</main>
+<footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span><span>No cookies, no analytics on this site.</span></footer>
+</body>
+</html>
+"""
+
+
+def app_box(vid, v, tl, where):
+    free = " and ".join(tid.capitalize() for tid, _, f in tl if f)
+    return (f'<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)">'
+            f'<img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div>'
+            f'<div><h3>{e(v["inf"].capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {free} are free forever.</p>'
+            f'<a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct={where}-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store</a></div></aside>\n')
+
+
+def sources(inf):
+    return (f'<section class="notes"><h2>Sources</h2>\n<ol><li>The forms and rules on this page come from Verbisto\'s verb list, the same data the app uses. '
+            f'Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{e(inf)}">dle.rae.es/{e(inf)}</a></li></ol>\n'
+            f'<p class="checked">Made by the <a href="/about/">itoroapps team</a> · Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>\n')
+
+
+SHORT = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"]
+# phones show one tense of the big table at a time; the chips above it switch
+PICK = """<script>document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".conj-pick button");if(!b)return;
+var c=b.closest(".conj");c.dataset.show=b.dataset.c;c.querySelectorAll(".conj-pick button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});b.scrollIntoView({inline:"nearest",block:"nearest",behavior:"smooth"})});</script>
+"""
+
+
+def conj_page(vid, v, made):
+    """The reference page: the whole verb in one table, then what is odd, then one block per tense."""
     inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
-    url = f"{SITE}/verbisto/quiz/{vid}/"
-    names = ", ".join(n.lower() for _, n, _ in tl)
-    title = f"{inf.capitalize()} conjugation quiz: type every form, vosotros included"
-    desc = (f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. "
-            f"Type each form; a mistake shows which part went wrong.")
-    data = {"verb": inf, "en": v["en"], "persons": PERSONS,
-            "tenses": [quiz_tense(vid, tid, n, v["t"][tid]) for tid, n, _ in tl]}
+    quiz = f"/verbisto/quiz/{vid}/"
+    head = "".join(f'<th scope="col" class="tc-{tid}" data-c="{tid}">{sign(tid)}<span>{ES[tid]}</span></th>' for tid, _, _ in tl)
+    rows = "".join(f'<tr><th scope="row">{who}</th>' + "".join(
+        f'<td class="tc-{tid}" data-c="{tid}" lang="es">{mark(v["t"][tid]["forms"][p], regular(inf, tid)[p])}</td>' for tid, _, _ in tl) + "</tr>"
+        for p, who in enumerate(SHORT))
+    pick = "".join(f'<button type="button" class="tc-{tid}" data-c="{tid}" aria-pressed="{str(k == 0).lower()}">{sign(tid)}{ES[tid]}</button>'
+                   for k, (tid, _, _) in enumerate(tl))
+    table = (f'<section class="conj" data-show="{tl[0][0]}" aria-label="All forms of {e(inf)}">'
+             f'<div class="conj-pick" role="group" aria-label="Tense">{pick}</div>'
+             f'<p class="conj-note">Marked: the part that breaks the regular -{inf.removesuffix("se")[-2:]} pattern.</p>'
+             f'<div class="conj-scroll"><table><thead><tr><td></td>{head}</tr></thead><tbody>{rows}</tbody></table></div></section>\n'
+             f'<a class="conj-cta" href="{quiz}"><span><b>Practise <span lang="es">{e(inf)}</span></b>12 questions. You type each form; a mistake shows which part is off.</span><i aria-hidden="true">→</i></a>\n')
     blocks, odd, chips = [], [], []
     for tid, n, free in tl:
         t = v["t"][tid]
@@ -149,7 +222,7 @@ def page(vid, v, made):
         rows = "".join(f'<tr{" class=odd" if p in bad else ""}><th scope="row">{p_}</th><td lang="es">{mark(f, reg[p])}</td></tr>'
                        for p, (p_, f) in enumerate(zip(PERSONS, t["forms"])))
         mates = [m for m in t["mates"] if m != vid][:8]
-        like = "".join((f'<a href="/verbisto/quiz/{m}/" lang="es">{m}</a>' if m in made else f'<span lang="es">{m}</span>') for m in mates)
+        like = "".join((f'<a href="/verbisto/conjugation/{m}/" lang="es">{m}</a>' if m in made else f'<span lang="es">{m}</span>') for m in mates)
         tag = "regular" if not bad else "all six irregular" if len(bad) == 6 else f"{len(bad)} of 6 irregular"
         chips.append(f'<a href="#{tid}" class="tc-{tid}{" odd" if bad else ""}">{sign(tid)}<span>{ES[tid]}<small>{tag}</small></span></a>')
         if bad:
@@ -166,97 +239,52 @@ def page(vid, v, made):
             f'<p class="rule"><b>{e(t["group"])}.</b> {e(t["rule"])}</p>\n'
             + (f'<div class="t-same"><p>Built the same way: <b>{e(t["group"])}</b></p><div>{like}</div></div>\n' if like else "")
             + f'</div>\n<table class="t-forms"><tbody>{rows}</tbody></table>\n'
-            f'<a class="t-try" href="#quiz" data-t="{tid}">Practise the {n.lower()}</a>\n</section>\n')
+            f'<a class="t-try" href="{quiz}?t={tid}">Practise the {n.lower()}</a>\n</section>\n')
     head = (f'<section class="odd-card" aria-labelledby="odd-h"><h2 id="odd-h">What is irregular in <span lang="es">{e(inf)}</span></h2>'
             + (f'<p>Marked: the part that breaks the regular -{inf.removesuffix("se")[-2:]} pattern.</p><ul>{"".join(odd)}</ul>' if odd else
                f'<p><span lang="es">{e(inf)}</span> is regular in every tense here: learn the endings once and they work.</p>')
             + "</section>\n"
             + f'<nav class="t-nav" aria-label="Tenses">{"".join(chips)}</nav>\n')
-    blocks.insert(0, head)
-    free = [tid.capitalize() for tid, _, f in tl if f]
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} · Verbisto</title>
-<meta name="description" content="{e(desc)}">
-<meta name="color-scheme" content="light dark">
-<link rel="canonical" href="{url}">
-<link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=4">
-<link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="itoroapps">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
-<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-<script src="/verbisto/quiz/quiz.js?v=4" defer></script>
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Verbisto", "item": f"{SITE}/verbisto/"},
-        {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": f"{SITE}/verbisto/quiz/"},
-        {"@type": "ListItem", "position": 3, "name": inf, "item": url}]}, ensure_ascii=False)}</script>
-</head>
-<body>
-<header class="bar">
-  <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a href="/lexito/">léxito</a><a href="/verbisto/" aria-current="true">verbisto</a><a href="/blog/">blog</a></nav>
-</header>
-<header class="head">
-  <nav class="kicker" aria-label="Breadcrumb"><a href="/verbisto/quiz/">verb quizzes</a><span>Spain Spanish</span><span>{len(tl)} tenses</span></nav>
-  <h1><span lang="es">{e(inf.capitalize())}</span> conjugation quiz</h1>
-  <p class="dek"><span lang="es">{e(inf)}</span> — {e(v['en'])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>
-</header>
-<div class="qwrap"><section class="quiz" id="quiz" aria-label="Quiz">
-<script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>
-<noscript><p>The quiz needs JavaScript. The full tables are below.</p></noscript>
-</section></div>
-<main class="body">
-{"".join(blocks)}<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div><div><h3>{e(inf.capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {" and ".join(free)} are free forever.</p><a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct=quiz-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store</a></div></aside>
-<section class="notes"><h2>Sources</h2>
-<ol><li>The forms and rules on this page come from Verbisto's verb list, the same data the app uses. Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{e(inf)}">dle.rae.es/{e(inf)}</a></li></ol>
-<p class="checked">Made by the <a href="/about/">itoroapps team</a> · Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>
-</main>
-<footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span><span>No cookies, no analytics on this site.</span></footer>
-</body>
-</html>
-"""
+    url = f"{SITE}/verbisto/conjugation/{vid}/"
+    names = ", ".join(n.lower() for _, n, _ in tl)
+    return shell(f"{inf.capitalize()} conjugation: every form, vosotros included",
+                 f"All forms of {inf} ({v['en']}) in the {names}, the way Spain uses it. The irregular parts are marked.",
+                 url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
+                 f'<span class="verb" lang="es">{e(inf.capitalize())}</span> conjugation',
+                 f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. All {len(tl)} tenses the way Spain speaks, vosotros included. The irregular parts are marked.',
+                 head + "".join(blocks) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table)
 
 
-def index(verbs, made):
-    items = "".join(f'<li><a href="/verbisto/quiz/{m}/"><b lang="es">{m}</b><span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spanish verb conjugation quizzes, vosotros included · Verbisto</title>
-<meta name="description" content="Free conjugation quizzes for the most used Spanish verbs, the way Spain speaks: type each form, see which part went wrong.">
-<meta name="color-scheme" content="light dark">
-<link rel="canonical" href="{SITE}/verbisto/quiz/">
-<link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=4">
-<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-</head>
-<body>
-<header class="bar">
-  <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a href="/lexito/">léxito</a><a href="/verbisto/" aria-current="true">verbisto</a><a href="/blog/">blog</a></nav>
-</header>
-<header class="head">
-  <nav class="kicker"><a href="/verbisto/">verbisto</a><span>Spain Spanish</span></nav>
-  <h1>Spanish verb quizzes</h1>
-  <p class="dek">Pick a verb and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>
-</header>
-<main class="body"><ul class="verbs">{items}</ul></main>
-<footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span><span>No cookies, no analytics on this site.</span></footer>
-</body>
-</html>
-"""
+def page(vid, v, made):
+    """The quiz page: the quiz alone; the reference is a page of its own."""
+    inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
+    url = f"{SITE}/verbisto/quiz/{vid}/"
+    names = ", ".join(n.lower() for _, n, _ in tl)
+    data = {"verb": inf, "en": v["en"], "persons": PERSONS, "ref": f"/verbisto/conjugation/{vid}/",
+            "tenses": [quiz_tense(vid, tid, n, v["t"][tid]) for tid, n, _ in tl]}
+    quiz = (f'<div class="qwrap"><section class="quiz" id="quiz" aria-label="Quiz">\n'
+            f'<script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>\n'
+            f'<noscript><p>The quiz needs JavaScript. <a href="{data["ref"]}">All forms of {e(inf)}</a> are on their own page.</p></noscript>\n'
+            f'</section></div>\n')
+    ref = (f'<a class="ref-card" href="{data["ref"]}"><span><b>All forms of <span lang="es">{e(inf)}</span></b>'
+           f'Every tense in one table, the irregular parts marked, the rule for each tense.</span><i aria-hidden="true">→</i></a>\n')
+    return shell(f"{inf.capitalize()} conjugation quiz: type every form, vosotros included",
+                 f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. Type each form; a mistake shows which part went wrong.",
+                 url, [("Verb quizzes", f"{SITE}/verbisto/quiz/"), (inf, url)],
+                 f'<span class="verb" lang="es">{e(inf.capitalize())}</span> quiz',
+                 f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.',
+                 ref + app_box(vid, v, tl, "quiz") + sources(inf),
+                 script='<script src="/verbisto/quiz/quiz.js?v=5" defer></script>\n', before_main=quiz)
+
+
+def index(verbs, made, kind):
+    quiz = kind == "quiz"
+    base = "/verbisto/quiz/" if quiz else "/verbisto/conjugation/"
+    items = "".join(f'<li><a href="{base}{m}/"><b lang="es">{m}</b><span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
+    title = "Spanish verb quizzes" if quiz else "Spanish verb conjugation"
+    dek = ("Pick a verb and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark." if quiz else
+           "Every form of the most used verbs, the way Spain speaks, vosotros included. The irregular parts are marked.")
+    return shell(f"{title}, vosotros included", dek, f"{SITE}{base}", [(title, f"{SITE}{base}")], title, dek, f'<ul class="verbs">{items}</ul>\n')
 
 
 def main(args):
@@ -266,10 +294,13 @@ def main(args):
     if bad:
         sys.exit(f"not in the app: {bad}")
     made = sorted({p.name for p in OUT.iterdir() if (p / "index.html").exists()} | set(want)) if OUT.exists() else sorted(want)
+    REF = OUT.parent / "conjugation"
     for vid in made:  # every page again, so "same pattern" links reach new pages
-        (OUT / vid).mkdir(parents=True, exist_ok=True)
-        (OUT / vid / "index.html").write_text(page(vid, verbs[vid], set(made)), encoding="utf-8")
-    (OUT / "index.html").write_text(index(verbs, made), encoding="utf-8")
+        for d, build in ((OUT, page), (REF, conj_page)):
+            (d / vid).mkdir(parents=True, exist_ok=True)
+            (d / vid / "index.html").write_text(build(vid, verbs[vid], set(made)), encoding="utf-8")
+    (OUT / "index.html").write_text(index(verbs, made, "quiz"), encoding="utf-8")
+    (REF / "index.html").write_text(index(verbs, made, "conj"), encoding="utf-8")
     print(f"{len(made)} quiz pages: {', '.join(made)}")
 
 

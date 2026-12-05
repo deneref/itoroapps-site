@@ -247,13 +247,64 @@ mark{background:var(--q-nest);color:var(--q-nest-ink);border-radius:4px;padding:
 .t-same a,.t-same span{padding:4px 12px;border-radius:999px;border:1.5px solid var(--q-rule);font:600 15px/1.5 Manrope,var(--sans);color:var(--q-muted);text-decoration:none}
 .t-same a{color:var(--q-accent);border-color:color-mix(in oklab,var(--q-accent) 40%,var(--q-rule))}
 .t-forms{width:100%;border-collapse:separate;border-spacing:0;background:var(--q-raised);border:1.5px solid var(--q-rule);border-radius:18px;overflow:hidden;font-family:Manrope,var(--sans)}
-.tense.is-odd .t-forms{border-color:color-mix(in srgb,var(--tc) 35%,var(--q-rule))}
+.tense .t-forms{border-color:color-mix(in srgb,var(--tc) 22%,var(--q-rule))}
+.tense.is-odd .t-forms{border-color:color-mix(in srgb,var(--tc) 40%,var(--q-rule))}
 .t-forms th,.t-forms td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--q-rule)}
 .t-forms tr:last-child > *{border-bottom:0}
 .t-forms th{font-size:13px;font-weight:600;color:var(--q-muted);width:44%}
 .t-forms td{font-size:19px;font-weight:700;color:var(--q-ink)}
-.tense:not(.is-odd) .t-forms{background:transparent}
 .tense:not(.is-odd) .t-forms td{font-weight:600}
 .t-try{grid-column:2;justify-self:start;font:700 14px/1.4 Manrope,var(--sans);color:var(--tc);text-decoration:none}
-.t-try::after{content:" ↑"}
+.t-try::after{content:" →"}
 @media (max-width:760px){.tense{grid-template-columns:minmax(0,1fr)}.t-try{grid-column:1}.odd-card a{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* the verb in the title */
+.head h1 .verb{color:var(--q-accent)}
+
+/* reference page: the whole verb in one table, tense colours on the columns */
+.conj{max-width:1040px;margin:28px auto 0;padding:0 24px;font-family:Manrope,var(--sans)}
+.conj-note{margin:0 0 12px;font-size:14px;color:var(--q-muted)}
+.conj-pick{display:none}
+.conj-scroll{overflow-x:auto;border:1.5px solid var(--q-rule);border-radius:20px;background:var(--q-raised)}
+.conj table{border-collapse:collapse;width:100%;color:var(--q-ink)}
+.conj th,.conj td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--q-rule);white-space:nowrap}
+.conj tr:last-child > *{border-bottom:0}
+.conj thead th{font-size:13px;font-weight:700;vertical-align:bottom;border-bottom:2px solid var(--tc)}
+.conj thead th span{display:block;margin-top:4px}
+.conj thead .sg{width:44px}
+.conj tbody th{font-size:13px;font-weight:600;color:var(--q-muted);white-space:normal;min-width:72px}
+.conj td{font-size:17px;font-weight:700}
+.conj td + td,.conj th + th{border-left:1px solid var(--q-rule)}
+.conj-cta,.ref-card{display:flex;align-items:center;gap:20px;max-width:820px;margin:28px auto 0;padding:20px 24px;border-radius:20px;text-decoration:none;font-family:Manrope,var(--sans);
+  transition:transform var(--q-fast) var(--q-ease),filter var(--q-fast) var(--q-ease)}
+.conj-cta{background:var(--q-navy);color:var(--q-on-navy);box-shadow:0 4px 0 var(--q-navy-edge)}
+.conj-cta:active,.ref-card:active{transform:scale(.99)}
+.conj-cta > span,.ref-card > span{font-size:15px;line-height:1.45;opacity:.9}
+.conj-cta b,.ref-card b{display:block;font-size:20px;font-weight:800;opacity:1}
+.conj-cta i,.ref-card i{margin-left:auto;font-style:normal;font-size:26px}
+.ref-card{grid-column:1/-1;width:100%;margin-top:40px;background:var(--q-sheet);color:var(--q-ink);border:1.5px solid var(--q-rule)}
+.ref-card > span{color:var(--q-muted)}
+.ref-card b{color:var(--q-ink)}
+.ref-card i{color:var(--q-accent)}
+@media (hover:hover) and (pointer:fine){.conj-cta:hover{filter:brightness(1.12)}.ref-card:hover{border-color:var(--q-accent)}}
+/* phones: one tense at a time, picked by the chips; the table is two clear columns */
+@media (max-width:700px){
+  .conj{padding:0 12px}
+  .conj-pick{display:flex;gap:8px;overflow-x:auto;margin:0 -12px 12px;padding:2px 12px 4px;scrollbar-width:none}
+  .conj-pick::-webkit-scrollbar{display:none}
+  .conj-pick button{flex:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);
+    border-radius:999px;padding:8px 14px;font:600 15px Manrope,var(--sans);transition:background-color var(--q-fast) var(--q-ease),border-color var(--q-fast) var(--q-ease)}
+  .conj-pick button .sg{width:30px}
+  .conj-pick button[aria-pressed=true]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 10%,var(--q-raised))}
+  .conj table [data-c]{display:none}
+  .conj thead{display:none}
+  .conj-scroll{overflow:visible;border-color:color-mix(in srgb,var(--q-rule) 60%,transparent)}
+  .conj td{font-size:22px;width:60%}
+  .conj th,.conj td{padding:14px 16px}
+  .conj td + td{border-left:0}
+  .conj-cta,.ref-card{margin:20px 12px 0;padding:16px 18px;gap:12px}
+  .ref-card{width:auto}
+  .conj-cta b,.ref-card b{font-size:18px}
+  .t-scale{width:180px}
+}
+@media (max-width:700px){.conj[data-show=presente] table [data-c=presente]{display:table-cell}.conj[data-show=indefinido] table [data-c=indefinido]{display:table-cell}.conj[data-show=imperfecto] table [data-c=imperfecto]{display:table-cell}.conj[data-show=perfecto] table [data-c=perfecto]{display:table-cell}.conj[data-show=pluscuamperfecto] table [data-c=pluscuamperfecto]{display:table-cell}.conj[data-show=futuro] table [data-c=futuro]{display:table-cell}}

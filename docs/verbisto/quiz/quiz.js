@@ -70,7 +70,7 @@
       '<button type="button" class="q-go" id="q-start">Start</button>' +
       '<ol class="q-how"><li><span><b>Pick the tenses.</b> All are on; tap one to leave it out.</span></li>' +
       "<li><span><b>Type the form</b> for the person on the card. For an accent, tap ´ or type ' after the letter.</span></li>" +
-      "<li><span><b>Miss one?</b> You see which part is off, the rule and verbs built the same way. The tables below the quiz have every form.</span></li></ol>";
+      "<li><span><b>Miss one?</b> You see which part is off, the rule and verbs built the same way. Every form is one link away, under the quiz.</span></li></ol>";
     box.querySelectorAll("[data-t]").forEach(function (b) {
       b.onclick = function () { on[b.dataset.t] = !on[b.dataset.t]; b.setAttribute("aria-pressed", on[b.dataset.t]); };
     });
@@ -212,10 +212,10 @@
       (best > 2 ? '<p class="q-note">Best run: ' + best + " in a row.</p>" : "") + "</div></div>" +
       '<div class="q-tenses">' + Object.keys(by).map(function (k) {
         var id = D.tenses.filter(function (t) { return t.es === k; })[0].id;
-        return '<p class="tc-' + id + '"><a href="#' + id + '">' + esc(k) + '</a><i style="--w:' + Math.round(by[k][0] / by[k][1] * 100) + '%"></i><b>' + by[k][0] + "/" + by[k][1] + "</b></p>";
+        return '<p class="tc-' + id + '"><a href="' + D.ref + "#" + id + '">' + esc(k) + '</a><i style="--w:' + Math.round(by[k][0] / by[k][1] * 100) + '%"></i><b>' + by[k][0] + "/" + by[k][1] + "</b></p>";
       }).join("") + "</div>" +
       (wrong.length ? '<ul class="q-miss">' + wrong.map(function (q) {
-        return '<li><a href="#' + q.t.id + '"><span>' + esc(D.persons[q.p].split(" ")[0]) + " · " + esc(q.t.es) + '</span><b lang="es">' + esc(q.t.forms[q.p]) + "</b></a></li>";
+        return '<li><a href="' + D.ref + "#" + q.t.id + '"><span>' + esc(D.persons[q.p].split(" ")[0]) + " · " + esc(q.t.es) + '</span><b lang="es">' + esc(q.t.forms[q.p]) + "</b></a></li>";
       }).join("") + "</ul>" : "") +
       '<div class="q-acts">' + (wrong.length ? '<button type="button" class="q-go" id="q-again">Retry the ' + wrong.length + " mistake" + (wrong.length > 1 ? "s" : "") + "</button>" : "") +
       '<button type="button" class="q-alt" id="q-new">New round</button></div>' +
@@ -229,15 +229,9 @@
     box.querySelector("#q-new").onclick = setup;
   }
 
-  // "Practise the preterite" under a tense block: a round of that tense only
-  document.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest("a.t-try[data-t]");
-    if (!a) return;
-    ev.preventDefault();
-    D.tenses.forEach(function (t) { on[t.id] = t.id === a.dataset.t; });
-    setup();
-    start(null, true);
-  });
+  // from a tense block on the reference page (?t=imperfecto): only that tense is on
+  var only = new URLSearchParams(location.search).get("t");
+  if (only && D.tenses.some(function (t) { return t.id === only; })) D.tenses.forEach(function (t) { on[t.id] = t.id === only; });
 
   setup();
 })();
