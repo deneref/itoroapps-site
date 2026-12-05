@@ -1,5 +1,6 @@
 ---
 data: 2026-12-02
+izmeneno: 2026-12-05
 ploshchadka: blog
 zhanr: справочная статья (грамматика)
 status: опубликовано
@@ -67,7 +68,7 @@ It depends on the tense, and in the imperfect it also depends on the verb. In my
 
 The future gave me no exceptions to count, because all 92 vosotros futures in the list end in -éis with the mark.[^2] The regular present carries a mark as well, in habláis, coméis and vivís.[^1]
 
-Verbisto, my iPhone app for Spain Spanish, drills the vosotros forms of the past tenses and the future. You type every letter, and it shows which part was wrong: the stem, the ending, the accent mark, the helper verb or the participle.
+Verbisto, my iPhone app for Spain Spanish, drills the vosotros forms of the present, the past tenses and the future. You type every letter, and it shows which part was wrong: the stem, the ending, the accent mark, the helper verb or the participle.
 
 [app]
 

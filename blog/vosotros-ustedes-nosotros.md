@@ -1,5 +1,6 @@
 ---
 data: 2026-12-04
+izmeneno: 2026-12-05
 ploshchadka: blog
 zhanr: справочная статья (грамматика)
 status: опубликовано
@@ -53,7 +54,7 @@ They look related, and the DPD confirms that they are. It defines the voseo of S
 
 For its object pronoun and possessive, though, vos borrows from tú and not from vosotros, so it takes te, tu and tuyo. The DPD's example is "Vos te quedás pensativo".[^3] The endings vary by region and social group, and the DPD notes that not all of them are accepted in educated usage.[^3]
 
-Verbisto, my iPhone app for Spain Spanish, drills vosotros in every tense it covers. Vos and the present tense are not in it.
+Verbisto, my iPhone app for Spain Spanish, drills vosotros in every tense it covers, and the present and the preterite are in its free part. Vos is not in it.
 
 [app]
 
