@@ -56,6 +56,38 @@ REG = {  # regular person endings: a group's shared ending never counts longer t
     "futuro": {k: "é ás á emos éis án" for k in ("ar", "er", "ir")}}
 
 
+HABER = {"perfecto": "he has ha hemos habéis han".split(),
+         "pluscuamperfecto": "había habías había habíamos habíais habían".split()}
+
+
+def regular(inf, tid):
+    """The six forms the verb would have if it followed its class: what the page compares against."""
+    base = inf.removesuffix("se")
+    stem, c = base[:-2], base[-2:].replace("ír", "ir")
+    if tid in HABER:
+        return [f"{h} {stem}{'ado' if c == 'ar' else 'ido'}" for h in HABER[tid]]
+    if tid == "futuro":
+        return [base + x for x in REG[tid][c].split()]
+    return [stem + x for x in REG[tid][c].split()]
+
+
+def mark(form, reg):
+    """The form as HTML with the part that differs from the regular one in <mark>; plain when it is regular."""
+    if form == reg:
+        return e(form)
+    i = 0
+    while i < min(len(form), len(reg)) and form[i] == reg[i]:
+        i += 1
+    j = 0
+    while j < min(len(form), len(reg)) - i and form[-1 - j] == reg[-1 - j]:
+        j += 1
+    k = len(form) - j
+    if k <= i:  # the form is the regular one with letters cut out: mark the letter at the cut
+        k = i + 1 if i < len(form) else i
+        i = k - 1
+    return f"{e(form[:i])}<mark>{e(form[i:k])}</mark>{e(form[k:])}"
+
+
 def quiz_tense(vid, tid, name, t):
     others = [m for m in t["mates"] if m != vid]
     cls = lambda m: m.removesuffix("se")[-2:]  # -ar / -er / -ir
@@ -77,17 +109,38 @@ def page(vid, v, made):
             f"Type each form; a mistake shows which part went wrong.")
     data = {"verb": inf, "en": v["en"], "persons": PERSONS,
             "tenses": [quiz_tense(vid, tid, n, v["t"][tid]) for tid, n, _ in tl]}
-    blocks = []
+    blocks, odd, chips = [], [], []
     for tid, n, free in tl:
         t = v["t"][tid]
-        rows = "".join(f'<tr><th scope="row">{p}</th><td lang="es">{e(f)}</td></tr>' for p, f in zip(PERSONS, t["forms"]))
+        reg = regular(inf, tid)
+        bad = [p for p, f in enumerate(t["forms"]) if f != reg[p]]
+        rows = "".join(f'<tr{" class=odd" if p in bad else ""}><th scope="row">{p_}</th><td lang="es">{mark(f, reg[p])}</td></tr>'
+                       for p, (p_, f) in enumerate(zip(PERSONS, t["forms"])))
         mates = [m for m in t["mates"] if m != vid][:8]
-        like = ", ".join((f'<a href="/verbisto/quiz/{m}/">{m}</a>' if m in made else m) for m in mates)
+        like = "".join((f'<a href="/verbisto/quiz/{m}/" lang="es">{m}</a>' if m in made else f'<span lang="es">{m}</span>') for m in mates)
+        tag = "regular" if not bad else "all six irregular" if len(bad) == 6 else f"{len(bad)} of 6 irregular"
+        chips.append(f'<a href="#{tid}"{" class=odd" if bad else ""}>{ES[tid]}<small>{tag}</small></a>')
+        if bad:
+            if tid in HABER and len(bad) == 6:  # one participle carries the whole tense: show it once
+                got = t["forms"][0].split(" ", 1)[1]
+                shown = f'{HABER[tid][0]}, {HABER[tid][1]}… + {mark(got, reg[0].split(" ", 1)[1])}'
+            else:
+                shown = " · ".join(mark(t["forms"][p], reg[p]) for p in bad[:3]) + (" …" if len(bad) > 3 else "")
+            odd.append(f'<li><a href="#{tid}"><span>{ES[tid]}</span><b lang="es">{shown}</b></a></li>')
         blocks.append(
-            f'<h2 id="{tid}">{n} <small lang="es">{tid}</small></h2>\n'
+            f'<section class="tense{" is-odd" if bad else ""}" id="{tid}">\n'
+            f'<div class="t-text"><h2>{n} <small lang="es">{ES[tid]}</small></h2>\n'
+            f'<p class="t-tag">{tag}</p>\n'
             f'<p class="rule"><b>{e(t["group"])}.</b> {e(t["rule"])}</p>\n'
-            f'<div class="grid"><table><tbody>{rows}</tbody></table></div>\n'
-            + (f'<p class="cap">Same pattern in the {n.lower()}: <span lang="es">{like}</span></p>\n' if like else ""))
+            + (f'<div class="t-same"><p>Built the same way: <b>{e(t["group"])}</b></p><div>{like}</div></div>\n' if like else "")
+            + f'</div>\n<table class="t-forms"><tbody>{rows}</tbody></table>\n'
+            f'<a class="t-try" href="#quiz" data-t="{tid}">Practise the {n.lower()}</a>\n</section>\n')
+    head = (f'<section class="odd-card" aria-labelledby="odd-h"><h2 id="odd-h">What is irregular in <span lang="es">{e(inf)}</span></h2>'
+            + (f'<p>Marked: the part that breaks the regular -{inf.removesuffix("se")[-2:]} pattern.</p><ul>{"".join(odd)}</ul>' if odd else
+               f'<p><span lang="es">{e(inf)}</span> is regular in every tense here: learn the endings once and they work.</p>')
+            + "</section>\n"
+            + f'<nav class="t-nav" aria-label="Tenses">{"".join(chips)}</nav>\n')
+    blocks.insert(0, head)
     free = [tid.capitalize() for tid, _, f in tl if f]
     return f"""<!doctype html>
 <html lang="en">
@@ -100,7 +153,7 @@ def page(vid, v, made):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=2">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=3">
 <link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
@@ -109,7 +162,7 @@ def page(vid, v, made):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-<script src="/verbisto/quiz/quiz.js?v=2" defer></script>
+<script src="/verbisto/quiz/quiz.js?v=3" defer></script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Verbisto", "item": f"{SITE}/verbisto/"},
         {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": f"{SITE}/verbisto/quiz/"},
@@ -130,7 +183,7 @@ def page(vid, v, made):
 <noscript><p>The quiz needs JavaScript. The full tables are below.</p></noscript>
 </section></div>
 <main class="body">
-{"".join(blocks)}<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div><div><p class="k">Practise it every day</p><h3>{e(inf.capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {" and ".join(free)} are free forever.</p><a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct=quiz-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store →</a></div></aside>
+{"".join(blocks)}<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div><div><h3>{e(inf.capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {" and ".join(free)} are free forever.</p><a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct=quiz-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store</a></div></aside>
 <section class="notes"><h2>Sources</h2>
 <ol><li>The forms and rules on this page come from Verbisto's verb list, the same data the app uses. Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{e(inf)}">dle.rae.es/{e(inf)}</a></li></ol>
 <p class="checked">Made by the <a href="/about/">itoroapps team</a> · Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>
@@ -154,7 +207,7 @@ def index(verbs, made):
 <link rel="canonical" href="{SITE}/verbisto/quiz/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=2">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=3">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
 </head>
 <body>

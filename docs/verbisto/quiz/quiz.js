@@ -158,18 +158,32 @@
       '<div class="q-score"><div class="ring" style="--p:' + pct + '"><b>' + ok + "</b><span>of " + n + "</span></div><div><h2 class=\"q-h\">" + say + "</h2>" +
       (best > 2 ? '<p class="q-note">Best run: ' + best + " in a row.</p>" : "") + "</div></div>" +
       '<div class="q-tenses">' + Object.keys(by).map(function (k) {
-        return '<p><span>' + esc(k) + '</span><i style="--w:' + Math.round(by[k][0] / by[k][1] * 100) + '%"></i><b>' + by[k][0] + "/" + by[k][1] + "</b></p>";
+        var id = D.tenses.filter(function (t) { return t.es === k; })[0].id;
+        return '<p><a href="#' + id + '">' + esc(k) + '</a><i style="--w:' + Math.round(by[k][0] / by[k][1] * 100) + '%"></i><b>' + by[k][0] + "/" + by[k][1] + "</b></p>";
       }).join("") + "</div>" +
       (wrong.length ? '<ul class="q-miss">' + wrong.map(function (q) {
-        return '<li><span>' + esc(D.persons[q.p].split(" ")[0]) + " · " + esc(q.t.es) + '</span><b lang="es">' + esc(q.t.forms[q.p]) + "</b></li>";
+        return '<li><a href="#' + q.t.id + '"><span>' + esc(D.persons[q.p].split(" ")[0]) + " · " + esc(q.t.es) + '</span><b lang="es">' + esc(q.t.forms[q.p]) + "</b></a></li>";
       }).join("") + "</ul>" : "") +
       '<div class="q-acts">' + (wrong.length ? '<button type="button" class="q-go" id="q-again">Retry the ' + wrong.length + " mistake" + (wrong.length > 1 ? "s" : "") + "</button>" : "") +
       '<button type="button" class="q-alt" id="q-new">New round</button></div>' +
       '<a class="q-app" href="#app"><img src="/verbisto/img/ikonka-120.png" alt="" width="44" height="44"><span><b>Keep it in Verbisto</b>The app brings back the forms you miss until they stick.</span><i aria-hidden="true">↓</i></a>';
+    var ring = box.querySelector(".ring");
+    ring.style.setProperty("--p", 0);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ring.style.setProperty("--p", pct); }); });
     var a = box.querySelector("#q-again");
     if (a) a.onclick = function () { start(wrong.slice()); };
     box.querySelector("#q-new").onclick = setup;
   }
+
+  // "Practise the preterite" under a tense block: a round of that tense only
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a.t-try[data-t]");
+    if (!a) return;
+    ev.preventDefault();
+    D.tenses.forEach(function (t) { on[t.id] = t.id === a.dataset.t; });
+    setup();
+    start(null, true);
+  });
 
   setup();
 })();
