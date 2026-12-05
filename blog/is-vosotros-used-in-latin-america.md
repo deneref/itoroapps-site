@@ -69,4 +69,4 @@ Verbisto, my iPhone app for Spain Spanish, drills vosotros in every tense it cov
 
 - Real Academia Española and ASALE, Diccionario panhispánico de dudas, 2nd ed., entry "vosotros", sections 1 and 2: https://www.rae.es/dpd/vosotros (read 27 Nov 2026)
 - Real Academia Española and ASALE, Diccionario panhispánico de dudas, 2nd ed., entry "usted", sections 2 to 4: https://www.rae.es/dpd/usted (read 27 Nov 2026)
-- The vosotros forms in the table come from my app's verb list (117 verbs), counted 27 Nov 2026. The present tense forms are not in the app; they are the standard forms, checked against the DPD examples.
+- The vosotros forms in the table come from my app's verb list (117 verbs), counted 27 Nov 2026. The present tense forms were not in the app yet on that date; they are the standard forms, checked against the DPD examples.
