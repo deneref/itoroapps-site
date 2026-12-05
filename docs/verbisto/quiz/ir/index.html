@@ -9,7 +9,8 @@
 <link rel="canonical" href="https://itoroapps.com/verbisto/quiz/ir/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=1">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=2">
+<link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
 <meta property="og:title" content="Ir conjugation quiz: type every form, vosotros included">
@@ -17,7 +18,7 @@
 <meta property="og:url" content="https://itoroapps.com/verbisto/quiz/ir/">
 <meta property="og:image" content="https://itoroapps.com/verbisto/img/og-en.jpg">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-<script src="/verbisto/quiz/quiz.js?v=1" defer></script>
+<script src="/verbisto/quiz/quiz.js?v=2" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verbisto", "item": "https://itoroapps.com/verbisto/"}, {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": "https://itoroapps.com/verbisto/quiz/"}, {"@type": "ListItem", "position": 3, "name": "ir", "item": "https://itoroapps.com/verbisto/quiz/ir/"}]}</script>
 </head>
 <body>
@@ -30,11 +31,11 @@
   <h1><span lang="es">Ir</span> conjugation quiz</h1>
   <p class="dek"><span lang="es">ir</span> — to go. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>
 </header>
-<main class="body">
-<section class="quiz" id="quiz" aria-label="Quiz">
-<script type="application/json" id="quiz-data">{"verb": "ir", "persons": ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"], "tenses": [{"id": "presente", "name": "Present", "forms": ["voy", "vas", "va", "vamos", "vais", "van"], "rule": "No rule gives these six verbs: they have to be known whole. Yo is the form most often irregular, and four of the six end it in -oy."}, {"id": "indefinido", "name": "Preterite", "forms": ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"], "rule": "In the indefinido ir and ser are identical: the same form means both 'went' and 'was', and context decides. The one-syllable forms in this group carry no accent."}, {"id": "imperfecto", "name": "Imperfect", "forms": ["iba", "ibas", "iba", "íbamos", "ibais", "iban"], "rule": "Only three verbs are irregular in the imperfecto. Ir and ser take a stem of their own and a short set: -a, -as, -a, -amos, -ais, -an. Only nosotros carries an accent, on the stem vowel. Ver keeps the e of its infinitive before the ordinary -ía set."}, {"id": "futuro", "name": "Future", "forms": ["iré", "irás", "irá", "iremos", "iréis", "irán"], "rule": "The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos."}]}</script>
+<div class="qwrap"><section class="quiz" id="quiz" aria-label="Quiz">
+<script type="application/json" id="quiz-data">{"verb": "ir", "en": "to go", "persons": ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"], "tenses": [{"id": "presente", "name": "Present", "es": "Presente", "forms": ["voy", "vas", "va", "vamos", "vais", "van"], "rule": "No rule gives these six verbs: they have to be known whole. Yo is the form most often irregular, and four of the six end it in -oy.", "ends": [0, 1, 0, 3, 2, 1], "same": [["estar", ["estoy", "estás", "está", "estamos", "estáis", "están"]], ["saber", ["sé", "sabes", "sabe", "sabemos", "sabéis", "saben"]]]}, {"id": "indefinido", "name": "Preterite", "es": "P. Indefinido", "forms": ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"], "rule": "In the indefinido ir and ser are identical: the same form means both 'went' and 'was', and context decides. The one-syllable forms in this group carry no accent.", "ends": [1, 4, 0, 4, 6, 4], "same": [["ser", ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"]], ["dar", ["di", "diste", "dio", "dimos", "disteis", "dieron"]]]}, {"id": "imperfecto", "name": "Imperfect", "es": "Imperfecto", "forms": ["iba", "ibas", "iba", "íbamos", "ibais", "iban"], "rule": "Only three verbs are irregular in the imperfecto. Ir and ser take a stem of their own and a short set: -a, -as, -a, -amos, -ais, -an. Only nosotros carries an accent, on the stem vowel. Ver keeps the e of its infinitive before the ordinary -ía set.", "ends": [1, 2, 1, 4, 3, 2], "same": [["ser", ["era", "eras", "era", "éramos", "erais", "eran"]], ["ver", ["veía", "veías", "veía", "veíamos", "veíais", "veían"]]]}, {"id": "futuro", "name": "Future", "es": "Futuro", "forms": ["iré", "irás", "irá", "iremos", "iréis", "irán"], "rule": "The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.", "ends": [1, 2, 1, 4, 3, 2], "same": [["hablar", ["hablaré", "hablarás", "hablará", "hablaremos", "hablaréis", "hablarán"]], ["trabajar", ["trabajaré", "trabajarás", "trabajará", "trabajaremos", "trabajaréis", "trabajarán"]]]}]}</script>
 <noscript><p>The quiz needs JavaScript. The full tables are below.</p></noscript>
-</section>
+</section></div>
+<main class="body">
 <h2 id="presente">Present <small lang="es">presente</small></h2>
 <p class="rule"><b>Most common irregulars.</b> No rule gives these six verbs: they have to be known whole. Yo is the form most often irregular, and four of the six end it in -oy.</p>
 <div class="grid"><table><tbody><tr><th scope="row">yo</th><td lang="es">voy</td></tr><tr><th scope="row">tú</th><td lang="es">vas</td></tr><tr><th scope="row">él / ella / usted</th><td lang="es">va</td></tr><tr><th scope="row">nosotros</th><td lang="es">vamos</td></tr><tr><th scope="row">vosotros</th><td lang="es">vais</td></tr><tr><th scope="row">ellos / ellas / ustedes</th><td lang="es">van</td></tr></tbody></table></div>

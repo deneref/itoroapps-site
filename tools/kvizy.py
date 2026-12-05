@@ -30,8 +30,42 @@ def load():
             for v in u["verbs"]:
                 d = verbs.setdefault(v["verbId"], {"inf": v["infinitive"], "en": v["translation"]["en"], "t": {}})
                 d["t"][tid] = {"forms": v["forms"], "unit": u["unitId"], "group": u["title"]["en"],
-                               "rule": u["microRule"]["en"], "mates": [x["verbId"] for x in u["verbs"]]}
+                               "rule": u["microRule"]["en"], "mates": [x["verbId"] for x in u["verbs"]],
+                               "mf": {x["verbId"]: x["forms"] for x in u["verbs"]}}
     return verbs
+
+
+ES = {"presente": "Presente", "indefinido": "P. Indefinido", "imperfecto": "Imperfecto", "perfecto": "P. Perfecto",
+      "pluscuamperfecto": "Pluscuamperfecto", "futuro": "Futuro"}
+
+
+def suffix(words):
+    """Longest ending all the forms share: the person ending of this group (0 when the group is too small to say)."""
+    if len(words) < 3:
+        return 0
+    n = 0
+    while all(len(w) > n + 1 for w in words) and len({w[-1 - n] for w in words}) == 1:
+        n += 1
+    return n
+
+
+REG = {  # regular person endings: a group's shared ending never counts longer than these
+    "presente": {"ar": "o as a amos áis an", "er": "o es e emos éis en", "ir": "o es e imos ís en"},
+    "indefinido": {"ar": "é aste ó amos asteis aron", "er": "í iste ió imos isteis ieron", "ir": "í iste ió imos isteis ieron"},
+    "imperfecto": {"ar": "aba abas aba ábamos abais aban", "er": "ía ías ía íamos íais ían", "ir": "ía ías ía íamos íais ían"},
+    "futuro": {k: "é ás á emos éis án" for k in ("ar", "er", "ir")}}
+
+
+def quiz_tense(vid, tid, name, t):
+    others = [m for m in t["mates"] if m != vid]
+    cls = lambda m: m.removesuffix("se")[-2:]  # -ar / -er / -ir
+    kin = [fs for m, fs in t["mf"].items() if cls(m) == cls(vid)]
+    group = kin if len(kin) >= 3 else list(t["mf"].values())
+    return {"id": tid, "name": name, "es": ES[tid], "forms": t["forms"], "rule": t["rule"],
+            "ends": [0 if " " in f or tid not in REG else
+                     min(suffix([fs[p] for fs in group]), len(REG[tid][cls(vid).replace("ír", "ir")].split()[p]))
+                     for p, f in enumerate(t["forms"])],
+            "same": [[m, t["mf"][m]] for m in others[:2]]}
 
 
 def page(vid, v, made):
@@ -41,8 +75,8 @@ def page(vid, v, made):
     title = f"{inf.capitalize()} conjugation quiz: type every form, vosotros included"
     desc = (f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. "
             f"Type each form; a mistake shows which part went wrong.")
-    data = {"verb": inf, "persons": PERSONS,
-            "tenses": [{"id": tid, "name": n, "forms": v["t"][tid]["forms"], "rule": v["t"][tid]["rule"]} for tid, n, _ in tl]}
+    data = {"verb": inf, "en": v["en"], "persons": PERSONS,
+            "tenses": [quiz_tense(vid, tid, n, v["t"][tid]) for tid, n, _ in tl]}
     blocks = []
     for tid, n, free in tl:
         t = v["t"][tid]
@@ -66,7 +100,8 @@ def page(vid, v, made):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=1">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=2">
+<link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
 <meta property="og:title" content="{e(title)}">
@@ -74,7 +109,7 @@ def page(vid, v, made):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-<script src="/verbisto/quiz/quiz.js?v=1" defer></script>
+<script src="/verbisto/quiz/quiz.js?v=2" defer></script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Verbisto", "item": f"{SITE}/verbisto/"},
         {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": f"{SITE}/verbisto/quiz/"},
@@ -90,11 +125,11 @@ def page(vid, v, made):
   <h1><span lang="es">{e(inf.capitalize())}</span> conjugation quiz</h1>
   <p class="dek"><span lang="es">{e(inf)}</span> — {e(v['en'])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>
 </header>
-<main class="body">
-<section class="quiz" id="quiz" aria-label="Quiz">
+<div class="qwrap"><section class="quiz" id="quiz" aria-label="Quiz">
 <script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>
 <noscript><p>The quiz needs JavaScript. The full tables are below.</p></noscript>
-</section>
+</section></div>
+<main class="body">
 {"".join(blocks)}<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div><div><p class="k">Practise it every day</p><h3>{e(inf.capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {" and ".join(free)} are free forever.</p><a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct=quiz-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store →</a></div></aside>
 <section class="notes"><h2>Sources</h2>
 <ol><li>The forms and rules on this page come from Verbisto's verb list, the same data the app uses. Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{e(inf)}">dle.rae.es/{e(inf)}</a></li></ol>
@@ -119,7 +154,7 @@ def index(verbs, made):
 <link rel="canonical" href="{SITE}/verbisto/quiz/">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=1">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=2">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
 </head>
 <body>
