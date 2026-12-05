@@ -1,0 +1,157 @@
+"""Verb quiz pages: docs/verbisto/quiz/<verb>/ and the index docs/verbisto/quiz/.
+
+Forms and rules come straight from Verbisto's content (the app's JSON), so the site never
+disagrees with the app. Only the tenses the app has for a verb are shown and asked.
+
+  python3 -I tools/kvizy.py                 # the batch in BATCH
+  python3 -I tools/kvizy.py tener hacer     # just these
+"""
+import html, json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs/verbisto/quiz"
+CONTENT = Path("/Users/AI/Conjugador/Conjugador/Content/Resources/es")
+SITE = "https://itoroapps.com"
+# first batch: the verbs people search most, all in the app
+BATCH = ["ser", "estar", "tener", "ir", "hacer", "hablar", "comer", "vivir", "poder", "querer", "decir", "saber"]
+
+TENSES = [  # id, English name, free in the app
+    ("presente", "Present", True), ("indefinido", "Preterite", True), ("imperfecto", "Imperfect", False),
+    ("perfecto", "Present perfect", False), ("pluscuamperfecto", "Past perfect", False), ("futuro", "Future", False)]
+PERSONS = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"]
+e = html.escape
+
+
+def load():
+    verbs = {}
+    for tid, name, free in TENSES:
+        for u in json.loads((CONTENT / f"{tid}.json").read_text(encoding="utf-8"))["units"]:
+            for v in u["verbs"]:
+                d = verbs.setdefault(v["verbId"], {"inf": v["infinitive"], "en": v["translation"]["en"], "t": {}})
+                d["t"][tid] = {"forms": v["forms"], "unit": u["unitId"], "group": u["title"]["en"],
+                               "rule": u["microRule"]["en"], "mates": [x["verbId"] for x in u["verbs"]]}
+    return verbs
+
+
+def page(vid, v, made):
+    inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
+    url = f"{SITE}/verbisto/quiz/{vid}/"
+    names = ", ".join(n.lower() for _, n, _ in tl)
+    title = f"{inf.capitalize()} conjugation quiz: type every form, vosotros included"
+    desc = (f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. "
+            f"Type each form; a mistake shows which part went wrong.")
+    data = {"verb": inf, "persons": PERSONS,
+            "tenses": [{"id": tid, "name": n, "forms": v["t"][tid]["forms"], "rule": v["t"][tid]["rule"]} for tid, n, _ in tl]}
+    blocks = []
+    for tid, n, free in tl:
+        t = v["t"][tid]
+        rows = "".join(f'<tr><th scope="row">{p}</th><td lang="es">{e(f)}</td></tr>' for p, f in zip(PERSONS, t["forms"]))
+        mates = [m for m in t["mates"] if m != vid][:8]
+        like = ", ".join((f'<a href="/verbisto/quiz/{m}/">{m}</a>' if m in made else m) for m in mates)
+        blocks.append(
+            f'<h2 id="{tid}">{n} <small lang="es">{tid}</small></h2>\n'
+            f'<p class="rule"><b>{e(t["group"])}.</b> {e(t["rule"])}</p>\n'
+            f'<div class="grid"><table><tbody>{rows}</tbody></table></div>\n'
+            + (f'<p class="cap">Same pattern in the {n.lower()}: <span lang="es">{like}</span></p>\n' if like else ""))
+    free = [tid.capitalize() for tid, _, f in tl if f]
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} · Verbisto</title>
+<meta name="description" content="{e(desc)}">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="itoroapps">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
+<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
+<script src="/verbisto/quiz/quiz.js?v=1" defer></script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Verbisto", "item": f"{SITE}/verbisto/"},
+        {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": f"{SITE}/verbisto/quiz/"},
+        {"@type": "ListItem", "position": 3, "name": inf, "item": url}]}, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
+  <nav><a href="/lexito/">léxito</a><a href="/verbisto/" aria-current="true">verbisto</a><a href="/blog/">blog</a></nav>
+</header>
+<header class="head">
+  <nav class="kicker" aria-label="Breadcrumb"><a href="/verbisto/quiz/">verb quizzes</a><span>Spain Spanish</span><span>{len(tl)} tenses</span></nav>
+  <h1><span lang="es">{e(inf.capitalize())}</span> conjugation quiz</h1>
+  <p class="dek"><span lang="es">{e(inf)}</span> — {e(v['en'])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>
+</header>
+<main class="body">
+<section class="quiz" id="quiz" aria-label="Quiz">
+<script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>
+<noscript><p>The quiz needs JavaScript. The full tables are below.</p></noscript>
+</section>
+{"".join(blocks)}<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div><div><p class="k">Practise it every day</p><h3>{e(inf.capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {" and ".join(free)} are free forever.</p><a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct=quiz-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store →</a></div></aside>
+<section class="notes"><h2>Sources</h2>
+<ol><li>The forms and rules on this page come from Verbisto's verb list, the same data the app uses. Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{e(inf)}">dle.rae.es/{e(inf)}</a></li></ol>
+<p class="checked">Made by the <a href="/about/">itoroapps team</a> · Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>
+</main>
+<footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span><span>No cookies, no analytics on this site.</span></footer>
+</body>
+</html>
+"""
+
+
+def index(verbs, made):
+    items = "".join(f'<li><a href="/verbisto/quiz/{m}/"><b lang="es">{m}</b><span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish verb conjugation quizzes, vosotros included · Verbisto</title>
+<meta name="description" content="Free conjugation quizzes for the most used Spanish verbs, the way Spain speaks: type each form, see which part went wrong.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{SITE}/verbisto/quiz/">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=1">
+<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
+  <nav><a href="/lexito/">léxito</a><a href="/verbisto/" aria-current="true">verbisto</a><a href="/blog/">blog</a></nav>
+</header>
+<header class="head">
+  <nav class="kicker"><a href="/verbisto/">verbisto</a><span>Spain Spanish</span></nav>
+  <h1>Spanish verb quizzes</h1>
+  <p class="dek">Pick a verb and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>
+</header>
+<main class="body"><ul class="verbs">{items}</ul></main>
+<footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span><span>No cookies, no analytics on this site.</span></footer>
+</body>
+</html>
+"""
+
+
+def main(args):
+    verbs = load()
+    want = args or BATCH
+    bad = [w for w in want if w not in verbs]
+    if bad:
+        sys.exit(f"not in the app: {bad}")
+    made = sorted({p.name for p in OUT.iterdir() if (p / "index.html").exists()} | set(want)) if OUT.exists() else sorted(want)
+    for vid in made:  # every page again, so "same pattern" links reach new pages
+        (OUT / vid).mkdir(parents=True, exist_ok=True)
+        (OUT / vid / "index.html").write_text(page(vid, verbs[vid], set(made)), encoding="utf-8")
+    (OUT / "index.html").write_text(index(verbs, made), encoding="utf-8")
+    print(f"{len(made)} quiz pages: {', '.join(made)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
