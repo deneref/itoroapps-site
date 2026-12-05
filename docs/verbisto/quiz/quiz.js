@@ -21,9 +21,11 @@
     var h1 = box.offsetHeight;
     if (still.matches || !box.animate || Math.abs(h1 - h0) < 2) return;
     box.style.overflow = "hidden";
-    box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 320, easing: EASE }).onfinish = function () { box.style.overflow = ""; };
+    box.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 460, easing: "cubic-bezier(0.32,0.72,0,1)" }).onfinish = function () { box.style.overflow = ""; };
   }
   function tint(id) { wrap.className = "qwrap" + (id ? " tc-" + id : ""); } // the light behind the card takes the tense's colour
+  var MARK = { a: "á", e: "é", i: "í", o: "ó", u: "ú", n: "ñ", "ú": "ü" };
+  var NEXT = { a: "á", e: "é", i: "í", o: "ó", u: "ú", n: "ñ", "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "ü", "ü": "u", "ñ": "n" }; // the key cycles
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function span(a, b) { // shared start and end of two strings
     var p = 0, s = 0;
@@ -67,7 +69,7 @@
       '<div class="q-pills"><button type="button" class="pill vos" id="q-vos" aria-pressed="' + vos + '">vosotros</button><span class="q-hint">the Spain form, “you all”</span></div>' +
       '<button type="button" class="q-go" id="q-start">Start</button>' +
       '<ol class="q-how"><li><span><b>Pick the tenses.</b> All are on; tap one to leave it out.</span></li>' +
-      "<li><span><b>Type the form</b> for the person on the card. Accent keys sit under the field.</span></li>" +
+      "<li><span><b>Type the form</b> for the person on the card. For an accent, tap ´ or type ' after the letter.</span></li>" +
       "<li><span><b>Miss one?</b> You see which part is off, the rule and verbs built the same way. The tables below the quiz have every form.</span></li></ol>";
     box.querySelectorAll("[data-t]").forEach(function (b) {
       b.onclick = function () { on[b.dataset.t] = !on[b.dataset.t]; b.setAttribute("aria-pressed", on[b.dataset.t]); };
@@ -108,6 +110,13 @@
   }
 
   function ask() {
+    var old = box.querySelector(".q-stage");
+    if (old && answered && !still.matches && old.animate) { // fold the explanation away before the next card comes in
+      answered = false;
+      var fade = old.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 140, easing: "ease-in", fill: "forwards" });
+      fade.onfinish = function () { ask(); fade.cancel(); }; // the stage is reused: drop the fade once the new card is in
+      return;
+    }
     var q = queue[i]; answered = false;
     tint(q.t.id);
     swap(function () {
@@ -119,20 +128,24 @@
       '<p class="q-verb" lang="es">' + esc(D.verb) + '</p><p class="q-en">' + esc(D.en) + "</p>" +
       '<form id="q-f" autocomplete="off"><label class="q-lab" for="q-in">Your answer</label>' +
       '<div class="q-field"><input id="q-in" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div class="q-shown" id="q-shown"></div></div>' +
-      '<div class="keys" id="q-keys">' + "áéíóúñü".split("").map(function (c) { return '<button type="button" tabindex="-1">' + c + "</button>"; }).join("") + "</div>" +
+      '<div class="keys" id="q-keys"><button type="button" tabindex="-1" id="q-acc"><b>´</b>Accent the last letter</button><span>or type <kbd>\'</kbd> after it: <span lang="es">hacei\'s → hacéis</span>, <span lang="es">n\' → ñ</span></span></div>' +
       '<div id="q-out" aria-live="polite"></div>' +
       '<p class="q-tip">Enter checks the answer.</p>' +
       '<div class="q-acts"><button class="q-go" id="q-btn">Check</button></div></form></div>';
     });
     var inp = box.querySelector("#q-in");
-    box.querySelectorAll(".keys button").forEach(function (b) {
-      b.onmousedown = function (ev) { ev.preventDefault(); };
-      b.onclick = function () {
-        var s = inp.selectionStart, e = inp.selectionEnd;
-        inp.value = inp.value.slice(0, s) + b.textContent + inp.value.slice(e);
-        inp.setSelectionRange(s + 1, s + 1); inp.focus();
-      };
-    });
+    var acc = box.querySelector("#q-acc");
+    acc.onmousedown = function (ev) { ev.preventDefault(); };
+    acc.onclick = function () {
+      var c = inp.selectionStart || inp.value.length, ch = inp.value[c - 1], to = ch && NEXT[ch];
+      if (!to) { acc.classList.remove("nope"); void acc.offsetWidth; acc.classList.add("nope"); return inp.focus(); }
+      inp.value = inp.value.slice(0, c - 1) + to + inp.value.slice(c);
+      inp.setSelectionRange(c, c); inp.focus();
+    };
+    inp.oninput = function () { // a', e', n'… become á, é, ñ as you type
+      var c = inp.selectionStart, ch = inp.value[c - 2];
+      if (inp.value[c - 1] === "'" && ch && MARK[ch]) { inp.value = inp.value.slice(0, c - 2) + MARK[ch] + inp.value.slice(c); inp.setSelectionRange(c - 1, c - 1); }
+    };
     box.querySelector("#q-f").onsubmit = function (ev) {
       ev.preventDefault();
       if (answered) return next();
@@ -178,6 +191,10 @@
     paint();
     });
     box.querySelector("#q-btn").focus({ preventScroll: true });
+    setTimeout(function () { // the explanation grew: bring the Next button into view, gently
+      var r = box.querySelector("#q-btn").getBoundingClientRect();
+      if (r.bottom > innerHeight) scrollBy({ top: r.bottom - innerHeight + 24, behavior: still.matches ? "auto" : "smooth" });
+    }, 300);
   }
 
   function next() {

@@ -108,7 +108,14 @@ html,body{overflow-x:clip}
 .tick{display:inline-block;margin-left:12px;font-size:.6em;color:var(--q-ok);animation:rise 180ms var(--q-ease)}
 .keys[hidden]{display:none}
 .keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.keys button{font:700 19px/1 Manrope,var(--sans);width:44px;height:44px;border-radius:12px;border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);box-shadow:0 2px 0 var(--q-rule);
+.keys{align-items:center;gap:12px}
+.keys > span{font-size:13px;color:var(--q-muted)}
+.keys kbd{font:700 13px Manrope,var(--sans);border:1.5px solid var(--q-rule);border-radius:6px;padding:0 6px}
+#q-acc{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 Manrope,var(--sans);height:44px;padding:0 16px 0 12px;border-radius:12px;
+  border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);box-shadow:0 2px 0 var(--q-rule);transition:transform var(--q-fast) var(--q-ease),box-shadow var(--q-fast) var(--q-ease)}
+#q-acc b{font-size:24px;line-height:1;color:var(--q-accent);margin-top:8px}
+#q-acc.nope{animation:shake 300ms ease-in-out}
+.keys-old{font:700 19px/1 Manrope,var(--sans);width:44px;height:44px;border-radius:12px;border:1.5px solid var(--q-rule);background:var(--q-raised);color:var(--q-ink);box-shadow:0 2px 0 var(--q-rule);
   transition:transform var(--q-fast) var(--q-ease),box-shadow var(--q-fast) var(--q-ease)}
 .keys button:active{box-shadow:0 0 0 var(--q-rule)}
 /* signature: the app's mark, the wrong part in terracotta with a wavy line drawn under it */
@@ -173,7 +180,7 @@ html,body{overflow-x:clip}
 .q-app i{font-style:normal;font-size:20px;color:var(--q-accent)}
 @media (prefers-reduced-motion:reduce){.qwrap::before{animation:none}.quiz *,.quiz > *{animation-name:fade !important;transition-property:opacity,background-color,border-color,color !important}.miss svg path{stroke-dashoffset:0}.ring{transition:none}}
 @media (max-width:600px){.qwrap{padding:0 12px;margin-top:28px}.quiz{border-radius:20px}.q-tenses p{grid-template-columns:96px minmax(0,1fr) 40px}
-  .done .q-acts,.wrong .q-acts{grid-template-columns:minmax(0,1fr)}.q-score{gap:16px}.ring{width:96px;height:96px}.ring b{font-size:34px}.keys button{width:40px;height:44px}.chip{font-size:14px;padding:4px 12px}}
+  .done .q-acts,.wrong .q-acts{grid-template-columns:minmax(0,1fr)}.q-score{gap:16px}.ring{width:96px;height:96px}.ring b{font-size:34px}.chip{font-size:14px;padding:4px 12px}}
 
 /* rest of the page */
 .body h2{overflow-wrap:break-word;min-width:0;text-wrap:balance}
