@@ -176,3 +176,7 @@ h1{text-wrap:balance}
 footer a{white-space:nowrap}
 .nw{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the in-app phone: the whole screen inside the iPhone frame the landing uses */
+.inapp .phone.raw{position:relative;aspect-ratio:1350/2760;border-radius:0;overflow:visible;background:none;box-shadow:none}
+.inapp .phone.raw img{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;border-radius:13%/6%}
+.inapp .phone.raw::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/verbisto/img/ramka-iphone17-mist-blue.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 14px 18px rgb(0 0 0/.2))}
