@@ -243,8 +243,8 @@ def conj_page(vid, v, made):
         bad = [p for p, f in enumerate(t["forms"]) if f != reg[p]]
         rows = "".join(f'<tr{" class=odd" if p in bad else ""}><th scope="row">{p_}</th><td lang="es">{mark(f, reg[p])}</td></tr>'
                        for p, (p_, f) in enumerate(zip(PERSONS, t["forms"])))
-        mates = [m for m in t["mates"] if m != vid][:8]
-        like = "".join((f'<a href="/verbisto/conjugation/{m}/" lang="es">{m}</a>' if m in made else f'<span lang="es">{m}</span>') for m in mates)
+        mates = [m for m in t["mates"] if m != vid and m in made][:8]
+        like = "".join(f'<a href="/verbisto/conjugation/{m}/" lang="es">{m}</a>' for m in mates if m in made)
         tag = "regular" if not bad else "all six irregular" if len(bad) == 6 else f"{len(bad)} of 6 irregular"
         chips.append(f'<a href="#{tid}" class="tc-{tid}{" odd" if bad else ""}">{sign(tid)}<span>{ES[tid]}<small>{tag}</small></span></a>')
         if bad:
@@ -316,6 +316,10 @@ def main(args):
     bad = [w for w in want if w not in verbs]
     if bad:
         sys.exit(f"not in the app: {bad}")
+    # a page needs the present and one more tense: "acostarse" with only the perfect tenses would answer nobody's search
+    thin = [w for w in want if "presente" not in verbs[w]["t"] or len(verbs[w]["t"]) < 2]
+    if thin:
+        sys.exit(f"too few tenses in the app for a page: {thin}")
     made = sorted({p.name for p in OUT.iterdir() if (p / "index.html").exists()} | set(want)) if OUT.exists() else sorted(want)
     REF = OUT.parent / "conjugation"
     for vid in made:  # every page again, so "same pattern" links reach new pages
