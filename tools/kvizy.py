@@ -67,7 +67,7 @@ def regular(inf, tid):
     if tid in HABER:
         return [f"{h} {stem}{'ado' if c == 'ar' else 'ido'}" for h in HABER[tid]]
     if tid == "futuro":
-        return [base + x for x in REG[tid][c].split()]
+        return [stem + c + x for x in REG[tid][c].split()]  # oír → oiré: the stress moves, the accent goes
     return [stem + x for x in REG[tid][c].split()]
 
 
@@ -199,6 +199,28 @@ var c=b.closest(".conj");c.dataset.show=b.dataset.c;c.querySelectorAll(".conj-pi
 """
 
 
+def in_short(inf, v, tl):
+    """One plain sentence search engines and AI answers can quote: where the verb is irregular, with real forms."""
+    who = ["yo", "tú", "él", "nosotros", "vosotros", "ellos"]
+    odd, ok, part = [], [], None
+    for tid, n, _ in tl:
+        f, reg = v["t"][tid]["forms"], regular(inf, tid)
+        bad = [p for p in range(6) if f[p] != reg[p]]
+        if tid in HABER and len(bad) == 6:
+            part = f[0].split(" ", 1)[1]
+        elif bad:
+            odd.append(f"the {n.lower()} ({', '.join(f'{who[p]} {f[p]}' for p in bad[:2])})")
+        else:
+            ok.append(n.lower())
+    if part:
+        odd.append(f"the past participle ({part})")
+    if not odd:
+        return f"{inf.capitalize()} is a regular -{inf[-2:]} verb: every form follows the pattern."
+    and_ = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    return (f"{inf.capitalize()} is irregular in {and_(odd)}"
+            + (f"; regular in the {and_(ok)}." if ok else "."))
+
+
 def conj_page(vid, v, made):
     """The reference page: the whole verb in one table, then what is odd, then one block per tense."""
     inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
@@ -247,11 +269,12 @@ def conj_page(vid, v, made):
             + f'<nav class="t-nav" aria-label="Tenses">{"".join(chips)}</nav>\n')
     url = f"{SITE}/verbisto/conjugation/{vid}/"
     names = ", ".join(n.lower() for _, n, _ in tl)
-    return shell(f"{inf.capitalize()} conjugation: every form, vosotros included",
+    top = ", ".join(n.lower() for tid, n, _ in tl if tid in ("presente", "indefinido", "imperfecto"))
+    return shell(f"{inf.capitalize()} conjugation: {top}, vosotros included",
                  f"All forms of {inf} ({v['en']}) in the {names}, the way Spain uses it. The irregular parts are marked.",
                  url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
                  f'<span class="verb" lang="es">{e(inf.capitalize())}</span> conjugation',
-                 f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. All {len(tl)} tenses the way Spain speaks, vosotros included. The irregular parts are marked.',
+                 f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. {e(in_short(inf, v, tl))} All {len(tl)} tenses the way Spain speaks, vosotros included.',
                  head + "".join(blocks) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table)
 
 
@@ -282,8 +305,8 @@ def index(verbs, made, kind):
     base = "/verbisto/quiz/" if quiz else "/verbisto/conjugation/"
     items = "".join(f'<li><a href="{base}{m}/"><b lang="es">{m}</b><span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
     title = "Spanish verb quizzes" if quiz else "Spanish verb conjugation"
-    dek = ("Pick a verb and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark." if quiz else
-           "Every form of the most used verbs, the way Spain speaks, vosotros included. The irregular parts are marked.")
+    dek = (f"Pick one of {len(made)} common verbs and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark." if quiz else
+           f"Every form of {len(made)} of the most used verbs, the way Spain speaks, vosotros included. The irregular parts are marked.")
     return shell(f"{title}, vosotros included", dek, f"{SITE}{base}", [(title, f"{SITE}{base}")], title, dek, f'<ul class="verbs">{items}</ul>\n')
 
 
@@ -306,6 +329,10 @@ def main(args):
             if "/verbisto/quiz/" not in l and "/verbisto/conjugation/" not in l and l.strip() != "</urlset>"]
     new = [f"  <url><loc>{SITE}/verbisto/{k}/{m}</loc></url>" for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
     sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
+    ll = OUT.parent / "llms.txt"  # the verb list line follows the pages
+    ll.write_text("\n".join(f"- Each verb has two pages, {SITE}/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) "
+                            f"and {SITE}/verbisto/quiz/<verb>/ (a typing quiz). Verbs: {', '.join(made)}." if l.startswith("- Each verb has two pages") else l
+                            for l in ll.read_text(encoding="utf-8").split("\n")), encoding="utf-8")
     print(f"{len(made)} quiz pages: {', '.join(made)}")
 
 
