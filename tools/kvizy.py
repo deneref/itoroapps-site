@@ -301,6 +301,11 @@ def main(args):
             (d / vid / "index.html").write_text(build(vid, verbs[vid], set(made)), encoding="utf-8")
     (OUT / "index.html").write_text(index(verbs, made, "quiz"), encoding="utf-8")
     (REF / "index.html").write_text(index(verbs, made, "conj"), encoding="utf-8")
+    sm = OUT.parent / "sitemap.xml"  # quiz/conjugation lines rebuilt, the rest kept
+    keep = [l for l in sm.read_text(encoding="utf-8").splitlines()
+            if "/verbisto/quiz/" not in l and "/verbisto/conjugation/" not in l and l.strip() != "</urlset>"]
+    new = [f"  <url><loc>{SITE}/verbisto/{k}/{m}</loc></url>" for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
+    sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
     print(f"{len(made)} quiz pages: {', '.join(made)}")
 
 
