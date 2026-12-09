@@ -149,7 +149,7 @@ def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=5">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=6">
 <link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
