@@ -312,3 +312,6 @@ mark{background:var(--q-nest);color:var(--q-nest-ink);border-radius:4px;padding:
   .t-scale{width:180px}
 }
 @media (max-width:700px){.conj[data-show=presente] table [data-c=presente]{display:table-cell}.conj[data-show=indefinido] table [data-c=indefinido]{display:table-cell}.conj[data-show=imperfecto] table [data-c=imperfecto]{display:table-cell}.conj[data-show=perfecto] table [data-c=perfecto]{display:table-cell}.conj[data-show=pluscuamperfecto] table [data-c=pluscuamperfecto]{display:table-cell}.conj[data-show=futuro] table [data-c=futuro]{display:table-cell}}
+/* "From the blog" on a verb page: the articles as quiet cards */
+.reads{margin:56px 0 0}.reads > p{font:11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--q-muted);margin:0 0 4px}
+.reads .ref-card{margin-top:12px}

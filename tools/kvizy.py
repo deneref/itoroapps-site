@@ -6,7 +6,7 @@ disagrees with the app. Only the tenses the app has for a verb are shown and ask
   python3 -I tools/kvizy.py                 # the batch in BATCH
   python3 -I tools/kvizy.py tener hacer     # just these
 """
-import html, json, sys
+import html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,7 +149,7 @@ def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=7">
+<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=8">
 <link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
@@ -163,7 +163,7 @@ def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
 <body>
 <header class="bar">
   <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a href="/lexito/">léxito</a><a href="/verbisto/" aria-current="true">verbisto</a><a href="/blog/">blog</a></nav>
+  <nav><a href="/lexito/">léxito</a><a href="/verbisto/">verbisto</a><a href="/verbisto/conjugation/" aria-current="true">verbs</a><a href="/blog/">blog</a></nav>
 </header>
 <header class="head">
   <nav class="kicker" aria-label="Breadcrumb">{kick}<span>Spain Spanish</span></nav>
@@ -184,6 +184,26 @@ def app_box(vid, v, tl, where):
             f'<img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div>'
             f'<div><h3>{e(v["inf"].capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {free} are free forever.</p>'
             f'<a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct={where}-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store</a></div></aside>\n')
+
+
+def reads(vid, v):
+    """Blog articles that answer this verb's questions; an article appears here once it is published."""
+    def odd(tid):
+        return tid in v["t"] and v["t"][tid]["forms"] != regular(v["inf"], tid)
+    want = (["spanish-past-tense-irregular-verbs"] if odd("indefinido") else []) \
+        + (["spanish-future-tense-irregular-verbs"] if odd("futuro") else []) \
+        + (["preterite-or-present-perfect-spain"] if "indefinido" in v["t"] and "perfecto" in v["t"] else []) \
+        + ["vosotros-conjugation"]
+    cards = []
+    for slug in want:
+        f = ROOT / "docs/blog" / slug / "index.html"
+        if not f.exists():
+            continue
+        t = f.read_text(encoding="utf-8")
+        title = re.search(r"<title>(.*?) · itoroapps</title>", t).group(1)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', t).group(1)
+        cards.append(f'<a class="ref-card" href="/blog/{slug}/"><span><b>{title}</b>{desc}</span><i aria-hidden="true">→</i></a>')
+    return f'<nav class="reads" aria-label="From the blog"><p>From the blog</p>{"".join(cards[:3])}</nav>\n' if cards else ""
 
 
 def sources(inf):
@@ -275,7 +295,7 @@ def conj_page(vid, v, made):
                  url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
                  f'<span class="verb" lang="es">{e(inf.capitalize())}</span> conjugation',
                  f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. {e(in_short(inf, v, tl))} All {len(tl)} tenses the way Spain speaks, vosotros included.',
-                 head + "".join(blocks) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table)
+                 head + "".join(blocks) + reads(vid, v) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table)
 
 
 def page(vid, v, made):
