@@ -132,13 +132,6 @@ def quiz_tense(vid, tid, name, t):
             "same": [[m, t["mf"][m]] for m in others[:2]], "sign": sign(tid)}
 
 
-ITEMS = [('conj', '/verbisto/conjugation/', 'Verb conjugation', 'All forms of common Spanish verbs'), ('quiz', '/verbisto/quiz/', 'Verb quizzes', 'Type the forms, see what went wrong'), ('blog', '/blog/', 'Blog', 'Spain Spanish, every claim sourced'), ('about', '/about/', 'About', 'Who makes léxito and verbisto')]
-
-def more_menu(cur):
-    a = "".join(f'<a href="{u}"{" aria-current=\"page\"" if k == cur else ""}>{t}<small>{d}</small></a>' for k, u, t, d in ITEMS)
-    return f'<details class="more"><summary>More</summary><div class="menu">{a}</div></details>'
-
-
 def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
     """One page of the verb section: the site's bars, the quiz styles, a head, then main."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
@@ -170,7 +163,7 @@ def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
 <body>
 <header class="bar">
   <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a>{more_menu("quiz" if "/quiz/" in url else "conj")}</nav><script>addEventListener('click',e=>{{for(const d of document.querySelectorAll('details.more[open]'))if(!d.contains(e.target))d.open=false}});addEventListener('keydown',e=>{{if(e.key==='Escape')for(const d of document.querySelectorAll('details.more[open]')){{d.open=false;d.querySelector('summary').focus()}}}})</script>
+  <nav><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a><a href="/blog/">blog</a><a href="/verbisto/conjugation/" aria-current="true">verbs</a></nav>
 </header>
 <header class="head">
   <nav class="kicker" aria-label="Breadcrumb">{kick}<span>Spain Spanish</span></nav>

@@ -49,7 +49,7 @@ sup{font-size:.62em;line-height:0;vertical-align:.55em;font-family:var(--mono)}
 .nav{position:absolute;z-index:30;top:24px;right:32px;display:flex;gap:22px;font:13px/1 var(--mono);letter-spacing:.02em}
 .nav a{text-decoration:none;color:var(--f-muted);padding:6px 0}
 .nav a:hover{color:var(--f-text)}
-nav:has(.app){align-items:center}nav .app{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}nav .app img{width:18px;height:18px;border-radius:5px;flex:none}nav details.more{position:relative;border:0;padding:0;margin:0}nav details.more::details-content{block-size:auto;overflow:visible;transition:none}nav details.more summary{list-style:none;cursor:pointer;color:var(--m-sum);padding:6px 0;position:static;font:inherit;letter-spacing:inherit}nav .more summary::-webkit-details-marker{display:none}nav .more summary::after{position:static;font:inherit;content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.3px 1.3px 0;rotate:45deg;opacity:.7;transition:rotate .15s}nav .more[open] summary::after{rotate:225deg;margin-bottom:0}nav .more:has([aria-current]) summary,nav .more summary:hover{color:var(--m-ink)}nav .more .menu{position:absolute;z-index:50;right:-12px;top:calc(100% + 10px);width:280px;padding:6px;border-radius:14px;background:var(--m-bg);box-shadow:0 0 0 1px var(--m-line),0 14px 34px rgb(0 0 0/.18);display:grid;gap:2px}nav .more .menu a{display:block;margin:0;padding:9px 12px;border-radius:9px;opacity:1;color:var(--m-ink);text-decoration:none;font:600 14.5px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:0}nav .more .menu small{display:block;margin-top:2px;font-weight:400;font-size:13px;color:var(--m-muted)}nav .more .menu a:hover,nav .more .menu a[aria-current]{background:var(--m-hover)}nav{--m-bg:var(--field-2);--m-ink:var(--f-text);--m-muted:var(--f-muted);--m-line:var(--f-line);--m-hover:var(--field);--m-sum:var(--f-muted)}@media (max-width:480px){nav .app img{width:22px;height:22px;border-radius:6px}nav .app span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+nav:has(.app){align-items:center}nav .app{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}nav .app img{width:18px;height:18px;border-radius:5px;flex:none}nav .app+a:not(.app){border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-left:20px}@media (max-width:480px){nav .app img{width:22px;height:22px;border-radius:6px}nav .app span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .stage{position:absolute;inset:0;container-type:size}
 
 /* one object = one absolutely placed thing in the field */
@@ -414,7 +414,11 @@ footer{ border-top:1px solid var(--line); padding:48px 0 56px; font-size:14px; }
 <header class="hero">
   <nav class="nav" aria-label="Apps">
     <a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span><sup>1</sup>léxito</span></a>
-    <a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span><sup>2</sup>verbisto</span></a><details class="more"><summary>More</summary><div class="menu"><a href="/verbisto/conjugation/">Verb conjugation<small>All forms of common Spanish verbs</small></a><a href="/verbisto/quiz/">Verb quizzes<small>Type the forms, see what went wrong</small></a><a href="/blog/">Blog<small>Spain Spanish, every claim sourced</small></a><a href="/about/">About<small>Who makes léxito and verbisto</small></a></div></details></nav><script>addEventListener('click',e=>{for(const d of document.querySelectorAll('details.more[open]'))if(!d.contains(e.target))d.open=false});addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('details.more[open]')){d.open=false;d.querySelector('summary').focus()}})</script>
+    <a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span><sup>2</sup>verbisto</span></a>
+    <a href="/blog/">blog</a>
+    <a href="/verbisto/conjugation/">verbs</a>
+    <a href="#apps">Apps ↓</a>
+  </nav>
 
   <div class="stage">
     <!-- App 1: léxito. Adding an app = one more <a class="g"> group + its position block + one card below. -->
