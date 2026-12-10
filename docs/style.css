@@ -34,6 +34,7 @@ header.site .wrap { display: flex; justify-content: space-between; align-items: 
 header.site a.brand { font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
 header.site nav a { color: var(--muted); text-decoration: none; margin-left: 1rem; font-size: 0.94rem; }
 header.site nav a:first-child { margin-left: 0; }
+nav:has(.app){align-items:center}nav .app{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}nav .app img{width:18px;height:18px;border-radius:5px;flex:none}nav .app+a:not(.app){border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-left:20px}@media (max-width:480px){nav .app img{width:22px;height:22px;border-radius:6px}nav .app span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 header.site nav a:hover, header.site nav a[aria-current] { color: var(--text); }
 main { padding: 2rem 0 3rem; }
 h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 0.25rem; }

@@ -165,7 +165,7 @@ def page(title, desc, url, kind, body, extra=""):
 <body>
 <header class="bar">
   <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a href="/lexito/">léxito</a><a href="/verbisto/">verbisto</a><a href="/verbisto/conjugation/">verbs</a><a href="/blog/" aria-current="page">blog</a></nav>
+  <nav><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a><a href="/blog/" aria-current="page">blog</a><a href="/verbisto/conjugation/">verbs</a></nav>
 </header>
 {body}
 <footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a> · <a href="https://www.instagram.com/lexito.verbisto.apps/" rel="me noopener">Instagram</a></span><span>No cookies, no analytics on this site.</span></footer>

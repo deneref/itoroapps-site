@@ -255,6 +255,7 @@ footer .tm { flex-basis: 100%; color: var(--ink68); }
   .marquee ul { flex-wrap: wrap; row-gap: 14px; }
 }
 .sitenav{display:flex;gap:22px;font:13px/1 var(--mono);letter-spacing:.02em}.sitenav a{color:inherit;opacity:.72;text-decoration:none;padding:6px 0}.sitenav a:hover,.sitenav a[aria-current]{opacity:1}
+nav:has(.app){align-items:center}nav .app{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}nav .app img{width:18px;height:18px;border-radius:5px;flex:none}nav .app+a:not(.app){border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-left:20px}@media (max-width:480px){nav .app img{width:22px;height:22px;border-radius:6px}nav .app span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (max-width:420px){.sitenav{gap:14px;font-size:12.5px}}
 </style>
 <link rel="canonical" href="https://itoroapps.com/lexito/">
@@ -433,7 +434,7 @@ footer .tm { flex-basis: 100%; color: var(--ink68); }
   <div class="wrap top-wrap">
     <header class="top">
       <a class="brand" href="/lexito/"><img src="img/icon.webp" alt="" width="34" height="34">léxito</a>
-      <nav class="sitenav" aria-label="Site"><a href="/lexito/" aria-current="page">léxito</a><a href="/verbisto/">verbisto</a><a href="/verbisto/conjugation/">verbs</a><a href="/blog/">blog</a></nav>
+      <nav class="sitenav" aria-label="Site"><a class="app" href="/lexito/" aria-current="page"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a><a href="/blog/">blog</a><a href="/verbisto/conjugation/">verbs</a></nav>
     </header>
   </div>
   <div class="wrap">

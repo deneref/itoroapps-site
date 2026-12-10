@@ -419,12 +419,13 @@ html:not(.js) .screen.vscr{background-image:url(/verbisto/img/vvod-k2-3x-noch.we
 .phone>.screen{position:absolute;left:5.333%;top:2.5%;width:89.333%;height:95%;aspect-ratio:auto}
 @media (max-width:360px){.cam{transform:scale(.68);margin:0 -67px calc(760px*-.32)}.fix .row{font-size:26px}}
 .sitenav{display:flex;gap:18px;font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em}.sitenav a{color:var(--muted);text-decoration:none}.sitenav a:hover,.sitenav a[aria-current]{color:var(--ink)}
+nav:has(.app){align-items:center}nav .app{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}nav .app img{width:18px;height:18px;border-radius:5px;flex:none}nav .app+a:not(.app){border-left:1px solid color-mix(in srgb,currentColor 30%,transparent);padding-left:20px}@media (max-width:480px){nav .app img{width:22px;height:22px;border-radius:6px}nav .app span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .cap.more{margin:20px 0 0}.cap.more a{color:var(--ink)}
 </style>
 
 </head>
 <body><div class="page">
-<header><b>verbisto</b><nav class="sitenav" aria-label="Site"><a href="/lexito/">léxito</a><a href="/verbisto/ru/" aria-current="page">verbisto</a><a href="/verbisto/conjugation/" hreflang="en">verbs</a><a href="/blog/">blog</a></nav></header>
+<header><b>verbisto</b><nav class="sitenav" aria-label="Site"><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/ru/" aria-current="page"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a><a href="/blog/">blog</a><a href="/verbisto/conjugation/" hreflang="en">verbs</a></nav></header>
 <main>
 <div class="glints" aria-hidden="true"><span class="glint g1"><i></i></span><span class="glint g2"><i></i></span></div>
 <div class="intro">
