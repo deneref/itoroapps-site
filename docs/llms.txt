@@ -45,6 +45,7 @@ Articles on Spain Spanish with sources listed at the end of each. Feed: https://
 - [What is a puente in Spain?](https://itoroapps.com/blog/what-is-a-puente-in-spain/): A puente is the working day between a holiday and the weekend that people take off. What the dictionary says, how to use it, and the other bridges in the entry.
 - [Spain Spanish vs Latin American Spanish: the grammar](https://itoroapps.com/blog/spain-spanish-vs-latin-american-spanish/): The grammar differences between Spain and Latin America that the Real Academia Española maps by region: vosotros, the present perfect, le, vos, plural haber and the z sound.
 - [What does ojalá mean? The word and its Arabic origin](https://itoroapps.com/blog/ojala-meaning-arabic-origin/): Ojalá means I hope, or if only. It comes from Andalusi Arabic for "and God has willed". How to use it with the subjunctive, and how to stress it.
+- [Spanish past tense irregular verbs](https://itoroapps.com/blog/spanish-past-tense-irregular-verbs/): The irregular preterite verbs fall into four groups: spelling changes, a vowel change, strong verbs and four one-offs. With counts from my app's verb list.
 
 ## Optional
 
