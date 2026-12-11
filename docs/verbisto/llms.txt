@@ -20,7 +20,120 @@ Verbisto is made by itoroapps (App Store id6836263523). It is a different app fr
 - [Verbisto (Русский)](https://itoroapps.com/verbisto/ru/): the page for Russian speakers (тренажёр спряжения испанских глаголов Испании): moving to or living in Spain, DELE A2 for citizenship; the Russian explanations go through Russian verb aspect, e.g. where Russian speakers mix up the indefinido and the imperfecto
 - [Spanish verb conjugation](https://itoroapps.com/verbisto/conjugation/): every form of the most used Spanish verbs (ser, estar, tener, ir, hacer and others) as used in Spain, vosotros included, with the irregular parts marked
 - [Spanish verb quizzes](https://itoroapps.com/verbisto/quiz/): type the forms of one verb in the browser; a mistake shows which part went wrong (stem, ending or accent)
-- Each verb has two pages, https://itoroapps.com/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) and https://itoroapps.com/verbisto/quiz/<verb>/ (a typing quiz). Verbs: abrir, andar, aprender, atraer, beber, buscar, caer, cambiar, comer, componer, comprar, conducir, conocer, considerar, construir, contar, contener, convenir, crear, creer, cubrir, dar, deber, decir, dejar, describir, descubrir, deshacer, detener, devolver, distraer, dormir, empezar, encontrar, envolver, escribir, esperar, estar, estudiar, existir, explicar, hablar, hacer, imponer, intentar, intervenir, introducir, ir, jugar, leer, llamar, llegar, llevar, mantener, mirar, morir, obtener, olvidar, oír, pagar, parecer, pasar, pedir, pensar, perder, permitir, poder, poner, predecir, preferir, presentar, prevenir, producir, proponer, querer, realizar, recibir, recordar, reducir, repetir, resolver, reír, romper, saber, sacar, salir, satisfacer, seguir, sentir, ser, servir, sonreír, sostener, suponer, tener, terminar, tocar, tomar, trabajar, traducir, traer, tratar, usar, vender, venir, ver, vivir, volver.
+- Each verb has two pages, https://itoroapps.com/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) and https://itoroapps.com/verbisto/quiz/<verb>/ (a typing quiz). 108 verbs, listed with what is irregular in each under Verbs below.
+
+## Verbs
+
+One line per verb: the meaning, then where it is irregular (forms as used in Spain). The quiz for each verb is the same address with /quiz/ instead of /conjugation/.
+
+- [abrir](https://itoroapps.com/verbisto/conjugation/abrir/): to open. Abrir is irregular in the past participle (abierto); regular in the present, preterite, imperfect and future.
+- [andar](https://itoroapps.com/verbisto/conjugation/andar/): to walk. Andar is irregular in the preterite (yo anduve, tú anduviste); regular in the present, imperfect and future.
+- [aprender](https://itoroapps.com/verbisto/conjugation/aprender/): to learn. Aprender is a regular -er verb: every form follows the pattern.
+- [atraer](https://itoroapps.com/verbisto/conjugation/atraer/): to attract. Atraer is irregular in the present (yo atraigo), the preterite (yo atraje, tú atrajiste) and the past participle (atraído); regular in the imperfect and future.
+- [beber](https://itoroapps.com/verbisto/conjugation/beber/): to drink. Beber is a regular -er verb: every form follows the pattern.
+- [buscar](https://itoroapps.com/verbisto/conjugation/buscar/): to look for. Buscar is irregular in the preterite (yo busqué); regular in the present, imperfect and future.
+- [caer](https://itoroapps.com/verbisto/conjugation/caer/): to fall. Caer is irregular in the present (yo caigo), the preterite (tú caíste, él cayó) and the past participle (caído); regular in the imperfect and future.
+- [cambiar](https://itoroapps.com/verbisto/conjugation/cambiar/): to change. Cambiar is a regular -ar verb: every form follows the pattern.
+- [comer](https://itoroapps.com/verbisto/conjugation/comer/): to eat. Comer is a regular -er verb: every form follows the pattern.
+- [componer](https://itoroapps.com/verbisto/conjugation/componer/): to compose. Componer is irregular in the present (yo compongo), the preterite (yo compuse, tú compusiste), the future (yo compondré, tú compondrás) and the past participle (compuesto); regular in the imperfect.
+- [comprar](https://itoroapps.com/verbisto/conjugation/comprar/): to buy. Comprar is a regular -ar verb: every form follows the pattern.
+- [conducir](https://itoroapps.com/verbisto/conjugation/conducir/): to drive. Conducir is irregular in the present (yo conduzco) and the preterite (yo conduje, tú condujiste); regular in the imperfect and future.
+- [conocer](https://itoroapps.com/verbisto/conjugation/conocer/): to know (a person, a place). Conocer is irregular in the present (yo conozco); regular in the preterite, imperfect, present perfect, past perfect and future.
+- [considerar](https://itoroapps.com/verbisto/conjugation/considerar/): to consider. Considerar is a regular -ar verb: every form follows the pattern.
+- [construir](https://itoroapps.com/verbisto/conjugation/construir/): to build. Construir is irregular in the present (yo construyo, tú construyes) and the preterite (él construyó, ellos construyeron); regular in the imperfect and future.
+- [contar](https://itoroapps.com/verbisto/conjugation/contar/): to tell; to count. Contar is irregular in the present (yo cuento, tú cuentas); regular in the preterite and present perfect.
+- [contener](https://itoroapps.com/verbisto/conjugation/contener/): to contain. Contener is irregular in the present (yo contengo, tú contienes), the preterite (yo contuve, tú contuviste) and the future (yo contendré, tú contendrás); regular in the imperfect.
+- [convenir](https://itoroapps.com/verbisto/conjugation/convenir/): to suit. Convenir is irregular in the present (yo convengo, tú convienes), the preterite (yo convine, tú conviniste) and the future (yo convendré, tú convendrás); regular in the imperfect.
+- [crear](https://itoroapps.com/verbisto/conjugation/crear/): to create. Crear is a regular -ar verb: every form follows the pattern.
+- [creer](https://itoroapps.com/verbisto/conjugation/creer/): to believe, think. Creer is irregular in the preterite (tú creíste, él creyó) and the past participle (creído); regular in the present, imperfect and future.
+- [cubrir](https://itoroapps.com/verbisto/conjugation/cubrir/): to cover. Cubrir is irregular in the past participle (cubierto); regular in the present, imperfect and future.
+- [dar](https://itoroapps.com/verbisto/conjugation/dar/): to give. Dar is irregular in the present (yo doy, vosotros dais) and the preterite (yo di, tú diste); regular in the imperfect and future.
+- [deber](https://itoroapps.com/verbisto/conjugation/deber/): must, should; to owe. Deber is a regular -er verb: every form follows the pattern.
+- [decir](https://itoroapps.com/verbisto/conjugation/decir/): to say, tell. Decir is irregular in the present (yo digo, tú dices), the preterite (yo dije, tú dijiste), the future (yo diré, tú dirás) and the past participle (dicho); regular in the imperfect.
+- [dejar](https://itoroapps.com/verbisto/conjugation/dejar/): to leave (behind). Dejar is a regular -ar verb: every form follows the pattern.
+- [describir](https://itoroapps.com/verbisto/conjugation/describir/): to describe. Describir is irregular in the past participle (descrito); regular in the present, imperfect and future.
+- [descubrir](https://itoroapps.com/verbisto/conjugation/descubrir/): to discover. Descubrir is irregular in the past participle (descubierto); regular in the present, imperfect and future.
+- [deshacer](https://itoroapps.com/verbisto/conjugation/deshacer/): to undo. Deshacer is irregular in the present (yo deshago), the preterite (yo deshice, tú deshiciste), the future (yo desharé, tú desharás) and the past participle (deshecho); regular in the imperfect.
+- [detener](https://itoroapps.com/verbisto/conjugation/detener/): to stop, detain. Detener is irregular in the present (yo detengo, tú detienes), the preterite (yo detuve, tú detuviste) and the future (yo detendré, tú detendrás); regular in the imperfect.
+- [devolver](https://itoroapps.com/verbisto/conjugation/devolver/): to return (something). Devolver is irregular in the present (yo devuelvo, tú devuelves) and the past participle (devuelto); regular in the imperfect and future.
+- [distraer](https://itoroapps.com/verbisto/conjugation/distraer/): to distract. Distraer is irregular in the present (yo distraigo), the preterite (yo distraje, tú distrajiste) and the past participle (distraído); regular in the imperfect and future.
+- [dormir](https://itoroapps.com/verbisto/conjugation/dormir/): to sleep. Dormir is irregular in the present (yo duermo, tú duermes) and the preterite (él durmió, ellos durmieron); regular in the imperfect, present perfect, past perfect and future.
+- [empezar](https://itoroapps.com/verbisto/conjugation/empezar/): to begin. Empezar is irregular in the present (yo empiezo, tú empiezas) and the preterite (yo empecé); regular in the imperfect, present perfect, past perfect and future.
+- [encontrar](https://itoroapps.com/verbisto/conjugation/encontrar/): to find. Encontrar is irregular in the present (yo encuentro, tú encuentras); regular in the preterite and present perfect.
+- [envolver](https://itoroapps.com/verbisto/conjugation/envolver/): to wrap. Envolver is irregular in the present (yo envuelvo, tú envuelves) and the past participle (envuelto); regular in the imperfect and future.
+- [escribir](https://itoroapps.com/verbisto/conjugation/escribir/): to write. Escribir is irregular in the past participle (escrito); regular in the present, preterite, imperfect and future.
+- [esperar](https://itoroapps.com/verbisto/conjugation/esperar/): to wait. Esperar is a regular -ar verb: every form follows the pattern.
+- [estar](https://itoroapps.com/verbisto/conjugation/estar/): to be (state, location). Estar is irregular in the present (yo estoy, tú estás) and the preterite (yo estuve, tú estuviste); regular in the imperfect and future.
+- [estudiar](https://itoroapps.com/verbisto/conjugation/estudiar/): to study. Estudiar is a regular -ar verb: every form follows the pattern.
+- [existir](https://itoroapps.com/verbisto/conjugation/existir/): to exist. Existir is a regular -ir verb: every form follows the pattern.
+- [explicar](https://itoroapps.com/verbisto/conjugation/explicar/): to explain. Explicar is irregular in the preterite (yo expliqué); regular in the present and present perfect.
+- [hablar](https://itoroapps.com/verbisto/conjugation/hablar/): to speak. Hablar is a regular -ar verb: every form follows the pattern.
+- [hacer](https://itoroapps.com/verbisto/conjugation/hacer/): to do, make. Hacer is irregular in the present (yo hago), the preterite (yo hice, tú hiciste), the future (yo haré, tú harás) and the past participle (hecho); regular in the imperfect.
+- [imponer](https://itoroapps.com/verbisto/conjugation/imponer/): to impose. Imponer is irregular in the present (yo impongo), the preterite (yo impuse, tú impusiste), the future (yo impondré, tú impondrás) and the past participle (impuesto); regular in the imperfect.
+- [intentar](https://itoroapps.com/verbisto/conjugation/intentar/): to try. Intentar is a regular -ar verb: every form follows the pattern.
+- [intervenir](https://itoroapps.com/verbisto/conjugation/intervenir/): to intervene. Intervenir is irregular in the present (yo intervengo, tú intervienes), the preterite (yo intervine, tú interviniste) and the future (yo intervendré, tú intervendrás); regular in the imperfect.
+- [introducir](https://itoroapps.com/verbisto/conjugation/introducir/): to insert, bring in. Introducir is irregular in the present (yo introduzco) and the preterite (yo introduje, tú introdujiste); regular in the imperfect and future.
+- [ir](https://itoroapps.com/verbisto/conjugation/ir/): to go. Ir is irregular in the present (yo voy, tú vas), the preterite (yo fui, tú fuiste) and the imperfect (yo iba, tú ibas); regular in the future.
+- [jugar](https://itoroapps.com/verbisto/conjugation/jugar/): to play. Jugar is irregular in the present (yo juego, tú juegas) and the preterite (yo jugué); regular in the imperfect and future.
+- [leer](https://itoroapps.com/verbisto/conjugation/leer/): to read. Leer is irregular in the preterite (tú leíste, él leyó) and the past participle (leído); regular in the present, imperfect and future.
+- [llamar](https://itoroapps.com/verbisto/conjugation/llamar/): to call. Llamar is a regular -ar verb: every form follows the pattern.
+- [llegar](https://itoroapps.com/verbisto/conjugation/llegar/): to arrive. Llegar is irregular in the preterite (yo llegué); regular in the present, imperfect and future.
+- [llevar](https://itoroapps.com/verbisto/conjugation/llevar/): to take, carry; to wear. Llevar is a regular -ar verb: every form follows the pattern.
+- [mantener](https://itoroapps.com/verbisto/conjugation/mantener/): to maintain. Mantener is irregular in the present (yo mantengo, tú mantienes), the preterite (yo mantuve, tú mantuviste) and the future (yo mantendré, tú mantendrás); regular in the imperfect.
+- [mirar](https://itoroapps.com/verbisto/conjugation/mirar/): to look, watch. Mirar is a regular -ar verb: every form follows the pattern.
+- [morir](https://itoroapps.com/verbisto/conjugation/morir/): to die. Morir is irregular in the present (yo muero, tú mueres), the preterite (él murió, ellos murieron) and the past participle (muerto); regular in the imperfect and future.
+- [obtener](https://itoroapps.com/verbisto/conjugation/obtener/): to obtain. Obtener is irregular in the present (yo obtengo, tú obtienes), the preterite (yo obtuve, tú obtuviste) and the future (yo obtendré, tú obtendrás); regular in the imperfect.
+- [olvidar](https://itoroapps.com/verbisto/conjugation/olvidar/): to forget. Olvidar is a regular -ar verb: every form follows the pattern.
+- [oír](https://itoroapps.com/verbisto/conjugation/o%C3%ADr/): to hear. Oír is irregular in the present (yo oigo, tú oyes), the preterite (tú oíste, él oyó) and the past participle (oído); regular in the imperfect and future.
+- [pagar](https://itoroapps.com/verbisto/conjugation/pagar/): to pay. Pagar is irregular in the preterite (yo pagué); regular in the present, imperfect and future.
+- [parecer](https://itoroapps.com/verbisto/conjugation/parecer/): to seem. Parecer is irregular in the present (yo parezco); regular in the preterite and present perfect.
+- [pasar](https://itoroapps.com/verbisto/conjugation/pasar/): to spend (time); to happen. Pasar is a regular -ar verb: every form follows the pattern.
+- [pedir](https://itoroapps.com/verbisto/conjugation/pedir/): to ask for, order. Pedir is irregular in the present (yo pido, tú pides) and the preterite (él pidió, ellos pidieron); regular in the imperfect, present perfect, past perfect and future.
+- [pensar](https://itoroapps.com/verbisto/conjugation/pensar/): to think. Pensar is irregular in the present (yo pienso, tú piensas); regular in the preterite and present perfect.
+- [perder](https://itoroapps.com/verbisto/conjugation/perder/): to lose. Perder is irregular in the present (yo pierdo, tú pierdes); regular in the preterite, imperfect, present perfect, past perfect and future.
+- [permitir](https://itoroapps.com/verbisto/conjugation/permitir/): to allow. Permitir is a regular -ir verb: every form follows the pattern.
+- [poder](https://itoroapps.com/verbisto/conjugation/poder/): to be able to. Poder is irregular in the present (yo puedo, tú puedes), the preterite (yo pude, tú pudiste) and the future (yo podré, tú podrás); regular in the imperfect.
+- [poner](https://itoroapps.com/verbisto/conjugation/poner/): to put, place. Poner is irregular in the present (yo pongo), the preterite (yo puse, tú pusiste), the future (yo pondré, tú pondrás) and the past participle (puesto); regular in the imperfect.
+- [predecir](https://itoroapps.com/verbisto/conjugation/predecir/): to predict. Predecir is irregular in the present (yo predigo, tú predices), the preterite (yo predije, tú predijiste) and the past participle (predicho); regular in the imperfect.
+- [preferir](https://itoroapps.com/verbisto/conjugation/preferir/): to prefer. Preferir is irregular in the present (yo prefiero, tú prefieres) and the preterite (él prefirió, ellos prefirieron); regular in the imperfect and future.
+- [presentar](https://itoroapps.com/verbisto/conjugation/presentar/): to present; to introduce. Presentar is a regular -ar verb: every form follows the pattern.
+- [prevenir](https://itoroapps.com/verbisto/conjugation/prevenir/): to prevent. Prevenir is irregular in the present (yo prevengo, tú previenes), the preterite (yo previne, tú previniste) and the future (yo prevendré, tú prevendrás); regular in the imperfect.
+- [producir](https://itoroapps.com/verbisto/conjugation/producir/): to produce. Producir is irregular in the present (yo produzco) and the preterite (yo produje, tú produjiste); regular in the imperfect and future.
+- [proponer](https://itoroapps.com/verbisto/conjugation/proponer/): to propose. Proponer is irregular in the present (yo propongo), the preterite (yo propuse, tú propusiste), the future (yo propondré, tú propondrás) and the past participle (propuesto); regular in the imperfect.
+- [querer](https://itoroapps.com/verbisto/conjugation/querer/): to want, love. Querer is irregular in the present (yo quiero, tú quieres), the preterite (yo quise, tú quisiste) and the future (yo querré, tú querrás); regular in the imperfect.
+- [realizar](https://itoroapps.com/verbisto/conjugation/realizar/): to carry out. Realizar is irregular in the preterite (yo realicé); regular in the present and present perfect.
+- [recibir](https://itoroapps.com/verbisto/conjugation/recibir/): to receive. Recibir is a regular -ir verb: every form follows the pattern.
+- [recordar](https://itoroapps.com/verbisto/conjugation/recordar/): to remember; to remind. Recordar is irregular in the present (yo recuerdo, tú recuerdas); regular in the preterite and present perfect.
+- [reducir](https://itoroapps.com/verbisto/conjugation/reducir/): to reduce. Reducir is irregular in the present (yo reduzco) and the preterite (yo reduje, tú redujiste); regular in the imperfect and future.
+- [repetir](https://itoroapps.com/verbisto/conjugation/repetir/): to repeat. Repetir is irregular in the present (yo repito, tú repites) and the preterite (él repitió, ellos repitieron); regular in the imperfect and future.
+- [resolver](https://itoroapps.com/verbisto/conjugation/resolver/): to solve. Resolver is irregular in the present (yo resuelvo, tú resuelves) and the past participle (resuelto); regular in the imperfect and future.
+- [reír](https://itoroapps.com/verbisto/conjugation/re%C3%ADr/): to laugh. Reír is irregular in the present (yo río, tú ríes) and the past participle (reído); regular in the imperfect and future.
+- [romper](https://itoroapps.com/verbisto/conjugation/romper/): to break, tear. Romper is irregular in the past participle (roto); regular in the present, imperfect and future.
+- [saber](https://itoroapps.com/verbisto/conjugation/saber/): to know (a fact). Saber is irregular in the present (yo sé), the preterite (yo supe, tú supiste) and the future (yo sabré, tú sabrás); regular in the imperfect.
+- [sacar](https://itoroapps.com/verbisto/conjugation/sacar/): to take out. Sacar is irregular in the preterite (yo saqué); regular in the present, imperfect and future.
+- [salir](https://itoroapps.com/verbisto/conjugation/salir/): to go out, leave. Salir is irregular in the present (yo salgo) and the future (yo saldré, tú saldrás); regular in the preterite, imperfect, present perfect and past perfect.
+- [satisfacer](https://itoroapps.com/verbisto/conjugation/satisfacer/): to satisfy. Satisfacer is irregular in the present (yo satisfago), the preterite (yo satisfice, tú satisficiste), the future (yo satisfaré, tú satisfarás) and the past participle (satisfecho); regular in the imperfect.
+- [seguir](https://itoroapps.com/verbisto/conjugation/seguir/): to follow, continue. Seguir is irregular in the present (yo sigo, tú sigues) and the preterite (él siguió, ellos siguieron); regular in the imperfect and future.
+- [sentir](https://itoroapps.com/verbisto/conjugation/sentir/): to feel. Sentir is irregular in the present (yo siento, tú sientes) and the preterite (él sintió, ellos sintieron); regular in the imperfect and future.
+- [ser](https://itoroapps.com/verbisto/conjugation/ser/): to be. Ser is irregular in the present (yo soy, tú eres), the preterite (yo fui, tú fuiste) and the imperfect (yo era, tú eras); regular in the future.
+- [servir](https://itoroapps.com/verbisto/conjugation/servir/): to serve. Servir is irregular in the present (yo sirvo, tú sirves) and the preterite (él sirvió, ellos sirvieron); regular in the imperfect and future.
+- [sonreír](https://itoroapps.com/verbisto/conjugation/sonre%C3%ADr/): to smile. Sonreír is irregular in the present (yo sonrío, tú sonríes) and the past participle (sonreído); regular in the imperfect and future.
+- [sostener](https://itoroapps.com/verbisto/conjugation/sostener/): to hold. Sostener is irregular in the present (yo sostengo, tú sostienes), the preterite (yo sostuve, tú sostuviste) and the future (yo sostendré, tú sostendrás); regular in the imperfect.
+- [suponer](https://itoroapps.com/verbisto/conjugation/suponer/): to suppose. Suponer is irregular in the present (yo supongo), the preterite (yo supuse, tú supusiste), the future (yo supondré, tú supondrás) and the past participle (supuesto); regular in the imperfect.
+- [tener](https://itoroapps.com/verbisto/conjugation/tener/): to have. Tener is irregular in the present (yo tengo, tú tienes), the preterite (yo tuve, tú tuviste) and the future (yo tendré, tú tendrás); regular in the imperfect, present perfect and past perfect.
+- [terminar](https://itoroapps.com/verbisto/conjugation/terminar/): to finish. Terminar is a regular -ar verb: every form follows the pattern.
+- [tocar](https://itoroapps.com/verbisto/conjugation/tocar/): to touch; to play (an instrument). Tocar is irregular in the preterite (yo toqué); regular in the present, imperfect and future.
+- [tomar](https://itoroapps.com/verbisto/conjugation/tomar/): to take; to have (food, drink). Tomar is a regular -ar verb: every form follows the pattern.
+- [trabajar](https://itoroapps.com/verbisto/conjugation/trabajar/): to work. Trabajar is a regular -ar verb: every form follows the pattern.
+- [traducir](https://itoroapps.com/verbisto/conjugation/traducir/): to translate. Traducir is irregular in the present (yo traduzco) and the preterite (yo traduje, tú tradujiste); regular in the imperfect and future.
+- [traer](https://itoroapps.com/verbisto/conjugation/traer/): to bring. Traer is irregular in the present (yo traigo), the preterite (yo traje, tú trajiste) and the past participle (traído); regular in the imperfect and future.
+- [tratar](https://itoroapps.com/verbisto/conjugation/tratar/): to treat; to try (tratar de). Tratar is a regular -ar verb: every form follows the pattern.
+- [usar](https://itoroapps.com/verbisto/conjugation/usar/): to use. Usar is a regular -ar verb: every form follows the pattern.
+- [vender](https://itoroapps.com/verbisto/conjugation/vender/): to sell. Vender is a regular -er verb: every form follows the pattern.
+- [venir](https://itoroapps.com/verbisto/conjugation/venir/): to come. Venir is irregular in the present (yo vengo, tú vienes), the preterite (yo vine, tú viniste) and the future (yo vendré, tú vendrás); regular in the imperfect.
+- [ver](https://itoroapps.com/verbisto/conjugation/ver/): to see. Ver is irregular in the present (yo veo, vosotros veis), the preterite (yo vi, él vio), the imperfect (yo veía, tú veías) and the past participle (visto); regular in the future.
+- [vivir](https://itoroapps.com/verbisto/conjugation/vivir/): to live. Vivir is a regular -ir verb: every form follows the pattern.
+- [volver](https://itoroapps.com/verbisto/conjugation/volver/): to return. Volver is irregular in the present (yo vuelvo, tú vuelves) and the past participle (vuelto); regular in the preterite, imperfect and future.
 
 ## Optional
 

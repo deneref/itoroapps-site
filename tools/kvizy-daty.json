@@ -1,0 +1,874 @@
+{
+"verbisto/conjugation/": {
+"d": "2026-12-11",
+"h": "c4d5239f90c3b15f"
+},
+"verbisto/conjugation/abrir/": {
+"d": "2026-12-11",
+"h": "75eb28145805f220"
+},
+"verbisto/conjugation/andar/": {
+"d": "2026-12-11",
+"h": "a0127ae5e873a885"
+},
+"verbisto/conjugation/aprender/": {
+"d": "2026-12-11",
+"h": "7d1f2b265c3d34e8"
+},
+"verbisto/conjugation/atraer/": {
+"d": "2026-12-11",
+"h": "85841c4919fd9f7d"
+},
+"verbisto/conjugation/beber/": {
+"d": "2026-12-11",
+"h": "18ac80a242b27649"
+},
+"verbisto/conjugation/buscar/": {
+"d": "2026-12-11",
+"h": "d5ed1e5f3213719a"
+},
+"verbisto/conjugation/caer/": {
+"d": "2026-12-11",
+"h": "60e0ad84e2f6fb08"
+},
+"verbisto/conjugation/cambiar/": {
+"d": "2026-12-11",
+"h": "aff624a3bcef6439"
+},
+"verbisto/conjugation/comer/": {
+"d": "2026-12-11",
+"h": "5f84ebff333c32b9"
+},
+"verbisto/conjugation/componer/": {
+"d": "2026-12-11",
+"h": "bc10ac31857220ab"
+},
+"verbisto/conjugation/comprar/": {
+"d": "2026-12-11",
+"h": "b9f40bb8f63fef1e"
+},
+"verbisto/conjugation/conducir/": {
+"d": "2026-12-11",
+"h": "6f9189c4b8eb9cec"
+},
+"verbisto/conjugation/conocer/": {
+"d": "2026-12-11",
+"h": "7c1272667dcf06df"
+},
+"verbisto/conjugation/considerar/": {
+"d": "2026-12-11",
+"h": "917a236faad7c3b6"
+},
+"verbisto/conjugation/construir/": {
+"d": "2026-12-11",
+"h": "f8c698e24276928c"
+},
+"verbisto/conjugation/contar/": {
+"d": "2026-12-11",
+"h": "0732d8ef75f04aaa"
+},
+"verbisto/conjugation/contener/": {
+"d": "2026-12-11",
+"h": "5c0d26b0259d6208"
+},
+"verbisto/conjugation/convenir/": {
+"d": "2026-12-11",
+"h": "721a68b63d2364a8"
+},
+"verbisto/conjugation/crear/": {
+"d": "2026-12-11",
+"h": "d58276b8ed7b0fb7"
+},
+"verbisto/conjugation/creer/": {
+"d": "2026-12-11",
+"h": "093218b982ca1179"
+},
+"verbisto/conjugation/cubrir/": {
+"d": "2026-12-11",
+"h": "4d4c97dab680c9a9"
+},
+"verbisto/conjugation/dar/": {
+"d": "2026-12-11",
+"h": "f5cb772434837f62"
+},
+"verbisto/conjugation/deber/": {
+"d": "2026-12-11",
+"h": "ed1fc2bf10ffc333"
+},
+"verbisto/conjugation/decir/": {
+"d": "2026-12-11",
+"h": "160c306b199fe376"
+},
+"verbisto/conjugation/dejar/": {
+"d": "2026-12-11",
+"h": "023573347e904ec5"
+},
+"verbisto/conjugation/describir/": {
+"d": "2026-12-11",
+"h": "27949b5b3918d1c6"
+},
+"verbisto/conjugation/descubrir/": {
+"d": "2026-12-11",
+"h": "b0abc7ca34a85c97"
+},
+"verbisto/conjugation/deshacer/": {
+"d": "2026-12-11",
+"h": "d32dce66520768bf"
+},
+"verbisto/conjugation/detener/": {
+"d": "2026-12-11",
+"h": "2166d872c6b89462"
+},
+"verbisto/conjugation/devolver/": {
+"d": "2026-12-11",
+"h": "0b97c80fa46be630"
+},
+"verbisto/conjugation/distraer/": {
+"d": "2026-12-11",
+"h": "67cb0c47c3b15da0"
+},
+"verbisto/conjugation/dormir/": {
+"d": "2026-12-11",
+"h": "826c1c06c49982e8"
+},
+"verbisto/conjugation/empezar/": {
+"d": "2026-12-11",
+"h": "f8e1c24a33ac6c94"
+},
+"verbisto/conjugation/encontrar/": {
+"d": "2026-12-11",
+"h": "4e774495fd082e60"
+},
+"verbisto/conjugation/envolver/": {
+"d": "2026-12-11",
+"h": "ffc847586a54f444"
+},
+"verbisto/conjugation/escribir/": {
+"d": "2026-12-11",
+"h": "0bb9a4cb2c5ae51c"
+},
+"verbisto/conjugation/esperar/": {
+"d": "2026-12-11",
+"h": "8c26c643d6d2ab48"
+},
+"verbisto/conjugation/estar/": {
+"d": "2026-12-11",
+"h": "b53728cdd1526b9c"
+},
+"verbisto/conjugation/estudiar/": {
+"d": "2026-12-11",
+"h": "3605333d39eb4f8b"
+},
+"verbisto/conjugation/existir/": {
+"d": "2026-12-11",
+"h": "c5f43d159b6999a1"
+},
+"verbisto/conjugation/explicar/": {
+"d": "2026-12-11",
+"h": "833374f8459c7094"
+},
+"verbisto/conjugation/hablar/": {
+"d": "2026-12-11",
+"h": "79f2816b40182745"
+},
+"verbisto/conjugation/hacer/": {
+"d": "2026-12-11",
+"h": "b9bbc7a10a8b408c"
+},
+"verbisto/conjugation/imponer/": {
+"d": "2026-12-11",
+"h": "c6b850fd2ea56309"
+},
+"verbisto/conjugation/intentar/": {
+"d": "2026-12-11",
+"h": "96074c9fc65d14db"
+},
+"verbisto/conjugation/intervenir/": {
+"d": "2026-12-11",
+"h": "76ece7ca02910bfe"
+},
+"verbisto/conjugation/introducir/": {
+"d": "2026-12-11",
+"h": "d8c098bdc8286627"
+},
+"verbisto/conjugation/ir/": {
+"d": "2026-12-11",
+"h": "954ad3e896070a83"
+},
+"verbisto/conjugation/jugar/": {
+"d": "2026-12-11",
+"h": "bdef281a37d83b57"
+},
+"verbisto/conjugation/leer/": {
+"d": "2026-12-11",
+"h": "1295df6693030885"
+},
+"verbisto/conjugation/llamar/": {
+"d": "2026-12-11",
+"h": "9f93885501cb3686"
+},
+"verbisto/conjugation/llegar/": {
+"d": "2026-12-11",
+"h": "a6403742db74a388"
+},
+"verbisto/conjugation/llevar/": {
+"d": "2026-12-11",
+"h": "b12799932a02b2f7"
+},
+"verbisto/conjugation/mantener/": {
+"d": "2026-12-11",
+"h": "dbb5682b6941c24b"
+},
+"verbisto/conjugation/mirar/": {
+"d": "2026-12-11",
+"h": "e91974e0cfe13503"
+},
+"verbisto/conjugation/morir/": {
+"d": "2026-12-11",
+"h": "0b292ad508bdb876"
+},
+"verbisto/conjugation/obtener/": {
+"d": "2026-12-11",
+"h": "63630767e17db640"
+},
+"verbisto/conjugation/olvidar/": {
+"d": "2026-12-11",
+"h": "f49f96c58f61781a"
+},
+"verbisto/conjugation/oír/": {
+"d": "2026-12-11",
+"h": "b8fca4c89ff464c8"
+},
+"verbisto/conjugation/pagar/": {
+"d": "2026-12-11",
+"h": "c79df21095a12b7a"
+},
+"verbisto/conjugation/parecer/": {
+"d": "2026-12-11",
+"h": "35d12d578cab2d5b"
+},
+"verbisto/conjugation/pasar/": {
+"d": "2026-12-11",
+"h": "24f3d230ebed7763"
+},
+"verbisto/conjugation/pedir/": {
+"d": "2026-12-11",
+"h": "2c65c73b3d8524e5"
+},
+"verbisto/conjugation/pensar/": {
+"d": "2026-12-11",
+"h": "9ea8ad0bfa699fe5"
+},
+"verbisto/conjugation/perder/": {
+"d": "2026-12-11",
+"h": "f05eae57294a5997"
+},
+"verbisto/conjugation/permitir/": {
+"d": "2026-12-11",
+"h": "fb0eace34f1fe1ef"
+},
+"verbisto/conjugation/poder/": {
+"d": "2026-12-11",
+"h": "77b6a63ed6d2c397"
+},
+"verbisto/conjugation/poner/": {
+"d": "2026-12-11",
+"h": "261aa566251eca7b"
+},
+"verbisto/conjugation/predecir/": {
+"d": "2026-12-11",
+"h": "d61a55d98250687f"
+},
+"verbisto/conjugation/preferir/": {
+"d": "2026-12-11",
+"h": "9196e7ab9da93d52"
+},
+"verbisto/conjugation/presentar/": {
+"d": "2026-12-11",
+"h": "9bdf348139cf4a55"
+},
+"verbisto/conjugation/prevenir/": {
+"d": "2026-12-11",
+"h": "9f5e034ab3b25c06"
+},
+"verbisto/conjugation/producir/": {
+"d": "2026-12-11",
+"h": "9d9a57d044fe1c9f"
+},
+"verbisto/conjugation/proponer/": {
+"d": "2026-12-11",
+"h": "dc184dccee87d800"
+},
+"verbisto/conjugation/querer/": {
+"d": "2026-12-11",
+"h": "5d2c24065f0cc8d4"
+},
+"verbisto/conjugation/realizar/": {
+"d": "2026-12-11",
+"h": "70d051dd3be45e6a"
+},
+"verbisto/conjugation/recibir/": {
+"d": "2026-12-11",
+"h": "451f552adacadc58"
+},
+"verbisto/conjugation/recordar/": {
+"d": "2026-12-11",
+"h": "000e6e14b241c45f"
+},
+"verbisto/conjugation/reducir/": {
+"d": "2026-12-11",
+"h": "f74352c40f25c71b"
+},
+"verbisto/conjugation/repetir/": {
+"d": "2026-12-11",
+"h": "c4cb8afcffff4c38"
+},
+"verbisto/conjugation/resolver/": {
+"d": "2026-12-11",
+"h": "79e0ecee11009497"
+},
+"verbisto/conjugation/reír/": {
+"d": "2026-12-11",
+"h": "4062d104759685fc"
+},
+"verbisto/conjugation/romper/": {
+"d": "2026-12-11",
+"h": "d65d5a3984490ec4"
+},
+"verbisto/conjugation/saber/": {
+"d": "2026-12-11",
+"h": "08bde2fd8c1f0df2"
+},
+"verbisto/conjugation/sacar/": {
+"d": "2026-12-11",
+"h": "79c0556472e9a029"
+},
+"verbisto/conjugation/salir/": {
+"d": "2026-12-11",
+"h": "5d84cf934a03c042"
+},
+"verbisto/conjugation/satisfacer/": {
+"d": "2026-12-11",
+"h": "044cb50aa16809cd"
+},
+"verbisto/conjugation/seguir/": {
+"d": "2026-12-11",
+"h": "2319f907ad20bbdf"
+},
+"verbisto/conjugation/sentir/": {
+"d": "2026-12-11",
+"h": "edae759427c8e9c5"
+},
+"verbisto/conjugation/ser/": {
+"d": "2026-12-11",
+"h": "4425d1d7c44afba7"
+},
+"verbisto/conjugation/servir/": {
+"d": "2026-12-11",
+"h": "5d5bcd5ee862106c"
+},
+"verbisto/conjugation/sonreír/": {
+"d": "2026-12-11",
+"h": "a3a05c3ddef74244"
+},
+"verbisto/conjugation/sostener/": {
+"d": "2026-12-11",
+"h": "1078f8beed90f03f"
+},
+"verbisto/conjugation/suponer/": {
+"d": "2026-12-11",
+"h": "39fb4f2d38309ebb"
+},
+"verbisto/conjugation/tener/": {
+"d": "2026-12-11",
+"h": "33305374756fa853"
+},
+"verbisto/conjugation/terminar/": {
+"d": "2026-12-11",
+"h": "d9f5e1712a0c0d8c"
+},
+"verbisto/conjugation/tocar/": {
+"d": "2026-12-11",
+"h": "68afde71631bed91"
+},
+"verbisto/conjugation/tomar/": {
+"d": "2026-12-11",
+"h": "9dc241416246b66c"
+},
+"verbisto/conjugation/trabajar/": {
+"d": "2026-12-11",
+"h": "904ea76eaaf90b82"
+},
+"verbisto/conjugation/traducir/": {
+"d": "2026-12-11",
+"h": "27b3166899994e62"
+},
+"verbisto/conjugation/traer/": {
+"d": "2026-12-11",
+"h": "816e5680c2f3b009"
+},
+"verbisto/conjugation/tratar/": {
+"d": "2026-12-11",
+"h": "37e0e60a70967889"
+},
+"verbisto/conjugation/usar/": {
+"d": "2026-12-11",
+"h": "e4a3ebd3b9a15af2"
+},
+"verbisto/conjugation/vender/": {
+"d": "2026-12-11",
+"h": "d522ecd59e32bd51"
+},
+"verbisto/conjugation/venir/": {
+"d": "2026-12-11",
+"h": "485d7c9aa197d500"
+},
+"verbisto/conjugation/ver/": {
+"d": "2026-12-11",
+"h": "461205c376f04346"
+},
+"verbisto/conjugation/vivir/": {
+"d": "2026-12-11",
+"h": "3384f91130265024"
+},
+"verbisto/conjugation/volver/": {
+"d": "2026-12-11",
+"h": "b1b165089d5e0812"
+},
+"verbisto/quiz/": {
+"d": "2026-12-11",
+"h": "63132d422eed0344"
+},
+"verbisto/quiz/abrir/": {
+"d": "2026-12-11",
+"h": "1293335b11450778"
+},
+"verbisto/quiz/andar/": {
+"d": "2026-12-11",
+"h": "af679500bd688481"
+},
+"verbisto/quiz/aprender/": {
+"d": "2026-12-11",
+"h": "7ccc909eed43decd"
+},
+"verbisto/quiz/atraer/": {
+"d": "2026-12-11",
+"h": "b601da64461e9ed3"
+},
+"verbisto/quiz/beber/": {
+"d": "2026-12-11",
+"h": "847241162e621a44"
+},
+"verbisto/quiz/buscar/": {
+"d": "2026-12-11",
+"h": "c10811c17fbccb9e"
+},
+"verbisto/quiz/caer/": {
+"d": "2026-12-11",
+"h": "ff3ff53e94eb8bca"
+},
+"verbisto/quiz/cambiar/": {
+"d": "2026-12-11",
+"h": "938063c94325c693"
+},
+"verbisto/quiz/comer/": {
+"d": "2026-12-11",
+"h": "b33285d1a69d6fb5"
+},
+"verbisto/quiz/componer/": {
+"d": "2026-12-11",
+"h": "428e4c66da5d74c0"
+},
+"verbisto/quiz/comprar/": {
+"d": "2026-12-11",
+"h": "81cff5956e64d51d"
+},
+"verbisto/quiz/conducir/": {
+"d": "2026-12-11",
+"h": "a50be469c6b279f2"
+},
+"verbisto/quiz/conocer/": {
+"d": "2026-12-11",
+"h": "9fb7819a171f544a"
+},
+"verbisto/quiz/considerar/": {
+"d": "2026-12-11",
+"h": "223423c9b6be3e31"
+},
+"verbisto/quiz/construir/": {
+"d": "2026-12-11",
+"h": "4dafd656620d835a"
+},
+"verbisto/quiz/contar/": {
+"d": "2026-12-11",
+"h": "144b8e867c5c460d"
+},
+"verbisto/quiz/contener/": {
+"d": "2026-12-11",
+"h": "d5cf03cc1f7bed38"
+},
+"verbisto/quiz/convenir/": {
+"d": "2026-12-11",
+"h": "298923a322e683ae"
+},
+"verbisto/quiz/crear/": {
+"d": "2026-12-11",
+"h": "e808047c099c955a"
+},
+"verbisto/quiz/creer/": {
+"d": "2026-12-11",
+"h": "96f606b96f161a22"
+},
+"verbisto/quiz/cubrir/": {
+"d": "2026-12-11",
+"h": "da0663df9c29fbbc"
+},
+"verbisto/quiz/dar/": {
+"d": "2026-12-11",
+"h": "590eb4e3955411bf"
+},
+"verbisto/quiz/deber/": {
+"d": "2026-12-11",
+"h": "bc86d8d634a61387"
+},
+"verbisto/quiz/decir/": {
+"d": "2026-12-11",
+"h": "cfc0e7fd0f086ec8"
+},
+"verbisto/quiz/dejar/": {
+"d": "2026-12-11",
+"h": "d55c7b3e1ec1e9a6"
+},
+"verbisto/quiz/describir/": {
+"d": "2026-12-11",
+"h": "95b1cdea843f9609"
+},
+"verbisto/quiz/descubrir/": {
+"d": "2026-12-11",
+"h": "4d5500b15cad898c"
+},
+"verbisto/quiz/deshacer/": {
+"d": "2026-12-11",
+"h": "36cdc9f2d5ab7ca5"
+},
+"verbisto/quiz/detener/": {
+"d": "2026-12-11",
+"h": "b3b9a3b10c9ab5ea"
+},
+"verbisto/quiz/devolver/": {
+"d": "2026-12-11",
+"h": "950d85950413ad46"
+},
+"verbisto/quiz/distraer/": {
+"d": "2026-12-11",
+"h": "f92a7b6a6b7519c7"
+},
+"verbisto/quiz/dormir/": {
+"d": "2026-12-11",
+"h": "091c8c831efc4374"
+},
+"verbisto/quiz/empezar/": {
+"d": "2026-12-11",
+"h": "9afd90cc6aa4cac9"
+},
+"verbisto/quiz/encontrar/": {
+"d": "2026-12-11",
+"h": "96b618113dc851c4"
+},
+"verbisto/quiz/envolver/": {
+"d": "2026-12-11",
+"h": "40896adb2695f4e5"
+},
+"verbisto/quiz/escribir/": {
+"d": "2026-12-11",
+"h": "8721033774197a7f"
+},
+"verbisto/quiz/esperar/": {
+"d": "2026-12-11",
+"h": "fd767ed6e57d69bd"
+},
+"verbisto/quiz/estar/": {
+"d": "2026-12-11",
+"h": "b5e629a308240825"
+},
+"verbisto/quiz/estudiar/": {
+"d": "2026-12-11",
+"h": "34a1391217021323"
+},
+"verbisto/quiz/existir/": {
+"d": "2026-12-11",
+"h": "1654d1e499d66239"
+},
+"verbisto/quiz/explicar/": {
+"d": "2026-12-11",
+"h": "ddfbd36f27ceee88"
+},
+"verbisto/quiz/hablar/": {
+"d": "2026-12-11",
+"h": "88b3c79c2e074ae0"
+},
+"verbisto/quiz/hacer/": {
+"d": "2026-12-11",
+"h": "63737f6328593268"
+},
+"verbisto/quiz/imponer/": {
+"d": "2026-12-11",
+"h": "c9ee9b1e5817e510"
+},
+"verbisto/quiz/intentar/": {
+"d": "2026-12-11",
+"h": "86def5acad39137f"
+},
+"verbisto/quiz/intervenir/": {
+"d": "2026-12-11",
+"h": "f4c4ac1caef27408"
+},
+"verbisto/quiz/introducir/": {
+"d": "2026-12-11",
+"h": "36a9b78fba92c75c"
+},
+"verbisto/quiz/ir/": {
+"d": "2026-12-11",
+"h": "1332d11b5e52d3ee"
+},
+"verbisto/quiz/jugar/": {
+"d": "2026-12-11",
+"h": "6c7712c97d32bab1"
+},
+"verbisto/quiz/leer/": {
+"d": "2026-12-11",
+"h": "0bd748f211765840"
+},
+"verbisto/quiz/llamar/": {
+"d": "2026-12-11",
+"h": "4c8654613d0fb4ab"
+},
+"verbisto/quiz/llegar/": {
+"d": "2026-12-11",
+"h": "59d2bc0a038bb926"
+},
+"verbisto/quiz/llevar/": {
+"d": "2026-12-11",
+"h": "69441a83658c45ef"
+},
+"verbisto/quiz/mantener/": {
+"d": "2026-12-11",
+"h": "9ab4081735643a95"
+},
+"verbisto/quiz/mirar/": {
+"d": "2026-12-11",
+"h": "1dacd242bb19cb52"
+},
+"verbisto/quiz/morir/": {
+"d": "2026-12-11",
+"h": "5c552d1deb1836c3"
+},
+"verbisto/quiz/obtener/": {
+"d": "2026-12-11",
+"h": "a8b6ab352cc0deed"
+},
+"verbisto/quiz/olvidar/": {
+"d": "2026-12-11",
+"h": "d74f2822714e206c"
+},
+"verbisto/quiz/oír/": {
+"d": "2026-12-11",
+"h": "2ed9b030dada2d37"
+},
+"verbisto/quiz/pagar/": {
+"d": "2026-12-11",
+"h": "30c62779f4333eb0"
+},
+"verbisto/quiz/parecer/": {
+"d": "2026-12-11",
+"h": "79bff3b74028a825"
+},
+"verbisto/quiz/pasar/": {
+"d": "2026-12-11",
+"h": "e9616beb06220d9f"
+},
+"verbisto/quiz/pedir/": {
+"d": "2026-12-11",
+"h": "94701f6cb5fd6534"
+},
+"verbisto/quiz/pensar/": {
+"d": "2026-12-11",
+"h": "d7464365d2306fda"
+},
+"verbisto/quiz/perder/": {
+"d": "2026-12-11",
+"h": "f52285233cd2615b"
+},
+"verbisto/quiz/permitir/": {
+"d": "2026-12-11",
+"h": "aa5ab5b872ae870d"
+},
+"verbisto/quiz/poder/": {
+"d": "2026-12-11",
+"h": "2d0500bffcd83aa1"
+},
+"verbisto/quiz/poner/": {
+"d": "2026-12-11",
+"h": "268c3410c80f3b9d"
+},
+"verbisto/quiz/predecir/": {
+"d": "2026-12-11",
+"h": "e2a0d05693b87044"
+},
+"verbisto/quiz/preferir/": {
+"d": "2026-12-11",
+"h": "5f91963283d10605"
+},
+"verbisto/quiz/presentar/": {
+"d": "2026-12-11",
+"h": "d4b845dfacaafd21"
+},
+"verbisto/quiz/prevenir/": {
+"d": "2026-12-11",
+"h": "61ff548ab319e29e"
+},
+"verbisto/quiz/producir/": {
+"d": "2026-12-11",
+"h": "81e56d84ead93696"
+},
+"verbisto/quiz/proponer/": {
+"d": "2026-12-11",
+"h": "7fb9aff4d983257b"
+},
+"verbisto/quiz/querer/": {
+"d": "2026-12-11",
+"h": "df79c29d46d08ffb"
+},
+"verbisto/quiz/realizar/": {
+"d": "2026-12-11",
+"h": "196604feec911f77"
+},
+"verbisto/quiz/recibir/": {
+"d": "2026-12-11",
+"h": "2d57282a3d0242a9"
+},
+"verbisto/quiz/recordar/": {
+"d": "2026-12-11",
+"h": "98494f284d82b402"
+},
+"verbisto/quiz/reducir/": {
+"d": "2026-12-11",
+"h": "3964ad17d320983a"
+},
+"verbisto/quiz/repetir/": {
+"d": "2026-12-11",
+"h": "30b0c084f3527c25"
+},
+"verbisto/quiz/resolver/": {
+"d": "2026-12-11",
+"h": "7710fab671641eac"
+},
+"verbisto/quiz/reír/": {
+"d": "2026-12-11",
+"h": "f0b87c0c39e5fc9b"
+},
+"verbisto/quiz/romper/": {
+"d": "2026-12-11",
+"h": "70d824ec4d400341"
+},
+"verbisto/quiz/saber/": {
+"d": "2026-12-11",
+"h": "58796b0c243e0a5a"
+},
+"verbisto/quiz/sacar/": {
+"d": "2026-12-11",
+"h": "11ec03aef05a8e66"
+},
+"verbisto/quiz/salir/": {
+"d": "2026-12-11",
+"h": "8b400a1f03a75086"
+},
+"verbisto/quiz/satisfacer/": {
+"d": "2026-12-11",
+"h": "40e85a5ef3b41c4d"
+},
+"verbisto/quiz/seguir/": {
+"d": "2026-12-11",
+"h": "c660356f9b6eb9be"
+},
+"verbisto/quiz/sentir/": {
+"d": "2026-12-11",
+"h": "1b8841eeb2d64f49"
+},
+"verbisto/quiz/ser/": {
+"d": "2026-12-11",
+"h": "833b61d3df88a06f"
+},
+"verbisto/quiz/servir/": {
+"d": "2026-12-11",
+"h": "9bc94f344bb7d3fe"
+},
+"verbisto/quiz/sonreír/": {
+"d": "2026-12-11",
+"h": "c65140f3785c32e9"
+},
+"verbisto/quiz/sostener/": {
+"d": "2026-12-11",
+"h": "762b613d72966ae0"
+},
+"verbisto/quiz/suponer/": {
+"d": "2026-12-11",
+"h": "da54370a054379af"
+},
+"verbisto/quiz/tener/": {
+"d": "2026-12-11",
+"h": "1a14e38d4a745d8d"
+},
+"verbisto/quiz/terminar/": {
+"d": "2026-12-11",
+"h": "62f56a2ed45afbe3"
+},
+"verbisto/quiz/tocar/": {
+"d": "2026-12-11",
+"h": "5f2ad92da24c1d28"
+},
+"verbisto/quiz/tomar/": {
+"d": "2026-12-11",
+"h": "ab324f735eacbea9"
+},
+"verbisto/quiz/trabajar/": {
+"d": "2026-12-11",
+"h": "15e9fc81d397a8e7"
+},
+"verbisto/quiz/traducir/": {
+"d": "2026-12-11",
+"h": "55d391d4e26bdafb"
+},
+"verbisto/quiz/traer/": {
+"d": "2026-12-11",
+"h": "1b926c2c42ade769"
+},
+"verbisto/quiz/tratar/": {
+"d": "2026-12-11",
+"h": "bde8bd34ba4abc45"
+},
+"verbisto/quiz/usar/": {
+"d": "2026-12-11",
+"h": "5c2d35d3316c989e"
+},
+"verbisto/quiz/vender/": {
+"d": "2026-12-11",
+"h": "6a4482a8391d05a6"
+},
+"verbisto/quiz/venir/": {
+"d": "2026-12-11",
+"h": "6c4e7c44245974a3"
+},
+"verbisto/quiz/ver/": {
+"d": "2026-12-11",
+"h": "6ccd7e2e8cef3c86"
+},
+"verbisto/quiz/vivir/": {
+"d": "2026-12-11",
+"h": "a213d5379f2e5e34"
+},
+"verbisto/quiz/volver/": {
+"d": "2026-12-11",
+"h": "0b4b8e1ffd59ed26"
+}
+}

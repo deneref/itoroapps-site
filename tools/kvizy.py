@@ -6,7 +6,9 @@ disagrees with the app. Only the tenses the app has for a verb are shown and ask
   python3 -I tools/kvizy.py                 # the batch in BATCH
   python3 -I tools/kvizy.py tener hacer     # just these
 """
-import html, json, re, sys
+import hashlib, html, json, re, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import quote
 
@@ -133,11 +135,24 @@ def quiz_tense(vid, tid, name, t):
             "same": [[m, t["mf"][m]] for m in others[:2]], "sign": sign(tid)}
 
 
-def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main=""):
+LASTMOD = "__LASTMOD__"
+PUBLISHER = {"@type": "Organization", "name": "itoroapps", "url": f"{SITE}/"}
+DATES = Path(__file__).with_name("kvizy-daty.json")  # page → hash and the day its content last changed (sitemap lastmod)
+
+
+def verb_term(vid, v):
+    return {"@type": "DefinedTerm", "name": v["inf"], "description": v["en"], "inLanguage": "es",
+            "url": f"{SITE}/verbisto/conjugation/{vid}/", "inDefinedTermSet": f"{SITE}/verbisto/conjugation/"}
+
+
+def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main="", node=None):
     """One page of the verb section: the site's bars, the quiz styles, a head, then main."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": k + 1, "name": n, "item": u} for k, (n, u) in enumerate(trail)]}
+    if node:  # what the page is, for search and AI answers; LASTMOD is filled in by main() from the page's hash
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"},
+              {"url": url, "inLanguage": "en", "isAccessibleForFree": True, "dateModified": LASTMOD, "publisher": PUBLISHER, **node}]}
     kick = "".join(f'<a href="{u.removeprefix(SITE)}">{e(n.lower())}</a>' for n, u in crumbs[:-1])
     return f"""<!doctype html>
 <html lang="en">
@@ -296,7 +311,11 @@ def conj_page(vid, v, made):
                  url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
                  f'<span class="verb" lang="es">{e(inf.capitalize())}</span> conjugation',
                  f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. {e(in_short(inf, v, tl))} All {len(tl)} tenses the way Spain speaks, vosotros included.',
-                 head + "".join(blocks) + reads(vid, v) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table)
+                 head + "".join(blocks) + reads(vid, v) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table,
+                 node={"@type": "LearningResource", "name": f"{inf.capitalize()} conjugation", "description": in_short(inf, v, tl),
+                       "learningResourceType": "conjugation table", "educationalUse": "reference",
+                       "teaches": f"All forms of the Spanish verb {inf} ({v['en']}) in the {names}, as used in Spain, vosotros included",
+                       "about": verb_term(vid, v)})
 
 
 def page(vid, v, made):
@@ -318,7 +337,10 @@ def page(vid, v, made):
                  f'<span class="verb" lang="es">{e(inf.capitalize())}</span> quiz',
                  f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.',
                  ref + app_box(vid, v, tl, "quiz") + sources(inf),
-                 script='<script src="/verbisto/quiz/quiz.js?v=5" defer></script>\n', before_main=quiz)
+                 script='<script src="/verbisto/quiz/quiz.js?v=5" defer></script>\n', before_main=quiz,
+                 node={"@type": "Quiz", "name": f"{inf.capitalize()} conjugation quiz", "educationalUse": "practice",
+                       "description": f"Type every form of {inf} ({v['en']}) in the {names}; a mistake shows which part went wrong.",
+                       "about": verb_term(vid, v)})
 
 
 def index(verbs, made, kind):
@@ -328,7 +350,9 @@ def index(verbs, made, kind):
     title = "Spanish verb quizzes" if quiz else "Spanish verb conjugation"
     dek = (f"Pick one of {len(made)} common verbs and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark." if quiz else
            f"Every form of {len(made)} of the most used verbs, the way Spain speaks, vosotros included. The irregular parts are marked.")
-    return shell(f"{title}, vosotros included", dek, f"{SITE}{base}", [(title, f"{SITE}{base}")], title, dek, f'<ul class="verbs">{items}</ul>\n')
+    return shell(f"{title}, vosotros included", dek, f"{SITE}{base}", [(title, f"{SITE}{base}")], title, dek, f'<ul class="verbs">{items}</ul>\n',
+                 node={"@type": "CollectionPage", "name": title, "description": dek, "mainEntity": {"@type": "ItemList", "numberOfItems": len(made),
+                       "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": m, "url": f"{SITE}{base}{quote(m)}/"} for k, m in enumerate(made)]}})
 
 
 def main(args):
@@ -343,21 +367,42 @@ def main(args):
         sys.exit(f"too few tenses in the app for a page: {thin}")
     made = sorted({p.name for p in OUT.iterdir() if (p / "index.html").exists()} | set(want)) if OUT.exists() else sorted(want)
     REF = OUT.parent / "conjugation"
+    dates = json.loads(DATES.read_text(encoding="utf-8")) if DATES.exists() else {}
+    today = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    def write(path, html):  # lastmod moves only when the page itself changed, so the date stays honest
+        key = path.parent.relative_to(OUT.parent.parent).as_posix() + "/"
+        h = hashlib.sha256(html.encode()).hexdigest()[:16]
+        if dates.get(key, {}).get("h") != h:
+            dates[key] = {"h": h, "d": today}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html.replace(LASTMOD, dates[key]["d"]), encoding="utf-8")
     for vid in made:  # every page again, so "same pattern" links reach new pages
         for d, build in ((OUT, page), (REF, conj_page)):
-            (d / vid).mkdir(parents=True, exist_ok=True)
-            (d / vid / "index.html").write_text(build(vid, verbs[vid], set(made)), encoding="utf-8")
-    (OUT / "index.html").write_text(index(verbs, made, "quiz"), encoding="utf-8")
-    (REF / "index.html").write_text(index(verbs, made, "conj"), encoding="utf-8")
+            write(d / vid / "index.html", build(vid, verbs[vid], set(made)))
+    write(OUT / "index.html", index(verbs, made, "quiz"))
+    write(REF / "index.html", index(verbs, made, "conj"))
+    DATES.write_text(json.dumps(dates, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     sm = OUT.parent / "sitemap.xml"  # quiz/conjugation lines rebuilt, the rest kept
     keep = [l for l in sm.read_text(encoding="utf-8").splitlines()
             if "/verbisto/quiz/" not in l and "/verbisto/conjugation/" not in l and l.strip() != "</urlset>"]
-    new = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc></url>" for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]  # oír → o%C3%ADr: sitemaps want escaped URLs
+    new = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc><lastmod>{dates[f'verbisto/{k}/{m}']['d']}</lastmod></url>"  # oír → o%C3%ADr: sitemaps want escaped URLs
+           for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
     sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
-    ll = OUT.parent / "llms.txt"  # the verb list line follows the pages
-    ll.write_text("\n".join(f"- Each verb has two pages, {SITE}/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) "
-                            f"and {SITE}/verbisto/quiz/<verb>/ (a typing quiz). Verbs: {', '.join(made)}." if l.startswith("- Each verb has two pages") else l
-                            for l in ll.read_text(encoding="utf-8").split("\n")), encoding="utf-8")
+    ll = OUT.parent / "llms.txt"  # the pages line and a "## Verbs" section with one quotable fact per verb follow the pages
+    lines, out, skip = ll.read_text(encoding="utf-8").split("\n"), [], False
+    for l in lines:
+        if l.startswith("## "):
+            skip = l == "## Verbs"
+            if l == "## Optional":
+                out += ["## Verbs", "", "One line per verb: the meaning, then where it is irregular (forms as used in Spain). The quiz for each verb is the same address with /quiz/ instead of /conjugation/.", ""]
+                out += [f"- [{m}]({SITE}/verbisto/conjugation/{quote(m)}/): {verbs[m]['en']}. "
+                        + in_short(verbs[m]["inf"], verbs[m], [t for t in TENSES if t[0] in verbs[m]["t"]]) for m in made] + [""]
+        if skip:
+            continue
+        out.append(f"- Each verb has two pages, {SITE}/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) "
+                   f"and {SITE}/verbisto/quiz/<verb>/ (a typing quiz). {len(made)} verbs, listed with what is irregular in each under Verbs below."
+                   if l.startswith("- Each verb has two pages") else l)
+    ll.write_text("\n".join(out), encoding="utf-8")
     print(f"{len(made)} quiz pages: {', '.join(made)}")
 
 

@@ -30,6 +30,8 @@ Verbisto is an iPhone app for practising Spanish verb conjugation (Spanish from 
 - [léxito](https://itoroapps.com/lexito/): what the app does, price and FAQ
 - [Verbisto](https://itoroapps.com/verbisto/): what the app does, how a mistake is broken down, plans and FAQ
 - [About](https://itoroapps.com/about/): who we are and how the blog is written
+- [Spanish verb conjugation](https://itoroapps.com/verbisto/conjugation/): every form of 108 common Spanish verbs as used in Spain, vosotros included, the irregular parts marked; one line per verb with what is irregular: https://itoroapps.com/verbisto/llms.txt
+- [Spanish verb quizzes](https://itoroapps.com/verbisto/quiz/): type the forms of one verb in the browser; a mistake shows which part went wrong (stem, ending or accent)
 
 ## Blog
 
