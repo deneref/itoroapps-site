@@ -8,6 +8,7 @@ disagrees with the app. Only the tenses the app has for a verb are shown and ask
 """
 import html, json, re, sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/verbisto/quiz"
@@ -351,7 +352,7 @@ def main(args):
     sm = OUT.parent / "sitemap.xml"  # quiz/conjugation lines rebuilt, the rest kept
     keep = [l for l in sm.read_text(encoding="utf-8").splitlines()
             if "/verbisto/quiz/" not in l and "/verbisto/conjugation/" not in l and l.strip() != "</urlset>"]
-    new = [f"  <url><loc>{SITE}/verbisto/{k}/{m}</loc></url>" for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
+    new = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc></url>" for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]  # oír → o%C3%ADr: sitemaps want escaped URLs
     sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
     ll = OUT.parent / "llms.txt"  # the verb list line follows the pages
     ll.write_text("\n".join(f"- Each verb has two pages, {SITE}/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) "
