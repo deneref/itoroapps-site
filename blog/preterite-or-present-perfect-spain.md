@@ -42,6 +42,8 @@ The glossary also calls the present perfect the tense whose meanings vary most a
 ~ El taxi [[ha llegado]] hace un momento. | much of Spain: the taxi arrived a moment ago
 ~ El taxi [[llegó]] hace un momento. | most of the Americas: the same taxi, the same moment
 
+[exercise]
+
 ## Four jobs of the present perfect
 
 The glossary describes four uses of the present perfect. Spain gives all four of them to the present perfect, while many American countries hand several of them to the preterite, as the right-hand column shows.[^1][^2]

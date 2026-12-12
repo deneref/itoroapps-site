@@ -21,6 +21,8 @@ kartinka_oblozhka: shir 50% 40%
 
 Nosotros means we, the group that includes the speaker, and the other four words all mean you. Tú and vos speak to one person informally, while vosotros and ustedes speak to two or more. In most of Spain vosotros is the familiar plural and ustedes the formal one, but in the Americas, the Canary Islands and western Andalusia ustedes is the only plural you there is.[^1][^2] Vos is the one you will rarely meet in Spain.
 
+[exercise]
+
 ## The six pronouns side by side
 
 I put them in one table with comer, to eat, in the present tense, because seeing the verb next to each pronoun makes the differences easier to hold on to.

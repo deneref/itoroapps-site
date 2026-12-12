@@ -45,6 +45,8 @@ According to the DPD, que after it is optional, as in "Ojalá que la democracia 
 
 Ojalá can also be followed by y, above all in Mexico, Central America and the Caribbean, as in "Ojalá y encuentren a los culpables", I hope they find whoever did it. In Spain, the DPD says, that use is now limited to popular speech in some areas.[^2]
 
+[exercise]
+
 The stress can move as well. Ójala, with the stress on the first syllable, has been recorded for a long time and is also considered valid, while ojála, stressed in the middle, is heard in popular or rural speech in some American countries, and the DPD says it should not be written that way.[^2]
 
 ## Can ojalá stand alone?

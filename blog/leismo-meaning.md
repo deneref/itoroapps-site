@@ -30,6 +30,8 @@ English uses him for both jobs: I saw him, I told him. Spanish splits them. Lo i
 
 Leísmo takes le out of the second job and puts it into the first.
 
+[exercise]
+
 ## Is leísmo correct?
 
 Only in one case. The DPD accepts le for a direct object when the object is a person and the word is masculine, and it adds that this use is "mucho más frecuente en el singular": you will hear le vi far more often than les vi.[^1] Everything else that falls under leísmo stays outside the exception.

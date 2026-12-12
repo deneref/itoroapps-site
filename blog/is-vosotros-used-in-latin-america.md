@@ -30,6 +30,8 @@ Ustedes lives in Spain too, wearing a tie. The [entry on usted](https://www.rae.
 
 ~ ¿[[Habláis]] inglés? | Do you speak English? One friend in Madrid, to the rest of the table
 
+[exercise]
+
 ## Is there a part of Spain that does not use vosotros?
 
 Yes. The vosotros entry names "algunas áreas meridionales españolas, como Canarias y Andalucía occidental" (some southern areas of Spain, such as the Canary Islands and western Andalusia).[^1] There ustedes does both jobs, friends and formal.
