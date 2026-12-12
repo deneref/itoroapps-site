@@ -234,7 +234,7 @@ def app_block(name, slug):
         img = f'<picture><source srcset="{a["shot_dark"]}" media="(prefers-color-scheme: dark)">{img}</picture>'
     return (f'<aside class="inapp" aria-label="{name}"><div class="phone{" raw" if a["raw"] else ""}">{img}</div><div>'
             f'<p class="k">Practise it</p><h3>{a["head"]}</h3><p>{a["line"]}</p>'
-            f'<a class="get" href="{store(name, slug)}"><img src="{a["icon"]}" alt="" width="28" height="28">Get {name} on the App Store →</a>'
+            f'<a class="get" href="{store(name, slug)}"><img src="{a["icon"]}" alt="" width="28" height="28">Get {name} on the App Store&nbsp;→</a>'
             f'</div></aside>')
 
 def page(title, desc, url, kind, body, extra="", cls=""):

@@ -185,11 +185,14 @@ sup a{position:relative}sup a::after{content:"";position:absolute;inset:-16px -9
  .body .answer p:not(:first-child){font-size:22px}
  .body .spec .p{font-size:28px}
  .body .grid tbody th small{font-size:12px;letter-spacing:-.045em}.grid tbody th{padding-right:10px}
+ /* five columns: Safari's serif is wider than Chrome's, the table pushed the page sideways */
+ .grid:has(th:nth-child(5)) :is(th,td){padding-right:6px}.grid:has(th:nth-child(5)) td{font-size:16px}.grid:has(th:nth-child(5)) :is(th,td):last-child{padding-right:0}
  .body .vp .es{font-size:22px}.body .vp li{grid-template-columns:40px minmax(0,1fr)}
  .vp tbody th{width:28%}.vp td{font-size:19px;padding-right:4px}
  .vp .end > .m{grid-template-columns:1fr;gap:0}
  .vp input{font-size:max(16px,1em)}
 }
+@media (max-width:389px){.grid:has(th:nth-child(5)) :is(th,td):not(:last-child){padding-right:4px}.grid:has(th:nth-child(5)) td{font-size:15px}.grid:has(th:nth-child(5)) tbody th{font-size:13px}}
 @media (max-width:700px){.vert img{height:min(40vh,300px)}}
 /* phone: after the first sheet, rows (picture 40 % on the left), so a screen holds three or four articles */
 @media (max-width:560px){
