@@ -1,0 +1,34 @@
+# Spanish inside the English text of the blog: tools/blog.py sets it in italics (lang="es"). One regex per line.
+# No entry needed for: lowercase words with á é í ó ú ñ, anything between ¿…? or ¡…!, quotes in Spanish, forms in -ais -eis -ois.
+# A line matches with either case of its first letter; "=" at the start = exactly as written. Neighbours merge into one phrase.
+# New articles: write *palabra* in the text instead of adding lines here.
+
+# phrases
+=Diccionario de la lengua española|Diccionario panhispánico de dudas
+tomar el pelo(?: a alguien)?|por los pelos|promesas fingidas
+de sobremesa|en la sobremesa|calendario de sobremesa|sobre mesa|=sobre(?=, on)
+hacer (?:un )?puente|tomarse un puente|=(?<=the )un(?= out)
+guardia civil|uso impropio|=m\. y f\.
+ustedes han trabajado|vuestra casa|su casa|carecen de uso en América|implica acercamiento|=o derivadas de estas|especial reverencia|incorrecto|ha sido caro|postre de una comida|no fumar
+(?:he|ha) (?:hablado|llegado|viajado)|el taxi ha llegado
+=[Ll][eoa]s? vi(?!\w)
+=(?:Le|Lo)(?= is | or )|=Se le ve|=Tú|=Ojalá y(?=,)
+tú comes|vos decís|=y Dios ha querido|=Dios|=(?<=followed by )y|=(?<=put a )y
+habían dos niñas|había muchos problemas
+=era(?=, iba)|=iba
+=(?<=after )a(?=, as)|=(?<![\w-])[-‑](?:ar|er-?|ir|is|éis|áis|íais|steis|jeron|eron|car|gar|zar|r|d)
+con mala leche|de mala leche|mala leche|ser la leche|sabe la leche(?: de cosas)?|es la leche de listo|a toda leche|echando leches|una leche|estar con la leche en los labios|mamar algo con la leche|pedir leche a las Cabrillas|la leche
+dormir la siesta|echar la siesta|echarse una siesta|siesta del carnero|sexta hora|=sexta|=tercia|sestear
+viajó varios meses por la India|tener enchufe|día puente
+es controvertido
+
+# words
+vosotros|vosotras|ustedes|usted|nosotros|nosotras|vos|ellos|ellas
+=os|=te|=tu|=su|=suyo|=tuyo|=vuestro|=yo|=se|=que|=le|=les|=lo|=los|=la|=las|=el|=ha|=he(?= against)|=han|=muy|=mucho
+guiris?|guiristino|cristino|enchufes?|enchufad[oa]|tojo|puentes?|fiesta|pelos?|sobremesa|cuñadas?|coche|carro|celular|jugo|zumo|zapato|casa|botella|chapuzas?|chapucero|guay
+coloquial|despectivo|desusado|festivo|literario|=España|=México
+leísmo|leísta|voseo|seseo|ceceo|indefinido|perfecto|cereza|cierto
+ayer|este año|=viajé|=hablo|=hable|=hablaras|=hablare|=hablan|=hablado|=hablar|=comer|=comemos|=comen|=vivir|=hablad|=comed|=vivid|=sed|=estad|=id|=tened
+ser|estar|ir|tener|=irse|=iros|=idos|haber|=decir|dar|ver|=deber|=dejar|=pensar|=esperar|=mirar|=hacer|=poder|=querer|=saber|=creer|=sentir|=venir|=buscar|=llegar|=empezar|leer|=caer|=construir|pedir|=dormir|=repetir|=servir|=seguir|=preferir|=morir|salir|poner|=conducir|=mantener|=obtener|=detener|=contener|=sostener|=suponer|=proponer|=imponer|=componer|=producir|=reducir|=traducir|=introducir|=realizar|=satisfacer|=deshacer|=caber|=valer
+=amaos|=poneos|=fui|=fuimos|=fue|=fueron|=di|=dio|=vi|=vio|tuve|dije|=dijeron|=dijieron|=trajeron|=condujeron|=pidieron|=durmieron|=hice|=hizo|paseamos|=avisaron|=bajabas
+=trabajo|=compro|=estudio|=parte(?=, libros)|=libros|=dicen

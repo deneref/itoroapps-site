@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""blog/*.md -> docs/blog/<slug>/index.html + docs/blog/index.html (style: docs/blog/blog.css).
+"""blog/*.md -> docs/blog/<slug>/index.html + docs/blog/index.html (style: docs/blog/blog.css, shared with the verb pages,
++ docs/blog/lamina.css, the blog's own "Lámina" look).
 
 Run: python3 -I tools/blog.py      then  tools/og.sh  (cover images for link previews)
 Only files with "status: опубликовано…" are built; drafts ("на одобрение") stay in blog/ untouched.
@@ -14,18 +15,27 @@ Frontmatter (between ---), Russian keys as in teksty/:
   status      "на одобрение" (draft, not built) → "опубликовано" (built); text after the word is a free note
   tema        kicker, e.g. "Grammar · Spain"
   prilozhenie Verbisto | léxito          (the app block inside the text)
-  oblozhka    cover word; the part after | is coloured: "vosotr|os"
+  oblozhka    cover word; the part after | is coloured, up to the next | if there is one: "sobre|mesa", "|ha| llegado";
+              no | = the whole word is coloured
+  razbor      optional gloss under each part of the cover word: "on | table"
   oblozhka_podpis   small line under the cover word
-  oblozhka_karta    optional lines on the cover, separated by " ; "; ~~x~~ = struck out
+  kartinka          optional picture, credit line: “Title”. Author, year · collection · licence
+                    files: docs/blog/<slug>/lamina-640.webp (list) and lamina-1200.webp (cover); no files = the word alone
+  kartinka_url      its page on Wikimedia Commons
+  kartinka_spisok   object-position in the list, e.g. 50% 45%
+  kartinka_oblozhka "shir" (wide sheet) or "vert" (tall sheet), then object-position on the cover
 Markdown subset:
   ## h2 · paragraphs · '- ' lists · pipe tables · [text](url) · bare URLs · **b** · *em*
   [[x]]            highlight (an ending in a table or example)
   ~ phrase | gloss example line in the dictionary style (consecutive lines form one block)
   [^1]             footnote; points to item 1 of the list under "## Sources"
-  [app]            where the app block goes (default: before the last H2)
-The first paragraph becomes the "Short answer" box.
+  ^ text           caption under a table
+  [exercise]       "Type it yourself": the HTML of blog/uprazhneniya/<slug>.html
+  [app]            ignored: the app block always goes after the text, before the sources
+The first sentence becomes the "Short answer" box, the rest of that paragraph follows as text.
+Spanish in the English text is set in italics: *palabra* by hand, known words from tools/ispanskie.txt.
 """
-import html, json, os, re
+import hashlib, html, json, os, re
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
@@ -79,7 +89,7 @@ def inline(s):
 
 def blocks(md):
     lines, i = md.strip("\n").split("\n"), 0
-    starts = ("#", "|", "- ", "~ ", "[app]")
+    starts = ("#", "|", "- ", "~ ", "^ ", "[app]", "[exercise]")
     while i < len(lines):
         ln = lines[i]
         if not ln.strip() or ln.startswith("# "):
@@ -87,7 +97,11 @@ def blocks(md):
         elif ln.startswith("## "):
             yield "h2", ln[3:].strip(); i += 1
         elif ln.strip() == "[app]":
-            yield "app", None; i += 1
+            i += 1
+        elif ln.strip() == "[exercise]":
+            yield "exercise", None; i += 1
+        elif ln.startswith("^ "):
+            yield "cap", ln[2:].strip(); i += 1
         elif ln.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -106,8 +120,56 @@ def blocks(md):
                 para.append(lines[i].strip()); i += 1
             yield "p", " ".join(para)
 
+def cell(c):
+    """A table cell: all Spanish stays upright; in an English cell the Spanish words go italic."""
+    return f"<td>{italics(inline(c))}</td>" if re.search(FN, c) else f'<td lang="es">{inline(c)}</td>'
+
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+FN = r"\b(?:the|and|of|is|in|to|you|there|they|we|her?self|or|for|at|not|one|two|with|standard|accepted|man|woman|thing|person|[st]h)\b"   # English: not a Spanish quote or cell
+
+def _spanish():
+    alts = []
+    for line in (ROOT / "tools/ispanskie.txt").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            for a in re.split(r"\|(?![^(]*\))", line):
+                alts.append(a[1:] if a.startswith("=") else f"(?i:{a})")
+    whole = r"¿[^?<]*\?|¡[^!<]*!"
+    auto = (r"\w*(?:[aáeéo]is|ís)|(?!léxito|cliché|lláh|šá|káza|serésa|sapáto)[a-z]*[áéíóúñ][a-záéíóúñü]*|(?:Él|Cuñ|Ojal|Ój)\w*")
+    return re.compile(rf"(?<![\w-])(?:{whole}|{'|'.join(alts)}|{auto})(?!\w)")
+ES = _spanish()
+
+def italics(h):
+    """Spanish words and phrases in a piece of HTML -> <i lang="es">; only in the text, never inside tags."""
+    def quote(m):   # a whole quotation in Spanish
+        q = m.group(2)
+        return f'{m.group(1)}"<i lang="es">{q}</i>"' if ES.search(q) and not re.search(FN, q) else m.group(0)
+    def text(t):
+        t = re.sub(r'(^|[\s(])"([^"]+)"', quote, t)
+        out = re.split(r'(<i lang="es">.*?</i>)', t)
+        out[::2] = [ES.sub(r'<i lang="es">\g<0></i>', x) for x in out[::2]]
+        return re.sub(r'</i>( ?)<i lang="es">', r"\1", "".join(out))
+    h = re.sub(r"[-\w]*<mark>.*?</mark>\w*", r"<em>\g<0></em>", h)
+    out = re.split(r"(<em>.*?</em>|<[^>]+>)", h)
+    out[::2] = map(text, out[::2])
+    h = "".join(out)
+    return h.replace("<em>", '<i lang="es">').replace("</em>", "</i>")
+
+def polish(h):
+    """Curly quotes, and no line break after the hyphen of an ending (-steis)."""
+    def text(t):
+        t = re.sub(r"(?<=\w)'(?=\w)", "’", t)
+        t = re.sub(r'(^|[\s(\[])"', r"\1“", t).replace('"', "”")
+        return re.sub(r"(?<![\w-])-(?=[a-záéíóú]|$)", "-\u2060", t)
+    out = re.split(r"(<(?:script|style)\b.*?</(?:script|style)>|<[^>]+>)", h, flags=re.S)
+    for i in range(0, len(out), 2):
+        if i and out[i].startswith('"') and (out[i - 1].startswith("</") or out[i - 1] == "</i>"):
+            out[i] = "”" + out[i][1:]          # right after a closing tag: a closing quote
+        if i and re.match(r"'\w", out[i]):
+            out[i] = "’" + out[i][1:]
+        out[i] = text(out[i])
+    return "".join(out)
 
 def link_apps(h, slug, used):
     """First mention of each app in running text links to its page; the page passes ct on to the App Store."""
@@ -123,14 +185,47 @@ def link_apps(h, slug, used):
 def nice(d):
     return date.fromisoformat(d).strftime("%-d %b %Y")
 
-def cover(meta, tag="figure", cls=""):
-    word = html.escape(meta.get("oblozhka", meta["zagolovok"]))
-    word = re.sub(r"^(.*?)\|(.*)$", r"\1<span>\2</span>", word)
-    lines = [inline(x.strip()) for x in meta.get("oblozhka_karta", "").split(";") if x.strip()]
-    karta = "<br>".join(re.sub(r"^(\S+)", r"<b>\1</b>", x) for x in lines)
-    return (f'<{tag} class="{cls}">' + (f'<div class="map" aria-hidden="true">{karta}</div>' if karta else "")
-            + f'<div class="w">{word}</div><div class="gl">{html.escape(meta.get("oblozhka_podpis", ""))}</div>'
-            + f'</{tag}>')
+def parts(meta):
+    """Cover word -> [(text, coloured?)]."""
+    a = meta.get("oblozhka", meta["zagolovok"]).split("|")
+    return [("", False), (a[0], True), ("", False)] if len(a) == 1 else [(a[0], False), (a[1], True), (a[2] if len(a) > 2 else "", False)]
+
+def em(meta):
+    """Width of the cover word in em, with a margin: lamina.css fits the size to the sheet (--em)."""
+    w = "".join(t for t, _ in parts(meta))
+    return round(sum(.33 if c in "ijltfr ·.,’'" else .85 if c in "mwMW" else .52 for c in w), 2)
+
+def word(meta, tag="h2"):
+    w = "".join(f"<b>{html.escape(t)}</b>" if k else html.escape(t) for t, k in parts(meta) if t)
+    return f'<{tag} class="w" lang="es" style="--em:{em(meta)}">{w}</{tag}>'
+
+def has_pic(slug):
+    return (OUT / slug / "lamina-1200.webp").exists()
+
+def credit(meta, short=False):
+    c = meta["kartinka"]
+    title, sep, rest = c.partition("”. ")
+    if short:
+        return html.escape((rest or c).replace("Gustave Doré, 1874 · Univ. de Sevilla", "Doré, 1874"))
+    link = lambda t: f'<a href="{html.escape(meta["kartinka_url"])}">{html.escape(t)}</a>'
+    return f"{link(title + '”')}. {html.escape(rest)}" if sep else link(c)
+
+def cover(meta, slug):
+    """The sheet with the picture, the cover word on its lower edge and the credit; without a picture the word alone."""
+    gloss = [g.strip() for g in meta.get("razbor", "").split("|")]
+    if len(gloss) == 2:     # each part of the word over its meaning
+        w = "".join(f'<span class="p{" k" if k else ""}"><bdi class="ink">{html.escape(t)}</bdi><i>{html.escape(g)}</i></span>'
+                    for (t, k), g in zip(parts(meta), gloss))
+    else:
+        w = '<bdi class="ink">' + "".join(f'<span class="k">{html.escape(t)}</span>' if k else html.escape(t) for t, k in parts(meta) if t) + "</bdi>"
+    rz = (f'<figure class="rz{" join" if len(gloss) == 2 else ""}{"" if has_pic(slug) else " solo"}" style="--em:{em(meta)}"><div class="w" lang="es">{w}</div>'
+          f'<figcaption>{html.escape(meta.get("oblozhka_podpis", ""))}</figcaption></figure>')
+    if not has_pic(slug):
+        return rz
+    form, _, pos = meta.get("kartinka_oblozhka", "shir 50% 50%").partition(" ")
+    alt = html.escape(meta["kartinka"].partition("”. ")[0].lstrip("“"))
+    return (f'<figure class="lam {form}"><img src="/blog/{slug}/lamina-1200.webp" alt="{alt}" style="object-position:{pos}"></figure>'
+            f'{rz}<p class="lamcr">{credit(meta)}</p>')
 
 def app_block(name, slug):
     a = APPS[name]
@@ -142,7 +237,7 @@ def app_block(name, slug):
             f'<a class="get" href="{store(name, slug)}"><img src="{a["icon"]}" alt="" width="28" height="28">Get {name} on the App Store →</a>'
             f'</div></aside>')
 
-def page(title, desc, url, kind, body, extra=""):
+def page(title, desc, url, kind, body, extra="", cls=""):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -155,6 +250,7 @@ def page(title, desc, url, kind, body, extra=""):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/blog/lamina.css?v={css_hash()}">
 <link rel="alternate" type="application/rss+xml" title="itoroapps blog" href="/blog/feed.xml">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="itoroapps">
@@ -162,7 +258,7 @@ def page(title, desc, url, kind, body, extra=""):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
 {extra}</head>
-<body>
+<body{f' class="{cls}"' if cls else ''}>
 <header class="bar">
   <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
   <nav><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a><a href="/blog/" aria-current="page">blog</a><a href="/verbisto/conjugation/">verbs</a></nav>
@@ -173,15 +269,33 @@ def page(title, desc, url, kind, body, extra=""):
 </html>
 """
 
+def css_hash():
+    """In the link: browsers fetch a changed style at once. In <main>: tools/vykladka.py sees that the look has changed."""
+    return hashlib.sha256((OUT / "lamina.css").read_bytes()).hexdigest()[:8]
+
 def ld(obj):
     return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=1) + "\n</script>\n"
 
-def card(p, big=False):
-    m = p["meta"]
-    cls = "c lx" if m.get("prilozhenie") == "léxito" else "c"
-    kick = m.get("tema", "").split("·")[0].strip()
-    return (f'<a class="card{" big" if big else ""}" href="/blog/{p["slug"]}/">' + cover(m, "div", cls)
-            + f'<h3>{html.escape(m["zagolovok"])}</h3><p>{html.escape(kick)} · {p["mins"]} min read</p></a>')
+def lx(meta):
+    return meta.get("prilozhenie") == "léxito"
+
+def plate(p, lead=False, tag="h2"):
+    """A sheet in the list and in "Keep reading": picture + word; without a picture the word itself fills the sheet."""
+    m, slug = p["meta"], p["slug"]
+    pic = has_pic(slug)
+    img = (f'<img src="/blog/{slug}/lamina-{1200 if lead else 640}.webp" alt="" style="object-position:{m.get("kartinka_spisok", "50% 50%")}"'
+           + ("" if lead else ' loading="lazy"') + ">")
+    return (f'<a class="pl{"" if lx(m) else " verb"}{" lead" if lead else ""}{"" if pic else " slovo"}" href="/blog/{slug}/">'
+            f'<figure>{img if pic else word(m, tag)}</figure>'
+            f'<div class="cap"><span class="no">Nº {p["n"]:02d} · {"Words" if lx(m) else "Verbs"}{" · newest" if lead else ""}</span>'
+            f'{word(m, tag) if pic else ""}<p class="q">{html.escape(m["zagolovok"])}</p></div>'
+            + (f'<small class="cr">{credit(m, True)}</small>' if pic else "") + "</a>")
+
+def short_answer(p):
+    """First paragraph (markdown) -> (the answer, the rest). Short first sentences and short tails stay together."""
+    ends = [m.end() for m in re.finditer(r'[.?!]["”]?(?:\[\^\d+\])*(?=\s+[A-Z¿¡"“])', p)]
+    cut = next((e for e in ends if e > 40), len(p))
+    return (p, "") if len(p) - cut < 80 else (p[:cut], p[cut:].strip())
 
 def article(p, posts):
     meta, md, slug = p["meta"], p["md"], p["slug"]
@@ -189,27 +303,34 @@ def article(p, posts):
     changed = meta.get("izmeneno", day)
     url, app = f"{SITE}/blog/{slug}/", meta.get("prilozhenie")
     bl = list(blocks(md))
-    if app and not any(k == "app" for k, _ in bl):
-        last = max((i for i, (k, d) in enumerate(bl) if k == "h2" and d.lower() != "sources"), default=len(bl))
-        bl.insert(last, ("app", None))
     out, toc, used, in_src, first = [], [], set(), False, True
     for kind, data in bl:
         if kind == "h2":
             in_src = data.lower() == "sources"
             if in_src:
+                out.append(app_block(app, slug) if app else "")
                 out.append('<section class="notes"><h2>Sources</h2>')
                 continue
             hid = slugify(data)
             toc.append((hid, data))
-            out.append(f'<h2 id="{hid}">{inline(data)}</h2>')
+            out.append(f'<h2 id="{hid}">{italics(inline(data))}</h2>')
         elif kind == "p" and first:
-            out.append(f'<div class="answer" id="short"><p>Short answer</p><p>{inline(data)}</p></div>'); first = False
+            answer, rest = short_answer(data)
+            out.append(f'<div class="answer" id="short"><p>Short answer</p><p>{italics(inline(answer))}</p></div>'
+                       '<div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a> · every claim sourced below</span></div>')
+            if rest:
+                out.append(f"<p>{italics(link_apps(inline(rest), slug, used))}</p>")
+            first = False
+        elif kind == "cap":
+            out.append(f'<p class="cap">{inline(data)}</p>')
+        elif kind == "exercise":
+            out.append((SRC / "uprazhneniya" / f"{slug}.html").read_text(encoding="utf-8").strip())
         elif kind == "p":
-            out.append(f"<p>{inline(data) if in_src else link_apps(inline(data), slug, used)}</p>")
+            out.append(f"<p>{inline(data) if in_src else italics(link_apps(inline(data), slug, used))}</p>")
         elif kind == "ul" and in_src:
             out.append("<ol>" + "".join(f'<li id="n{i}">{inline(x)}</li>' for i, x in enumerate(data, 1)) + "</ol>")
         elif kind == "ul":
-            out.append("<ul>" + "".join(f"<li>{link_apps(inline(x), slug, used)}</li>" for x in data) + "</ul>")
+            out.append("<ul>" + "".join(f"<li>{italics(link_apps(inline(x), slug, used))}</li>" for x in data) + "</ul>")
         elif kind == "spec":
             rows = []
             for x in data:
@@ -222,31 +343,30 @@ def article(p, posts):
             for r in rows:
                 name, _, sub = r[0].partition("(")
                 th = inline(name.strip()) + (f" <small>{inline(sub.rstrip(')'))}</small>" if sub else "")
-                t += f'<tr><th scope="row">{th}</th>' + "".join(f'<td lang="es">{inline(c)}</td>' for c in r[1:]) + "</tr>"
+                t += f'<tr><th scope="row">{th}</th>' + "".join(cell(c) for c in r[1:]) + "</tr>"
             out.append(f'<div class="grid"><table>{t}</tbody></table></div>')
-        elif kind == "app" and app:
-            out.append(app_block(app, slug))
+    if not in_src and app:
+        out.append(app_block(app, slug))
     if in_src:
         out.append('<p class="checked">Written and checked by the <a href="/about/">itoroapps team</a> · '
                    'Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>')
     toc_html = ('<nav class="toc" aria-label="In this article"><p>In this article</p><ol><li><a href="#short">Short answer</a></li>'
                 + "".join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in toc) + "</ol></nav>")
-    others = [q for q in posts if q["slug"] != slug][:3]
-    more = ('<section class="next"><p>Keep reading</p><div class="cards">' + "".join(card(q) for q in others)
+    i = next(i for i, q in enumerate(posts) if q["slug"] == slug)      # the three before it, round to the newest: every article gets links
+    others = [q for q in (posts[i + 1:] + posts[:i])[:3]]
+    more = ('<section class="next"><p>Keep reading</p><div class="plates">' + "".join(plate(q, tag="p") for q in others)
             + "</div></section>") if others else ""
     upd = f"Updated {nice(changed)}" if changed != day else nice(day)
     body = f"""<header class="head">
   <nav class="kicker" aria-label="Breadcrumb"><a href="/blog/">blog</a><span>{html.escape(meta.get("tema", ""))}</span><span>{p["mins"]} min read</span><time datetime="{changed}">{upd}</time></nav>
-  <h1>{html.escape(title)}</h1>
-  <p class="dek">{html.escape(desc)}</p>
-  <div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a> · every claim sourced below</span></div>
+  {cover(meta, slug)}
+  <h1>{italics(html.escape(title))}</h1>
 </header>
-<div class="cover">{cover(meta, cls="lx" if meta.get("prilozhenie") == "léxito" else "")}</div>
-<main class="body">
+<main class="body" data-css="{css_hash()}">
 {toc_html}
 {chr(10).join(out)}
-</main>
-{more}"""
+</main>"""
+    body = body[:(i := body.index("<h1>"))] + polish(body[i:]) + "\n" + more
     org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "itoroapps", "url": f"{SITE}/"}
     data = [
         {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
@@ -260,26 +380,28 @@ def article(p, posts):
     extra = (f'<meta property="og:image" content="{SITE}/blog/{slug}/og.jpg">\n<meta property="og:image:width" content="1200">\n'
              f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
              f'<meta property="article:published_time" content="{day}">\n'
-             + (f'<script src="/app-banner.js?v=2" data-app="{APPS[app]["id"]}" defer></script>\n' if app else "") + "".join(ld(x) for x in data))
+             + (f'<script src="/app-banner.js?v=2" data-app="{APPS[app]["id"]}" defer></script>\n' if app else "")
+             + ('<script src="/blog/uprazhnenie.js" defer></script>\n' if any(k == "exercise" for k, _ in bl) else "") + "".join(ld(x) for x in data))
     dest = OUT / slug / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra)
+    dest.write_text(page(f"{title} · itoroapps", desc, url, "article", body, extra, "lxr" if lx(meta) else "")
                     .replace('aria-current="page"', 'aria-current="true"', 1), encoding="utf-8")
 
 def index(posts):
     url = f"{SITE}/blog/"
     desc = ("Spanish as it's spoken in Spain: vosotros, verb forms, slang and everyday words, every claim sourced. "
             "From the makers of léxito and verbisto.")
-    cards = "".join(card(p, i == 0) for i, p in enumerate(posts))
+    sheets = "\n".join(plate(p, i == 0) for i, p in enumerate(posts))
+    credits = "".join(f'<li>Nº {p["n"]:02d} {html.escape("".join(t for t, _ in parts(p["meta"])))}: {credit(p["meta"])}</li>'
+                      for p in posts if has_pic(p["slug"]))
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "itoroapps", "item": f"{SITE}/"},
         {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]}
-    body = f"""<header class="head">
-  <p class="kicker"><span>itoroapps blog</span></p>
-  <h1>Spanish as Spain speaks it.</h1>
-  <p class="dek">{html.escape(desc)}</p>
-</header>
-<section class="next list"><h2 class="vh">Articles</h2><div class="cards">{cards}</div></section>"""
+    body = f"""<header class="mast"><h1>Spanish as <i>Spain</i><br>speaks it.</h1><p>Words, verbs and phrases of Spain. Every claim sourced. One plate per word: pictures of Spain from open archives, printed in one ink.</p></header>
+<main class="sheets">
+{sheets}
+</main>
+<section class="credits"><p>Red plates are words, in léxito. Blue plates are verbs and grammar, in Verbisto. Every picture comes from Wikimedia Commons and is printed here in one ink.</p><ol>{credits}</ol></section>"""
     blog = {"@context": "https://schema.org", "@type": "Blog", "@id": f"{url}#blog", "name": "itoroapps blog", "url": url,
             "description": desc, "inLanguage": "en", "publisher": {"@id": f"{SITE}/#org"},
             "blogPost": [{"@type": "BlogPosting", "headline": p["meta"]["zagolovok"], "url": f"{url}{p['slug']}/",
@@ -329,6 +451,8 @@ if __name__ == "__main__":
     if bad:
         raise SystemExit("links to articles that are not published: " + ", ".join(f"{a} → {b}" for a, b in bad))
     posts.sort(key=lambda p: p["meta"]["data"], reverse=True)
+    for i, p in enumerate(posts):
+        p["n"] = len(posts) - i        # issue number: the oldest article is Nº 01
     for p in posts:
         article(p, posts)
         print(f"{SITE}/blog/{p['slug']}/")
