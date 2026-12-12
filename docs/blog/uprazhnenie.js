@@ -65,7 +65,7 @@
         var ps = span(got, right);
         it.dataset.err = 1;
         slot.innerHTML = '<span class="shown" title="Type it again">' + cut(got, ps[0], ps[1]) + (tl ? '<span class="tail">' + esc(tl) + "</span>" : "") + "</span>";
-        say(it, (it.querySelector(".say") ? "" : '<i>' + esc(it.dataset.ask) + "</i>") + '<span><span class="bad">' + esc(verdict(got, right, parts)) + '</span> <span class="rt">Right: <b>' + it.dataset.show + "</b></span></span>" + (it.querySelector(".say") ? ' <button type="button">Type it again</button>' : ""));
+        say(it, (it.querySelector(".say") ? "" : '<i>' + esc(it.dataset.ask) + "</i>") + '<span><span class="bad">' + esc(it.dataset.acc && bare(got) === bare(right) ? it.dataset.acc : verdict(got, right, parts)) + '</span> <span class="rt">Right: <b>' + it.dataset.show + "</b></span></span>" + (it.querySelector(".say") ? ' <button type="button">Type it again</button>' : ""));
         var again = function () { delete it.dataset.err; input(it).focus(); say(it, ""); };
         if (it.querySelector(".say button")) it.querySelector(".say button").onclick = again;
         slot.firstChild.onclick = again;
@@ -83,6 +83,60 @@
     });
     var all = vp.querySelector(".showall");
     if (all) all.onclick = function () { items.forEach(function (it) { if (!it.dataset.done) check(it, "", true); }); };
+  });
+
+  // ".steps": tasks one by one, read from the rows of the table the reader sees without JS (and at the end).
+  // data-j of a row: q = what to say, h = buttons, ok = [numbers of the right ones], f = what each button gives ([text it makes, comment] or comment),
+  // many = several to tap, then Check: yes / miss (not all found); f then holds the comments for wrong taps
+  document.querySelectorAll(".steps").forEach(function (box) {
+    var rows = [].slice.call(box.querySelectorAll("tr[data-j]")), fin = box.querySelector(".fin"), hint = box.querySelector(".vp-h"), again = box.querySelector(".again"), at = 0;
+    var ui = document.createElement("div");
+    ui.innerHTML = '<p class="ask" tabindex="-1"></p><div class="opts" role="group"></div><p class="out" role="status"></p><button type="button" class="go chk">Check</button><button type="button" class="go nxt"></button>';
+    fin.before(ui);
+    var ask = ui.children[0], opts = ui.children[1], out = ui.children[2], chk = ui.children[3], next = ui.children[4];
+    function show(focus) {
+      var j = JSON.parse(rows[at].dataset.j), bs, last = at === rows.length - 1;
+      ui.hidden = hint.hidden = false; fin.hidden = true; next.hidden = true; chk.hidden = !j.many;
+      out.textContent = ""; opts.className = "opts"; opts.innerHTML = j.h;
+      ask.innerHTML = "<small>" + (rows.length > 1 ? at + 1 + " of " + rows.length + (box.dataset.ask ? " · " : "") : "") + (box.dataset.ask || "") + "</small>" + j.q;
+      opts.setAttribute("aria-label", ask.textContent);
+      bs = [].slice.call(opts.querySelectorAll("button"));
+      next.textContent = last ? box.dataset.end : "Next";
+      function say(i, right) {
+        var f = j.f[i], made = Array.isArray(f);
+        out.innerHTML = (made ? '<span class="wr">' + f[0] + "</span>" : "") + (right ? "<b>Yes.</b> " : "") + (made ? f[1] : f);
+      }
+      function result(right) { opts.classList.toggle("no", !right && !j.many); next.hidden = !right; chk.hidden = right || !j.many; }
+      bs.forEach(function (b, i) {
+        b.type = "button"; b.setAttribute("aria-pressed", false);
+        b.onclick = function () {
+          if (j.many) {
+            if (!next.hidden) return; // solved: the answer stays as it is
+            b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); b.classList.remove("bad"); out.textContent = ""; return;
+          }
+          bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+          result(j.ok.indexOf(i) >= 0); say(i, j.ok.indexOf(i) >= 0);
+        };
+      });
+      chk.onclick = function () {
+        var on = bs.map(function (b, i) { return b.getAttribute("aria-pressed") === "true" ? i : -1; }).filter(function (i) { return i >= 0; });
+        var wrong = on.filter(function (i) { return j.ok.indexOf(i) < 0; });
+        bs.forEach(function (b, i) { b.classList.toggle("bad", wrong.indexOf(i) >= 0); });
+        if (!on.length) return (out.textContent = "Tap at least one first.");
+        if (wrong.length) { result(false); return say(wrong[0]); }
+        var all = on.length === j.ok.length;
+        result(all); out.innerHTML = all ? "<b>Yes.</b> " + j.yes : j.miss;
+        if (all) next.focus({ preventScroll: true });
+      };
+      if (focus) ask.focus({ preventScroll: true });
+    }
+    next.onclick = function () {
+      if (++at < rows.length) return show(true);
+      ui.hidden = hint.hidden = true; fin.hidden = false; fin.focus({ preventScroll: true });
+    };
+    again.hidden = false;
+    again.onclick = function () { at = 0; show(true); };
+    show();
   });
 
   // while the exercise is on screen the contents list must not give the answer away

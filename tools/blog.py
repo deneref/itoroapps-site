@@ -30,7 +30,7 @@ Markdown subset:
   ~ phrase | gloss example line in the dictionary style (consecutive lines form one block)
   [^1]             footnote; points to item 1 of the list under "## Sources"
   ^ text           caption under a table
-  [exercise]       "Type it yourself": the HTML of blog/uprazhneniya/<slug>.html
+  [exercise]       an exercise ("Type it yourself" or ".steps", see uprazhnenie.js): the HTML of blog/uprazhneniya/<slug>.html
   [app]            ignored: the app block always goes after the text, before the sources
 The first sentence becomes the "Short answer" box, the rest of that paragraph follows as text.
 Spanish in the English text is set in italics: *palabra* by hand, known words from tools/ispanskie.txt.
@@ -59,9 +59,12 @@ APPS = {
                    line="léxito, our Spain Spanish–English dictionary for iPhone, marks slang, rude and Latin American meanings, often with the word used in Spain."),
 }
 
+def ct(slug):       # Apple takes a campaign token of 40 characters at most
+    return f"blog-{slug}"[:40]
+
 def store(name, slug):
     a = APPS[name]
-    return f"https://apps.apple.com/app/apple-store/id{a['id']}?{a['pt']}ct=blog-{slug}&amp;mt=8"
+    return f"https://apps.apple.com/app/apple-store/id{a['id']}?{a['pt']}ct={ct(slug)}&amp;mt=8"
 
 def parse(path):
     text = path.read_text(encoding="utf-8")
@@ -178,7 +181,7 @@ def link_apps(h, slug, used):
             continue
         m = re.search(rf"(?<![\w/>\"-]){re.escape(name)}(?![\w<-])", h)
         if m and h.count("<a ", 0, m.start()) == h.count("</a>", 0, m.start()):
-            h = h[:m.start()] + f'<a href="/{APPS[name]["key"]}/?ct=blog-{slug}">{name}</a>' + h[m.end():]
+            h = h[:m.start()] + f'<a href="/{APPS[name]["key"]}/?ct={ct(slug)}">{name}</a>' + h[m.end():]
             used.add(name)
     return h
 

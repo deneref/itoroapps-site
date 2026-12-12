@@ -8,7 +8,7 @@ so the shared working copy may sit on any branch; all building happens in a thro
   python3 -I tools/vykladka.py proverka <slug> [...]
       Builds the draft as if published (other drafts are added as published too, so links between them pass), shoots
       desktop/phone light/dark frames into blog/chernoviki/kadry/<slug>/, writes blog/chernoviki/<slug>.proveno —
-      the fingerprint of the checked page: header, cover and body + blog.css, without the date and without the
+      the fingerprint of the checked page: header, cover, pictures and body + blog.css, without the date and without the
       "Keep reading" cards. Look at the frames before the owner approves.
       The .proveno also keeps a hash of the text: if an approved draft's text changed since its last check, proverka
       says so (the owner has not seen that version).
@@ -23,6 +23,9 @@ so the shared working copy may sit on any branch; all building happens in a thro
       go out. Schedule: «запушено» right after push, «вышла» once the URL opens (re-checked on later runs); IndexNow after.
       Every problem is a macOS notification and a line in ~/Library/Logs/itoroapps-vykladka.log.
       --proba: everything except the real push (git push --dry-run), IndexNow, the schedule and deleting drafts.
+
+  Pictures and exercise of a draft: blog/chernoviki/kartinki/<slug>/lamina-640.webp, lamina-1200.webp, uprazhnenie.html
+      (copied to docs/blog/<slug>/ and blog/uprazhneniya/<slug>.html when the draft is built).
 
   Forward links: blog/chernoviki/doveski.json, a list of
       {"cel": slug, "statya": slug, "abzac": "start of a paragraph", "dobavit": " text appended to that paragraph"}
@@ -122,7 +125,8 @@ def fingerprint(docs, slug):
     page = (docs / "blog" / slug / "index.html").read_text(encoding="utf-8")
     core = page[page.index('<header class="head">'):page.index("</main>")]
     core = re.sub(r"<time[^>]*>.*?</time>", "", core)          # the date is set at approval, not checked
-    return hashlib.sha256(core.encode() + (docs / "blog" / "blog.css").read_bytes()).hexdigest()
+    pics = b"".join(f.read_bytes() for f in sorted((docs / "blog" / slug).glob("lamina-*.webp")))
+    return hashlib.sha256(core.encode() + (docs / "blog" / "blog.css").read_bytes() + pics).hexdigest()
 
 
 class Worktree:
@@ -155,6 +159,20 @@ class Server:
 
     def __exit__(self, *a):
         self.p.terminate()
+
+
+def extras(wt, slug, drop=False):
+    """The draft's files from blog/chernoviki/kartinki/<slug>/: lamina-640.webp, lamina-1200.webp (cover), uprazhnenie.html."""
+    for f in (DRAFTS / "kartinki" / slug).glob("*"):
+        to = wt / "blog/uprazhneniya" / f"{slug}.html" if f.name == "uprazhnenie.html" else wt / "docs/blog" / slug / f.name
+        if f.suffix not in (".webp", ".html"):
+            continue
+        if drop:
+            to.unlink(missing_ok=True)
+        else:
+            to.parent.mkdir(parents=True, exist_ok=True); shutil.copy(f, to)
+    if drop:                                    # a dropped article must not leave its page or pictures in the commit
+        shutil.rmtree(wt / "docs/blog" / slug, ignore_errors=True)
 
 
 def blog_build(wt):
@@ -200,6 +218,7 @@ def proverka(slugs):
                 t = text if d == draft else d.read_text(encoding="utf-8")
                 if d == draft or not bad_meta(meta_of(t)):      # an unfinished draft must not break this check
                     (wt / "blog" / d.name).write_text(as_published(t), encoding="utf-8")
+                    extras(wt, d.stem)
             blog_build(wt)
             og(wt, [slug])
             fp = fingerprint(wt / "docs", slug)
@@ -357,6 +376,7 @@ def segodnya(proba):
             while todo:                         # drop articles that break the build or changed after the check
                 for a in todo:
                     (wt / "blog" / f"{a['slug']}.md").write_text(a["text"], encoding="utf-8")
+                    extras(wt, a["slug"])
                 try:
                     blog_build(wt)
                 except Stop as e:
@@ -365,7 +385,7 @@ def segodnya(proba):
                         raise
                     for a in culprits:
                         problems.append(f"{a['slug']}: ссылается на невышедшую статью")
-                        (wt / "blog" / f"{a['slug']}.md").unlink()
+                        (wt / "blog" / f"{a['slug']}.md").unlink(); extras(wt, a["slug"], drop=True)
                     todo = [a for a in todo if a not in culprits]
                     continue
                 bad = [a for a in todo if fingerprint(wt / "docs", a["slug"]) != a["fp"]]
@@ -373,7 +393,7 @@ def segodnya(proba):
                     break
                 for a in bad:
                     problems.append(f"{a['slug']}: страница изменилась после проверки, нужна новая proverka")
-                    (wt / "blog" / f"{a['slug']}.md").unlink()
+                    (wt / "blog" / f"{a['slug']}.md").unlink(); extras(wt, a["slug"], drop=True)
                 todo = [a for a in todo if a not in bad]
             ready = [a for a in ready if a.get("done") or a in todo]
             slugs = [a["slug"] for a in todo]
@@ -431,6 +451,7 @@ def segodnya(proba):
                 continue
             a["path"].unlink(missing_ok=True); a["path"].with_suffix(".proveno").unlink(missing_ok=True)
             shutil.rmtree(DRAFTS / "kadry" / a["slug"], ignore_errors=True)
+            shutil.rmtree(DRAFTS / "kartinki" / a["slug"], ignore_errors=True)
         for s, d in finish_live([(a["slug"], today) for a in ready], 10):
             notify(f"{s} запушена, но через 10 минут не открывается; проверю при следующем запуске")
     except Exception as e:

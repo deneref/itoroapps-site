@@ -58,6 +58,8 @@ This is the big group, 33 verbs in my list, and it is where most of the work is.
 
 The good news is that most of the 33 come in families, so one stem gets you several verbs. Tener brings mantener, obtener, detener, contener and sostener; poner brings suponer, proponer, imponer and componer; and conducir brings producir, reducir, traducir and introducir.
 
+[exercise]
+
 My app's error check has a type of its own for two mistakes in this group. One is an extra accent mark, tuvé for tuve. The other is dijieron for dijeron, because after a j the ending is -eron, and the same goes for trajeron and condujeron.
 
 The first one caught me out. When I built the error check in my app, I assumed an accent-mark mistake could only happen where the form has a mark to lose. A day later the test for tuvé went red. Tener has no mark in the preterite, and people add one anyway.

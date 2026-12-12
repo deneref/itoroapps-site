@@ -22,6 +22,8 @@ A puente is a bridge, and on the Spanish calendar it is the day, or the run of d
 
 ~ El martes es fiesta, así que el lunes es puente. | Tuesday is a holiday, so Monday is a puente.
 
+[exercise]
+
 ## The two meanings on the calendar
 
 In the Academy's example the holiday falls on a Tuesday, which leaves Monday stuck between the weekend and the fiesta, and that Monday is the puente in the first sense: "día o serie de días que entre dos festivos o sumándose a uno festivo se aprovechan para vacaciones", a day or days between two holidays, or added to one, that are used for time off.[^1]
