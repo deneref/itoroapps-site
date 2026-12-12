@@ -6,7 +6,7 @@
 cd "$(dirname "$0")/.." || exit 1
 CDP=${CDP:-tools/cdp.mjs}
 BASE=${BASE:-http://127.0.0.1:8766}
-[ $# -gt 0 ] || set -- $(cd docs/blog && ls -d */ | tr -d /)
+[ $# -gt 0 ] || set -- $(cd docs/blog && ls */index.html | cut -d/ -f1)
 st=0
 for s in "$@"; do
   d=docs/blog/$s

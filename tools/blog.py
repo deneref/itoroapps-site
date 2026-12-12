@@ -127,7 +127,7 @@ def cell(c):
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
-FN = r"\b(?:the|and|of|is|in|to|you|there|they|we|her?self|or|for|at|not|one|two|with|standard|accepted|man|woman|thing|person|[st]h)\b"   # English: not a Spanish quote or cell
+FN = r"\b(?:the|and|of|is|in|to|you|there|they|we|her?self|or|for|at|not|one|two|with|standard|accepted|man|woman|thing|person|unlike|[st]h)\b"   # English: not a Spanish quote or cell
 
 def _spanish():
     alts = []
@@ -219,7 +219,7 @@ def cover(meta, slug):
     else:
         w = '<bdi class="ink">' + "".join(f'<span class="k">{html.escape(t)}</span>' if k else html.escape(t) for t, k in parts(meta) if t) + "</bdi>"
     rz = (f'<figure class="rz{" join" if len(gloss) == 2 else ""}{"" if has_pic(slug) else " solo"}" style="--em:{em(meta)}"><div class="w" lang="es">{w}</div>'
-          f'<figcaption>{html.escape(meta.get("oblozhka_podpis", ""))}</figcaption></figure>')
+          f'<figcaption>{re.sub(r"[^\s]+-[^\s]+", r"<span>\g<0></span>", html.escape(meta.get("oblozhka_podpis", "")).replace(" ·", "\u00a0·"))}</figcaption></figure>')
     if not has_pic(slug):
         return rz
     form, _, pos = meta.get("kartinka_oblozhka", "shir 50% 50%").partition(" ")
@@ -288,7 +288,7 @@ def plate(p, lead=False, tag="h2"):
     return (f'<a class="pl{"" if lx(m) else " verb"}{" lead" if lead else ""}{"" if pic else " slovo"}" href="/blog/{slug}/">'
             f'<figure>{img if pic else word(m, tag)}</figure>'
             f'<div class="cap"><span class="no">Nº {p["n"]:02d} · {"Words" if lx(m) else "Verbs"}{" · newest" if lead else ""}</span>'
-            f'{word(m, tag) if pic else ""}<p class="q">{html.escape(m["zagolovok"])}</p></div>'
+            f'{word(m, tag) if pic else ""}<p class="q">{italics(html.escape(m["zagolovok"]))}</p></div>'
             + (f'<small class="cr">{credit(m, True)}</small>' if pic else "") + "</a>")
 
 def short_answer(p):
@@ -317,7 +317,7 @@ def article(p, posts):
         elif kind == "p" and first:
             answer, rest = short_answer(data)
             out.append(f'<div class="answer" id="short"><p>Short answer</p><p>{italics(inline(answer))}</p></div>'
-                       '<div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a> · every claim sourced below</span></div>')
+                       '<div class="by"><span class="dot" aria-hidden="true">it</span><span><a href="/about/"><b>itoroapps team</b></a>\u00a0· every\u00a0claim\u00a0sourced\u00a0below</span></div>')
             if rest:
                 out.append(f"<p>{italics(link_apps(inline(rest), slug, used))}</p>")
             first = False

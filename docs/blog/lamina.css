@@ -30,7 +30,7 @@ footer a,.credits a{text-underline-offset:3px}
 .pl.slovo.verb figure{background:#12354E}
 .pl.slovo .w{background:none;color:color-mix(in srgb,var(--sheet) 62%,transparent)}.pl.slovo .w b{color:var(--sheet)}
 .pl.slovo .w{--max:200px;--pad:56px;margin:0 0 52px;padding:0 0 .12em}
-.pl.slovo .cap{container-type:normal}
+.pl.slovo .cap{container-type:normal;margin-top:-29px}
 
 /* the list */
 .mast{max-width:1200px;margin:0 auto;padding:28px 40px 36px;display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:2px solid var(--text)}
@@ -59,7 +59,7 @@ h1 i,.body h2 i{font-style:italic}
 .head > .lam{margin-block:28px 0}
 .lam img{display:block;width:100%;height:min(450px,54vh,62vw);object-fit:cover}
 .vert img{height:min(500px,56vh,92vw)}
-.head > .lamcr{font:11px/1.45 var(--mono);color:var(--muted);text-align:right;margin-block:10px 0}
+.head > .lamcr{font:11px/1.45 var(--mono);color:var(--muted);text-align:right;margin-block:10px 0;text-wrap:balance}
 .lamcr a{color:inherit}
 .rz{margin:30px 0 0;color:var(--text)}
 .rz .w{display:flex;align-items:flex-start;font:400 100px/.9 var(--serif);font-size:min(clamp(66px,11vw,140px),(min(640px,100vw - 32px) - 18px)/var(--em));letter-spacing:-.035em}
@@ -69,7 +69,7 @@ h1 i,.body h2 i{font-style:italic}
 .rz .p i{contain:inline-size;font:400 14px/1.35 var(--mono);letter-spacing:0;color:var(--muted);border-top:1px solid currentColor;margin:14px 10px 0 2px;padding-top:8px;white-space:nowrap}
 .rz .p:last-child i{margin-right:0}
 .rz .p.k i{color:var(--k)}
-.rz figcaption{font:14px/1.4 var(--mono);color:var(--muted);margin:16px 0 0}
+.rz figcaption{font:14px/1.4 var(--mono);color:var(--muted);margin:16px 0 0;text-wrap:balance}.rz figcaption span{white-space:nowrap}
 .head > .lam + .rz{--k:var(--vb);position:relative;z-index:1;margin-top:-34px;justify-self:start;padding:6px 18px 0 0}
 .lxr .head > .lam + .rz{--k:#A61E22}
 .head > .vert + .rz{margin-top:-44px}
@@ -88,12 +88,12 @@ h1 i,.body h2 i{font-style:italic}
 .body h2:not(.notes h2){font:400 30px/1.2 var(--serif);letter-spacing:-.015em;margin:60px 0 14px;text-wrap:balance}
 .body .answer{margin:0 0 22px}
 .body .answer p:not(:first-child){font-size:25px;line-height:1.38}
-.body .by{margin:0 0 34px}
+.body .by{margin:0 0 34px;text-wrap:balance}
 /* a big example: the phrase, its translation under it */
 .body .spec{margin:38px 0 42px;padding:28px 0 26px;gap:24px;border-block:0;border-top:2px solid var(--k)}
 .body .spec div{display:block}
 .body .spec .p{display:block;font-size:36px;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
-.body .spec .t{display:block;font-size:14px;text-align:left;max-width:none;margin-top:8px}
+.body .spec .t{display:block;font-size:14px;text-align:left;max-width:none;margin-top:8px;text-wrap:balance}
 .body .spec mark{font-weight:inherit}
 .body .spec + h2:not(.notes h2){margin-top:44px}.body .spec:has(+ h2),.body .spec:has(+ .inapp){margin-bottom:0}
 /* tables */
@@ -195,7 +195,7 @@ sup a{position:relative}sup a::after{content:"";position:absolute;inset:-16px -9
  .next .plates,.sheets{grid-template-columns:1fr}
  .pl.lead figure{aspect-ratio:5/4}.mast p{display:none}
  .kicker span:nth-of-type(2){display:none}
- .head > .lam + .rz{min-width:272px}
+ .head > .lam + .rz{min-width:272px}.lam + .rz figcaption{max-width:272px}
  .pl:not(.lead){display:grid;grid-template-columns:40% 1fr;gap:0 14px;align-items:start}
  .pl:not(.lead) figure{grid-row:1/3}
  .pl:not(.lead) .cap{margin:0;padding:0}
@@ -218,6 +218,7 @@ sup a{position:relative}sup a::after{content:"";position:absolute;inset:-16px -9
 }
 /* night on a phone: in a row the word stands on the dark page itself */
 @media (max-width:560px) and (prefers-color-scheme:dark){
+ .head > .lam + .rz{padding-right:14px}
  .pl:not(.lead) .cap .w{color:#ecebe8}
  .pl:not(.lead) .cap .w b{color:#C4474B}
  .pl.verb:not(.lead) .cap .w b{color:#5EC3EA}
@@ -228,7 +229,7 @@ html.og body > .head{display:block!important;max-width:none;padding:0;height:100
 html.og .head > :not(.lam,.rz){display:none}
 html.og .head > .lam{max-width:none;margin:0}html.og .lam img{height:100vh}
 html.og .head > .rz,html.og .head > .lam + .rz{position:absolute;left:0;bottom:0;margin:0;padding:18px 44px 30px 56px;animation:none}
-html.og .rz .w{font-size:min(150px,1000px/var(--em))}html.og .rz figcaption{font-size:20px}html.og .rz .p i{font-size:18px}
+html.og .rz .w{font-size:min(150px,900px/var(--em))}html.og .rz figcaption{font-size:20px}html.og .rz .p i{font-size:18px}
 html.og .rz .p{animation:none!important}
 html.og .head > .rz.solo{max-width:none;height:100vh;display:flex;flex-direction:column;justify-content:center}
 html.og .solo .w{font-size:min(360px,1000px/var(--em))}html.og .solo figcaption{position:absolute;left:56px;bottom:30px}

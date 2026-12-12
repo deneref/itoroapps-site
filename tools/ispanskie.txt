@@ -19,8 +19,9 @@ habían dos niñas|había muchos problemas
 =(?<=after )a(?=, as)|=(?<![\w-])[-‑](?:ar|er-?|ir|is|éis|áis|íais|steis|jeron|eron|car|gar|zar|r|d)
 con mala leche|de mala leche|mala leche|ser la leche|sabe la leche(?: de cosas)?|es la leche de listo|a toda leche|echando leches|una leche|estar con la leche en los labios|mamar algo con la leche|pedir leche a las Cabrillas|la leche
 dormir la siesta|echar la siesta|echarse una siesta|siesta del carnero|sexta hora|=sexta|=tercia|sestear
-viajó varios meses por la India|tener enchufe|día puente
+a esos encuentros alguna vez|viajó varios meses por la India|tener enchufe|día puente
 es controvertido
+pretérito imperfecto|=ha-BLÓ|=HA-blo|positiva o negativamente hablando|un suceso terminado o completado|en un punto o en un tramo temporal|marcadamente preferido|éramos muy jóvenes
 
 # words
 vosotros|vosotras|ustedes|usted|nosotros|nosotras|vos|ellos|ellas
@@ -28,6 +29,7 @@ vosotros|vosotras|ustedes|usted|nosotros|nosotras|vos|ellos|ellas
 guiris?|guiristino|cristino|enchufes?|enchufad[oa]|tojo|puentes?|fiesta|pelos?|sobremesa|cuñadas?|coche|carro|celular|jugo|zumo|zapato|casa|botella|chapuzas?|chapucero|guay
 coloquial|despectivo|desusado|festivo|literario|=España|=México
 leísmo|leísta|voseo|seseo|ceceo|indefinido|perfecto|cereza|cierto
+leyó|leía|paseábamos|éramos|habló|hablarás|=Hablo|=Hacer(?= and )|leche|botellón
 ayer|este año|=viajé|=hablo|=hable|=hablaras|=hablare|=hablan|=hablado|=hablar|=comer|=comemos|=comen|=vivir|=hablad|=comed|=vivid|=sed|=estad|=id|=tened
 ser|estar|ir|tener|=irse|=iros|=idos|haber|=decir|dar|ver|=deber|=dejar|=pensar|=esperar|=mirar|=hacer|=poder|=querer|=saber|=creer|=sentir|=venir|=buscar|=llegar|=empezar|leer|=caer|=construir|pedir|=dormir|=repetir|=servir|=seguir|=preferir|=morir|salir|poner|=conducir|=mantener|=obtener|=detener|=contener|=sostener|=suponer|=proponer|=imponer|=componer|=producir|=reducir|=traducir|=introducir|=realizar|=satisfacer|=deshacer|=caber|=valer
 =amaos|=poneos|=fui|=fuimos|=fue|=fueron|=di|=dio|=vi|=vio|tuve|dije|=dijeron|=dijieron|=trajeron|=condujeron|=pidieron|=durmieron|=hice|=hizo|paseamos|=avisaron|=bajabas
