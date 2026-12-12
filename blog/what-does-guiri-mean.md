@@ -11,6 +11,10 @@ tema: Words · Spain
 prilozhenie: léxito
 oblozhka: guiri
 oblozhka_podpis: noun · masculine and feminine · colloquial · Spain
+kartinka: “Arrivée d’une diligence dans une hôtellerie de la Manche”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22Arriv%C3%A9e_d%27une_diligence_dans_une_hotellerie_de_la_Manche_(Santa_Cruz_de_Mudela)%22_(19937120295).jpg
+kartinka_spisok: 50% 50%
+kartinka_oblozhka: vert 50% 60%
 ---
 # What does guiri mean?
 
@@ -23,6 +27,8 @@ A guiri is a foreign tourist, and the word belongs to colloquial Spanish in Spai
 It works as a noun for a man or a woman alike, so you say el guiri, la guiri and los guiris. The entry marks it "m. y f.", which means the word itself never changes and only the article does.[^1]
 
 The first meaning says foreign tourist and stops there. It does not say where the tourist has to come from, so the dictionary sense covers any visitor from abroad.
+
+~ [[El]] guiri, [[la]] guiri. | The word itself never changes, only the article does.
 
 ## Is guiri offensive?
 

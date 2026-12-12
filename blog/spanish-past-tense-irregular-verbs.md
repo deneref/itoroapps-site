@@ -11,6 +11,10 @@ tema: Grammar · Spain
 prilozhenie: Verbisto
 oblozhka: tuv|e
 oblozhka_podpis: preterite · strong verb · no accent mark
+kartinka: “Escuela-Modelo, clase de niñas”. Juan Comba, Madrid, 1885 · public domain
+kartinka_url: https://commons.wikimedia.org/wiki/File:Madrid,_Escuela-Modelo,_inaugurada_el_21_de_septiembre_de_1885,_clase_de_ni%C3%B1as_en_el_piso_principal,_de_Comba,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_30-09-1885_(cropped).jpg
+kartinka_spisok: 50% 70%
+kartinka_oblozhka: vert 50% 70%
 ---
 # Spanish past tense irregular verbs
 
@@ -21,6 +25,8 @@ In the preterite (pretérito indefinido), the irregular verbs fall into four gro
 This is the reason the preterite feels harder than it should. When I sorted the 97 verbs by frequency and took the top 20, only 6 of them were regular: deber, dejar, hablar, pensar, esperar and mirar. The other 14 are ser, estar, tener, ir, hacer, poder, decir, querer, ver, saber, creer, dar, sentir and venir.[^1]
 
 So among the verbs you reach for most, the irregular ones outnumber the regular ones more than two to one.
+
+~ [[Tuv]]e, [[dij]]e, [[hic]]e. | I had, I said, I did: three of the top 20, none of them regular
 
 ## Group 1: only the spelling changes
 
@@ -63,6 +69,8 @@ Ser and ir have exactly the same preterite, fui, fue, fueron, and only the rest 
 Verbisto, my iPhone app for Spain Spanish, has the preterite in its free part. You type every form yourself, and when something is off it shows which part was wrong: the stem, the ending, the accent mark, the helper verb or the participle.
 
 [app]
+
+~ [[Fue]]. | She was, or she went: only the rest of the sentence tells you
 
 ## The imperfect is the easy one
 

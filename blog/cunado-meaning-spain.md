@@ -9,8 +9,12 @@ opisanie: Cuñado is a brother-in-law. In Spain it is also the know-it-all at th
 istochniki: значения 1.a, 1.b, 1.c, 1.d (11 стран), 1.e, 2, пометы, пример с паэльей, cognātus — «Слова и выражения», строка cuñado и дочитанное 30.11; concuñado и пример с gerente — там же, dle.rae.es/concuñado; cuñadismo 1 и 2 — там же, dle.rae.es/cuñadismo; léxito — «léxito», строки о пометах и о значениях Латинской Америки
 tema: Words · Spain
 prilozhenie: léxito
-oblozhka: cuñad|o
+oblozhka: cuñado
 oblozhka_podpis: noun · brother-in-law · Spain: know-it-all
+kartinka: “Almuerzo en el arroyo de Rabia-Vacas”. El Campo, Madrid, 1877 · public domain
+kartinka_url: https://commons.wikimedia.org/wiki/File:1877-05-01,_El_Campo,_Agricultura,_Jardiner%C3%ADa_y_Sport,_Coto_del_Socor.jpg
+kartinka_spisok: 62% 50%
+kartinka_oblozhka: shir 50% 75%
 ---
 # What does cuñado mean in Spain?
 
@@ -47,6 +51,8 @@ In Ecuador, El Salvador, Mexico, Nicaragua, Panama, Paraguay, Peru, Puerto Rico,
 The DLE gives cuñadismo two meanings, and the second is the know-it-all attitude described above. The first, marked coloquial, is "favoritismo hacia un cuñado", favoritism toward a brother-in-law.[^3]
 
 The Academy's example for concuñado happens to show that first meaning at work. In it, a manager puts forward his concuñado for a post "solo por ser el marido de la hermana de su mujer", only because he is his wife's sister's husband.[^2]
+
+~ Solo por ser el marido de la hermana de su mujer. | Only because he is his wife’s sister’s husband.
 
 ## Sources
 

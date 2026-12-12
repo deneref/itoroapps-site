@@ -9,8 +9,12 @@ opisanie: In Spain the present perfect covers any time that still reaches now, e
 istochniki: перфекто — интервал до настоящего, Daniel/motocicleta, опыт, continuo, resultativo, Анды и Боливия — «Perfecto компуесто, дочитано» и «Спорное в норме» (taxi), gtg/pretérito-perfecto-compuesto; indefinido — отрезок без момента речи, Este año viajé ~ he viajado, примеры Америки, Leyó tu carta ayer, compré regalos — «Indefinido», gtg/pretérito-perfecto-simple; Indefinido и Perfecto бесплатны — «Приложение»
 tema: Grammar · Spain
 prilozhenie: Verbisto
-oblozhka: ha lleg|ado
+oblozhka: |ha| llegado
 oblozhka_podpis: present perfect · Spain: a moment ago · Americas: llegó
+kartinka: “Estación de Córdoba: llegada de un tren de viajeros”. Juan Comba, 1892 · public domain
+kartinka_url: https://commons.wikimedia.org/wiki/File:1892-03-22,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_El_temporal_en_Andaluc%C3%ADa,_Juan_Comba_(cropped)_Estaci%C3%B3n_de_C%C3%B3rdoba,_Llegada_de_un_tren_de_viajeros,_procedente_de_Madrid.jpg
+kartinka_spisok: 30% 50%
+kartinka_oblozhka: shir 50% 60%
 ---
 # Preterite or present perfect in Spain?
 
@@ -35,6 +39,9 @@ If you learned Spanish from a Latin American course, this is the sentence where 
 
 The glossary also calls the present perfect the tense whose meanings vary most across the Spanish-speaking world.[^1] So a textbook that teaches llegó for a moment ago is describing the Spanish of most of the Americas correctly, and it simply leaves Spain out.
 
+~ El taxi [[ha llegado]] hace un momento. | much of Spain: the taxi arrived a moment ago
+~ El taxi [[llegó]] hace un momento. | most of the Americas: the same taxi, the same moment
+
 ## Four jobs of the present perfect
 
 The glossary describes four uses of the present perfect. Spain gives all four of them to the present perfect, while many American countries hand several of them to the preterite, as the right-hand column shows.[^1][^2]
@@ -57,6 +64,8 @@ Verbisto, my iPhone app for Spain Spanish, has both tenses. Indefinido is in its
 None of this makes the preterite rare in Spain. It is still the tense for a point or a stretch of time before the moment of speaking that is closed, as in "El último día de vacaciones compré regalos para todos", on the last day of the holiday I bought presents for everyone.[^2] Yesterday, last week and a trip you took in 2019 are all frames that have ended, so they take the preterite.
 
 Besides the present perfect, the glossary also sets the preterite against the imperfect. "Leyó tu carta ayer" presents the reading as finished, while "Leía tu carta ayer" says the reading was going on and does not say whether it ended.[^2]
+
+~ El último día de vacaciones [[compré]] regalos para todos. | On the last day of the holiday I bought presents for everyone.
 
 ## The present perfect in the Andes
 

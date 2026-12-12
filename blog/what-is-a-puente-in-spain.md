@@ -11,6 +11,10 @@ tema: Words · Spain
 prilozhenie: léxito
 oblozhka: puente
 oblozhka_podpis: noun · bridge · a day off between holidays
+kartinka: “Pont Romain, a Ronda”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22Pont_Romain,_a_Ronda%22_(19937326305).jpg
+kartinka_spisok: 50% 50%
+kartinka_oblozhka: vert 50% 22%
 ---
 # What is a puente in Spain?
 
@@ -46,6 +50,8 @@ With a word that has this many meanings, it helps to see each one separately. l�
 ## Hacer puente or hacer un puente?
 
 It is worth keeping the un out, because it changes the meaning. Hacer puente is taking the Monday off, while hacer un puente, in another of the DLE's examples, means joining the wires of a broken circuit, and the Academy's sentence for it is "Hicieron un puente en el coche para robarlo", they hot-wired the car to steal it.[^1]
+
+~ Hicieron [[un]] puente en el coche para robarlo. | They hot-wired the car to steal it.
 
 ## Sources
 

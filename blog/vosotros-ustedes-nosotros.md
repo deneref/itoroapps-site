@@ -10,8 +10,12 @@ opisanie: Nosotros is we. Vosotros and ustedes are you for a group, tú and vos 
 istochniki: vosotros неформальное в большей части Испании, «acercamiento» — dpd/vosotros п. 2; нет в Америке, Канары, запад Андалусии — dpd/vosotros п. 2, dpd/usted п. 4; ustedes формальное в Испании — dpd/usted п. 4; vosotras — dpd/vosotros п. 1; vos — «Vos и vosotros», dpd/voseo п. 1, 2, 2.1.1, 2.1.2; формы comer — DLE comer (coméis), dpd/voseo (comés, comís), остальные — общеизвестные; ссылка на статью 1; Verbisto — «Приложение»
 tema: Grammar · Spain
 prilozhenie: Verbisto
-oblozhka: vos|otros
+oblozhka: vosotros
 oblozhka_podpis: who is who · tú · vos · usted · nosotros · vosotros · ustedes
+kartinka: “Les élégants de Madrid il y a cinquante ans”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22Les_%C3%A9l%C3%A9gants_de_Madrid_il_y_a_cinquante_ans_(d%27apr%C3%A9s_une_ancienne_estampe)%22_(19937060565).jpg
+kartinka_spisok: 62% 40%
+kartinka_oblozhka: shir 50% 40%
 ---
 # Vosotros, ustedes, nosotros, tú and vos: who is who
 
@@ -32,6 +36,9 @@ I put them in one table with comer, to eat, in the present tense, because seeing
 
 The vos forms come from the Diccionario panhispánico de dudas (DPD), which gives "vos comés o comís".[^3] The vosotros form is from the DLE table for comer.[^4]
 
+~ Com[[emos]]. | We eat.
+~ Com[[éis]]. | You eat, to two or more friends in Spain.
+
 ## Vosotros vs nosotros
 
 The two words are only one letter apart, yet nosotros is the people who are talking and vosotros is the people being talked to. If you mix them up when you speak, the verb usually saves you, because each one has its own ending, comemos for we and coméis for you.
@@ -47,6 +54,9 @@ Outside most of Spain there is no choice to make, because ustedes covers every g
 ## Vosotros vs tú
 
 Here the relationship stays the same and only the number of people changes, so tú is for one friend and vosotros for two or more. ¿Comes con nosotros? invites one person to lunch, and ¿coméis con nosotros? invites the whole group.
+
+~ ¿[[Comes]] con nosotros? | Are you having lunch with us? To one friend
+~ ¿[[Coméis]] con nosotros? | The same invitation, to the whole group
 
 ## Vos vs vosotros
 

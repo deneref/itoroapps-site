@@ -11,12 +11,17 @@ tema: Words · Spain
 prilozhenie: léxito
 oblozhka: sobre|mesa
 oblozhka_podpis: noun · feminine · after a meal
+razbor: on | table
+kartinka: “Banquete de la Real Sociedad”. Paco Marí, 1962 · Kutxa Fototeka · CC BY-SA 3.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:Banquete_celebrado_con_motivo_de_la_entrega_de_un_trofeo_a_los_jugadores_de_la_Real_Sociedad_(17_de_21)_-_Fondo_Mar%C3%ADn-Kutxa_Fototeka.jpg
+kartinka_spisok: 50% 50%
+kartinka_oblozhka: shir 50% 100%
 ---
 # What does sobremesa mean?
 
-Sobremesa is the time you spend at the table after you have eaten. That is almost word for word how the Real Academia Española defines it in its Diccionario de la lengua española (DLE): "tiempo que se está a la mesa después de haber comido".[^1] The word is put together from sobre, on, and mesa, table, and the same entry gives three other meanings, all of which stay close to the table.
+Sobremesa is the time you spend at the table after you have eaten. That is almost word for word how the Real Academia Española defines it in its Diccionario de la lengua española (DLE): "tiempo que se está a la mesa después de haber comido".[^1] The word is put together from sobre, on, and [[mesa]], table, and the same entry gives three other meanings, all of which stay close to the table.
 
-~ En la sobremesa charlaron de cómo había ido el día. | Over the sobremesa they talked about how the day had gone.
+[exercise]
 
 ## What happens during sobremesa?
 
@@ -24,13 +29,15 @@ The dictionary does not say, and I find that honest, because the definition only
 
 The entry gives this meaning no label at all, neither coloquial nor España.[^1] So in the dictionary's eyes sobremesa is an ordinary, neutral word, and nothing in the entry says it belongs only to casual speech.
 
+~ Nos quedamos de sobre[[mesa]] hasta las seis. | We stayed at the table talking until six.
+
 ## How do you use sobremesa in a sentence?
 
 It is a feminine noun, la sobremesa, and en la sobremesa means during that stretch after the meal.
 
 There is also an adverb, de sobremesa, which the DLE defines as "inmediatamente después de comer, y sin levantarse de la mesa", right after eating and without getting up.[^1] The entry also lists sobre mesa, written as two words, as a variant of that adverb, and notes that it is little used.
 
-~ Lo hablamos de sobremesa. | We talked it over at the table after the meal.
+~ Lo hablamos de sobre[[mesa]]. | We talked it over at the table after the meal.
 
 ## What else can sobremesa mean?
 

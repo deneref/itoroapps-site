@@ -12,12 +12,19 @@ tema: Grammar · Spain
 prilozhenie: Verbisto
 oblozhka: habl|áis
 oblozhka_podpis: vosotros · present · Spain
+razbor: stem | vosotros ending
+kartinka: “Étudiants de la tuna donnant une sérénade”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22%C3%89tudiants_de_la_tuna_donnat_une_s%C3%A9r%C3%A9nade%22_(19314390214).jpg
+kartinka_spisok: 50% 60%
+kartinka_oblozhka: vert 50% 22%
 ---
 # Vosotros conjugation in every tense
 
-Vosotros has an ending of its own in every tense, and almost all of those endings finish in -is. That makes them easy to spot.
+Vosotros has an ending of its own in every tense, and almost all of those endings finish in -[[is]]. That makes them easy to spot.
 
-The present gives habláis, coméis and vivís, the preterite gives hablasteis, and the imperfect gives hablabais and comíais. In the future and the conditional the ending is added to the whole infinitive, so you get hablaréis and hablaríais, and the compound tenses use habéis and habíais. The only form that does not end in -is is the command, where the infinitive swaps its -r for a -d: hablad, comed, vivid.[^1]
+[exercise]
+
+The imperfect gives hablabais and comíais. In the future and the conditional the ending is added to the whole infinitive, so you get hablaréis and hablaríais, and the compound tenses use habéis and habíais. The only form that does not end in -is is the command, where the infinitive swaps its -r for a -d: hablad, comed, vivid.[^1]
 
 I kept this page to the forms on purpose. Who says vosotros and who says ustedes instead is a separate question, and I answered it in [Is vosotros used in Latin America?](/blog/is-vosotros-used-in-latin-america/).
 
@@ -26,7 +33,7 @@ I kept this page to the forms on purpose. Who says vosotros and who says ustedes
 | Tense | hablar | comer | vivir |
 |---|---|---|---|
 | Present (presente) | habl[[áis]] | com[[éis]] | viv[[ís]] |
-| Preterite (indefinido) | habl[[asteis]] | com[[isteis]] | viv[[isteis]] |
+| Preterite (indefinido) | habla[[steis]] | comi[[steis]] | vivi[[steis]] |
 | Imperfect (imperfecto) | habl[[abais]] | com[[íais]] | viv[[íais]] |
 | Future (futuro) | hablar[[éis]] | comer[[éis]] | vivir[[éis]] |
 | Conditional (condicional) | hablar[[íais]] | comer[[íais]] | vivir[[íais]] |
@@ -39,24 +46,32 @@ Two rows in that table get mixed up more than the others. The present subjunctiv
 
 The conditional has a different trap, because its ending -íais is the same as the imperfect ending of comer and vivir, only attached to the whole infinitive. So comíais is the imperfect and comeríais is the conditional, and the only difference is the -er- in the middle.[^1]
 
+~ comíais | you were eating, you used to eat
+~ com[[er]]íais | you would eat
+
 ## Ser, estar, ir and tener with vosotros
 
 These four are the verbs people look up most often together with vosotros, and each of them breaks the pattern somewhere in the table.[^1]
 
 | Tense | ser | estar | ir | tener |
 |---|---|---|---|---|
-| Present | sois | estáis | vais | tenéis |
-| Preterite | fuisteis | estuvisteis | fuisteis | tuvisteis |
-| Imperfect | erais | estabais | ibais | teníais |
-| Future | seréis | estaréis | iréis | tendréis |
-| Conditional | seríais | estaríais | iríais | tendríais |
+| Present | **sois** | estáis | **vais** | tenéis |
+| Preterite | **fuisteis** | **estuvisteis** | **fuisteis** | **tuvisteis** |
+| Imperfect | **erais** | estabais | **ibais** | teníais |
+| Future | seréis | estaréis | iréis | **tendréis** |
+| Conditional | seríais | estaríais | iríais | **tendríais** |
 | Present perfect | habéis sido | habéis estado | habéis ido | habéis tenido |
-| Present subjunctive | seáis | estéis | vayáis | tengáis |
+| Present subjunctive | **seáis** | estéis | **vayáis** | **tengáis** |
 | Command | sed | estad | id | tened |
+
+^ Blue, bold: the forms that leave the regular pattern.
 
 Sois and vais have no accent mark, and the reason is that each is a single syllable, like fui and vio, and a word of one syllable normally takes no mark.
 
 Ser and ir share the same preterite, so fuisteis can mean "you were" or "you went", and only the rest of the sentence decides which. ¿Fuisteis a Sevilla? asks where you went, while ¿fuisteis felices allí? asks whether you were happy there.[^1][^2]
+
+~ ¿[[Fuisteis]] a Sevilla? | Did you go to Seville?
+~ ¿[[Fuisteis]] felices allí? | Were you happy there?
 
 ## The preterite always ends in -steis
 
@@ -79,6 +94,8 @@ You take the infinitive and change the final -r to -d, which gives hablad, comed
 One verb has two accepted forms. For irse, the Diccionario panhispánico de dudas gives idos as the traditional command, and it says iros is now the most common form in spontaneous colloquial speech and is also considered valid.[^4]
 
 You will also hear the bare infinitive used as a command in everyday speech. The Real Academia Española does not count that as correct in careful speech, although it accepts it after a, as in "Niños, a dormir", and on signs such as "No fumar".[^3] The example it gives of the everyday habit is a bedtime order, "Poneros el pijama y dormiros".
+
+~ Pone[[r]]os el pijama y dormi[[r]]os. | Put your pyjamas on and go to sleep.
 
 ## Sources
 

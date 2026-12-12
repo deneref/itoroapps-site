@@ -11,6 +11,10 @@ tema: Words · Spain
 prilozhenie: léxito
 oblozhka: tomar el |pelo
 oblozhka_podpis: expression · colloquial · to make fun of someone
+kartinka: “Un barbier en plein air, a Madrid”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22Un_barbier_en_plein_air,_a_Madrid%22_(19929465212).jpg
+kartinka_spisok: 50% 45%
+kartinka_oblozhka: shir 50% 35%
 ---
 # What does tomar el pelo mean?
 
@@ -41,6 +45,8 @@ All of them except por los pelos carry the label coloquial.[^1] That label is wo
 That is why léxito, my Spain Spanish dictionary for iPhone, lists every meaning of a word on its own and marks the ones that carry a tone, as colloquial, slang, vulgar, derogatory and a few more. Most meanings need no label, so when one has a label, it stands out.
 
 [app]
+
+~ Cogió el tren por los [[pelos]]. | He caught the train at the last moment.
 
 ## Is tomar el pelo rude?
 

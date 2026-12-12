@@ -9,9 +9,12 @@ opisanie: No. Vosotros has no use in the Americas, where ustedes is the only plu
 istochniki: ответ и регионы — «Язык», dpd/vosotros п. 2 и dpd/usted п. 4; ustedes формальное в большей части Испании, «distanciamiento» — dpd/usted п. 4; «ustedes habéis» — dpd/usted п. 2; su, suyo, os, vuestro — dpd/usted п. 3 и dpd/vosotros п. 1; формы vosotros — строка «Формы vosotros из контента приложения»; формы ustedes (третье лицо множественного) — общеизвестные, ряд правильной таблицы; 117 глаголов — «Свои числа»; фраза о Verbisto — «Приложение», строка «Vosotros во всех временах»
 tema: Grammar · Spain
 prilozhenie: Verbisto
-oblozhka: vosotr|os
+oblozhka: vosotros
 oblozhka_podpis: pronoun · 2nd person plural, informal · Spain
-oblozhka_karta: Madrid ¿habláis inglés? ; Sevilla ~~habláis~~ ¿hablan inglés? ; Canarias ~~habláis~~ ¿hablan inglés? ; México ~~habláis~~ ¿hablan inglés?
+kartinka: “Cádiz”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22C%C3%A1diz%22_(19316336063).jpg
+kartinka_spisok: 48% 50%
+kartinka_oblozhka: shir 50% 60%
 ---
 # Is vosotros used in Latin America?
 
@@ -24,6 +27,8 @@ That is why you may have been told you can skip it, and also why a table of frie
 In most of Spain. Picture that table in Madrid: one friend asks the others "¿hablasteis con ella?", did you talk to her, and another asks "¿habláis inglés?", do you speak English. Both questions use vosotros, and the DPD [entry on vosotros](https://www.rae.es/dpd/vosotros) calls it "la forma empleada en la mayor parte de España para el tratamiento informal" (the form used in most of Spain for informal address).[^1]
 
 Ustedes lives in Spain too, wearing a tie. The [entry on usted](https://www.rae.es/dpd/usted) says usted "implica cierto distanciamiento, cortesía y formalidad" (implies a certain distance, courtesy and formality)[^2], and that the plural ustedes carries the same value, set against vosotros, in most of Spain. So if you are heading to most of Spain, you need both: vosotros for friends, ustedes for the formal plural.
+
+~ ¿[[Habláis]] inglés? | Do you speak English? One friend in Madrid, to the rest of the table
 
 ## Is there a part of Spain that does not use vosotros?
 

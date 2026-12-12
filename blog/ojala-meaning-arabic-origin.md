@@ -9,8 +9,12 @@ opisanie: Ojalá means I hope, or if only. It comes from Andalusi Arabic for "an
 istochniki: значение, этимология, ¡Ojalá apruebes! — «Спорное в норме» (dle.rae.es/ojalá) и «Ojalá, дочитано»; ударение ojalá / ójala / [ojála], ответ одним словом, субхунтив, que, инфинитив, y в Мексике и Карибах, в Испании — «Ojalá, дочитано», dpd/ojalá п. 1–2; léxito — «léxito», строка о происхождении
 tema: Words · Spain
 prilozhenie: léxito
-oblozhka: ojal|á
+oblozhka: ojalá
 oblozhka_podpis: interjection · a strong wish · from Arabic
+kartinka: “Patio de los Leones”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22Patio_de_los_Leones_(Cour_des_Lions)%22_(19750025538).jpg
+kartinka_spisok: 50% 55%
+kartinka_oblozhka: vert 50% 78%
 ---
 # What does ojalá mean? The word and its Arabic origin
 
@@ -46,6 +50,8 @@ The stress can move as well. Ójala, with the stress on the first syllable, has 
 ## Can ojalá stand alone?
 
 It can, and the DPD's example shows how. When someone tells you things will sort themselves out, ojalá on its own is a complete answer: "Ya verá que todo esto se arregla." "Ojalá, doctor."[^2]
+
+~ Ojalá, doctor. | Let’s hope so, doctor.
 
 ## Sources
 

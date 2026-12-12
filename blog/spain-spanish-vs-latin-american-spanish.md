@@ -10,8 +10,12 @@ opisanie: The grammar differences between Spain and Latin America that the Real 
 istochniki: vosotros/ustedes — dpd/vosotros п. 2, dpd/usted п. 4; perfecto — gtg perfecto compuesto («Спорное в норме», «Perfecto компуесто, дочитано»); leísmo — «Leísmo, дочитано» п. 3, «Спорное в норме» (dpd/leísmo п. 2); voseo — «Vos и vosotros»; haber — «Спорное в норме», dpd/haber; z/seseo — «Звук z и c», dpd/z п. 2, dpd/seseo п. 2; carro/coche, celular/móvil, jugo/zumo — «léxito»; Verbisto — «Приложение»
 tema: Grammar · Spain
 prilozhenie: Verbisto
-oblozhka: Spain | América
+oblozhka: |vosotros| · ustedes
 oblozhka_podpis: grammar · where the two part ways
+kartinka: Terraza, Madrid, 2013. Tamorlan · CC BY-SA 3.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:Gente_-_Terraza_-Madrid_-_2013.JPG
+kartinka_spisok: 45% 50%
+kartinka_oblozhka: shir 50% 60%
 ---
 # Spain Spanish vs Latin American Spanish: the grammar
 
@@ -34,6 +38,9 @@ There is one pattern in the table worth noticing before the details. The dividin
 
 Each row comes from the Diccionario panhispánico de dudas (DPD) or the Academy's grammar glossary, and the sources are listed at the bottom.
 
+~ [[Le]] vi. | I saw him, in central and northwestern Castile
+~ [[Lo]] vi. | I saw him, in most of the Spanish-speaking world
+
 ## Vosotros and ustedes
 
 In most of Spain, vosotros is the informal you for a group and ustedes the formal one. In the Americas, the Canary Islands and western Andalusia, vosotros and its verb forms are not used at all, and ustedes is the only plural you.[^1][^2] Losing one pronoun sounds like a small change, but it reaches the verb in every tense (habláis against hablan) and the possessive (vuestro against su). I wrote about the details in [Is vosotros used in Latin America?](/blog/is-vosotros-used-in-latin-america/).
@@ -41,6 +48,9 @@ In most of Spain, vosotros is the informal you for a group and ustedes the forma
 ## The present perfect
 
 The Academy's glossary calls the present perfect the tense whose meanings vary most across the Spanish-speaking world. In much of European Spanish it reaches back to something that happened a moment ago, as in "El taxi ha llegado hace un momento", while most American countries require the preterite there, "El taxi llegó hace un momento".[^3] There is more on this in [Preterite or present perfect in Spain?](/blog/preterite-or-present-perfect-spain/).
+
+~ El taxi [[ha llegado]] hace un momento. | much of Spain: the taxi arrived a moment ago
+~ El taxi [[llegó]] hace un momento. | most of the Americas
 
 ## Le or lo
 
@@ -55,6 +65,8 @@ In parts of Spanish America, vos takes the place of tú for one person and has e
 ## Plural haber
 
 With haber in the sense of "there is", the noun is the object of the verb and not its subject, so the DPD recommends keeping the verb singular, as in había muchos problemas. Plural haber, habían dos niñas, is "muy extendido" in informal speech in many American countries, and the DPD adds that it occurs in Spain too, especially among Catalan speakers.[^6]
+
+~ [[Había]] muchos problemas. | There were a lot of problems.
 
 I made Verbisto, my iPhone app for Spain Spanish, to drill the present, the past tenses and the future as they are used in Spain, vosotros included.
 
