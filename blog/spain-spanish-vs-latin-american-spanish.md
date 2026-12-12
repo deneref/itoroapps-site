@@ -1,5 +1,6 @@
 ---
 data: 2026-12-08
+izmeneno: 2026-12-12
 ploshchadka: blog
 zhanr: справочная статья (грамматика, узел V)
 status: опубликовано
@@ -45,7 +46,7 @@ The Academy's glossary calls the present perfect the tense whose meanings vary m
 
 Standard Spanish uses lo for a masculine direct object, so I saw him is lo vi. In central and northwestern Castile, though, many speakers say le vi. The DPD calls this leísmo, and it accepts it when the object is a male person, because it is widespread among educated speakers and respected writers.[^4]
 
-The DPD also explains why the map looks the way it does. Leísmo appeared in medieval Castile, but by the 13th century it had not spread enough to settle in the Spanish of Andalusia, so it never took root in what the DPD calls Atlantic Spanish: the Canary Islands and Spanish America.[^4]
+The DPD also explains why the map looks the way it does. Leísmo appeared in medieval Castile, but by the 13th century it had not spread enough to settle in the Spanish of Andalusia, so it never took root in what the DPD calls Atlantic Spanish: the Canary Islands and Spanish America.[^4] More in [Leísmo: why Spaniards say le vi](/blog/leismo-meaning/).
 
 ## Vos
 
