@@ -11,6 +11,10 @@ tema: Grammar · Spain
 prilozhenie: Verbisto
 oblozhka: le
 oblozhka_podpis: pronoun · direct object · Castile
+kartinka: “Berger castillan, a Miranda de Ebro”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · adapted
+kartinka_url: https://commons.wikimedia.org/wiki/File:%22Berger_castillan,_a_Miranda_de_Ebro%22_(19315969393).jpg
+kartinka_spisok: 50% 12%
+kartinka_oblozhka: vert 50% 8%
 ---
 # Leísmo: why Spaniards say le vi
 

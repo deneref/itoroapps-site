@@ -223,6 +223,7 @@ sup a{position:relative}sup a::after{content:"";position:absolute;inset:-16px -9
 /* night on a phone: in a row the word stands on the dark page itself */
 @media (max-width:560px) and (prefers-color-scheme:dark){
  .head > .lam + .rz{padding-right:14px}
+ .pl.lead .cap .w{margin-left:0;padding-left:12px}
  .pl:not(.lead) .cap .w{color:#ecebe8}
  .pl:not(.lead) .cap .w b{color:#C4474B}
  .pl.verb:not(.lead) .cap .w b{color:#5EC3EA}
