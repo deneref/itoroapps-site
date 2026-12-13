@@ -30,7 +30,7 @@ The DLE gives the two family meanings separately, the brother of your spouse and
 
 [exercise]
 
-One step further out is the concuñado, which is the spouse of your cuñado or your cuñado's brother.[^2] If your wife's sister is married, for example, her husband is your concuñado.
+One step further out is the concuñado, which is the spouse of your cuñado or your cuñado's brother.[^2]
 
 The word comes from Latin cognātus.[^1] The DLE also keeps an older meaning, any relative by marriage however distant, and now marks it desusado, out of use.
 
