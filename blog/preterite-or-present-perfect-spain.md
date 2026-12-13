@@ -39,9 +39,6 @@ If you learned Spanish from a Latin American course, this is the sentence where 
 
 The glossary also calls the present perfect the tense whose meanings vary most across the Spanish-speaking world.[^1] So a textbook that teaches llegó for a moment ago is describing the Spanish of most of the Americas correctly, and it simply leaves Spain out.
 
-~ El taxi [[ha llegado]] hace un momento. | much of Spain: the taxi arrived a moment ago
-~ El taxi [[llegó]] hace un momento. | most of the Americas: the same taxi, the same moment
-
 [exercise]
 
 ## Four jobs of the present perfect
