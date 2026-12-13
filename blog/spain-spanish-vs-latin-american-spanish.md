@@ -1,6 +1,6 @@
 ---
 data: 2026-12-08
-izmeneno: 2026-12-12
+izmeneno: 2026-12-13
 ploshchadka: blog
 zhanr: справочная статья (грамматика, узел V)
 status: опубликовано
@@ -74,7 +74,7 @@ I made Verbisto, my iPhone app for Spain Spanish, to drill the present, the past
 
 ## The z sound
 
-In the speech of central, northern and eastern Spain, z (and c before e or i) is a sound of its own, [θ], so zapato is pronounced with it and casa is not. In southwestern Spain, the Canary Islands and all of Spanish America, z sounds like s. That is seseo, and the DPD says the southern Spanish and the American seseo are fully accepted in educated speech.[^7][^8]
+In the speech of central, northern and eastern Spain, z (and c before e or i) is a sound of its own, [θ], so zapato is pronounced with it and casa is not. In southwestern Spain, the Canary Islands and all of Spanish America, z sounds like s. That is seseo, and the DPD says the southern Spanish and the American seseo are fully accepted in educated speech.[^7][^8] Whether the Spanish [θ] is a lisp is in [Is the Castilian lisp real?](/blog/castilian-lisp/).
 
 ## And the words
 
