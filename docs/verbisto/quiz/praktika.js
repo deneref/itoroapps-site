@@ -39,7 +39,7 @@ const ZERO = /^(yo|t[uú]|[eé]l|ella|usted|nosotr[oa]s|vosotr[oa]s|ell[oa]s|ust
 // a mistake: [from, to, first line, second line]; only the difference is coloured
 const first = (g, r, a, b) => { let i = a, j = 0; while (i < b && g[i] === r[i - a]) i++; return i; };
 function razbor(g, r, t, i, V) {
-  if (gol(g) === gol(r)) { let a = 0; while (g[a] === r[a]) a++; return [a, a + 1, "Only the accent mark is off.", "The letters are right."]; }
+  if (gol(g) === gol(r)) { let a = 0; while (a < g.length && g[a] === r[a]) a++; return [a, a + 1, "Only the accent mark is off.", "The letters are right."]; }
   if (r.includes(" ")) {
     if (!g.includes(" ")) return [0, g.length, "This tense takes two words.", "<i>Haber</i> and the participle."];
     const G = g.split(" "), R = r.split(" "), n = G[0].length;
@@ -86,10 +86,10 @@ const swap = (el, html, delay) => {
   el.animate([{opacity: 0}, {opacity: 1}], {duration: 240, delay, easing: "linear", fill: "backwards"});
 };
 
-let S = null, SP = 0, sh0, st = "ask", n = 0, when = 0, bylo = 0, oshib = [];
+let bnh = 0, S = null, SP = 0, sh0, st = "ask", n = 0, when = 0, bylo = 0, oshib = [];
 const z = () => ZAD[n];
 /* the room is counted from the visible height: when it is tight, the light, the line with the phrase and the gaps go one by one */
-const okno = () => { const v = visualViewport, k = Math.max(0, innerHeight - v.height - v.offsetTop); return innerHeight - Math.max(k, M && W < 600 ? 302 : BOK ? 200 : 0); };
+const okno = () => { const v = visualViewport, k = Math.max(0, innerHeight - v.height - v.offsetTop); return innerHeight - bnh - Math.max(k, M && W < 600 ? 302 : BOK ? 200 : 0); };
 const mera = () => {
   const h = okno(), w = $("main", prk), vr = $("#verh"); let sp;
   if (M) {
@@ -178,8 +178,8 @@ $$("[data-a]", prk).forEach(b => b.onclick = () => { const i = $("#in"); if (!i 
 $("#back").addEventListener("click", back);
 
 // the banner of the iOS app sits on top of the page: the first screen is counted without it
-const bn = () => { const x = document.getElementById("app-banner"); prk.style.setProperty("--bn", (x ? x.offsetHeight : 0) + "px"); };
-bn();
+const bn = () => { const x = $(".appbn"), h = x ? x.offsetHeight : 0; prk.style.setProperty("--bn", h + "px"); if (h !== bnh) { bnh = h; sh0 = null; mera(); } };
+addEventListener("load", () => setTimeout(bn, 50)); setTimeout(bn, 600);
 mera(); visualViewport.addEventListener("resize", mera); addEventListener("scroll", () => { if (M && visualViewport.offsetTop) mera(); }, {passive: true});
 let rt, w0 = H.clientWidth;
 addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (H.clientWidth === w0) return; w0 = H.clientWidth; razmer(); bn(); sh0 = null; mera(); }, 120); });

@@ -381,7 +381,7 @@ def conj_page(vid, v, made):
           f'<p class="dek">{intro(v, short)}</p></div>\n<a class="lupa" href="/verbisto/conjugation/" aria-label="Find a verb or form">{LUPA}</a>\n'
           f'<div class="imena" aria-live="polite">{captions}</div></div>\n')
     nxt = next_band(vid, v, tl, quiz)
-    url = f"{SITE}/verbisto/conjugation/{quote(vid)}/"
+    url = f"{SITE}/verbisto/conjugation/{vid}/"
     tnames = ", ".join(n.lower() for _, n, _ in tl)
     top = ", ".join(n.lower() for tid, n, _ in tl if tid in ("presente", "indefinido", "imperfecto"))
     crumb = f'<a href="/verbisto/">verbisto</a> / <a href="/verbisto/conjugation/">conjugation</a> / <span lang="es">{e(inf)}</span>'
@@ -420,7 +420,7 @@ def quiz_tense(inf, tid, name, t):
 def page(vid, v, made):
     """The practice page: the first screen is the question; the rest of the page is below it."""
     inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
-    url = f"{SITE}/verbisto/quiz/{quote(vid)}/"
+    url = f"{SITE}/verbisto/quiz/{vid}/"
     names = ", ".join(n.lower() for _, n, _ in tl)
     ref = f"/verbisto/conjugation/{quote(vid)}/"
     data = {"verb": inf, "en": v["en"], "ref": ref,

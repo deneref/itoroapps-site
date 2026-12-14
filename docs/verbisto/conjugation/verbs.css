@@ -184,7 +184,6 @@ form.poisk .zakr{display:none}
 .bar .pan{position:absolute;z-index:20;left:0;top:50px;width:600px;max-height:min(440px,calc(100vh - 90px));overflow:auto;overscroll-behavior:contain;background:var(--key);border-radius:20px;padding:8px;box-shadow:0 0 0 1px rgba(18,53,78,.12),0 18px 50px rgba(18,53,78,.16);opacity:0;visibility:hidden;transition:opacity 120ms linear,visibility 0s 120ms}
 .bar .pan.est{opacity:1;visibility:visible;transition:opacity 160ms linear}
 @media(prefers-color-scheme:dark){.bar .pan{box-shadow:0 0 0 1px rgba(165,200,209,.22),0 18px 50px rgba(0,0,0,.5)}}
-.list{display:none}
 
 /* ---- the lists ---- */
 .lh{padding-top:50px;position:relative}
@@ -257,7 +256,10 @@ html:not(.js) #prk{min-height:0}
  body{font-size:16px}
  .w{width:auto;max-width:672px;margin:0 auto;padding:0 16px}
  .bar .w{height:54px}
- .bar nav{gap:15px}
+ .bar nav{gap:0}
+ .bar nav a{min-height:44px;min-width:44px;justify-content:center;padding:0 9px}
+ .bar nav u{margin:0 3px}
+ .bar .wm{display:flex;align-items:center;min-height:44px}
  .chit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .bar nav span,.bar form.poisk,.tw,.go1,.imena,.band .cv,.next .m.d,.next br.d{display:none}
  .bar img{width:22px}
@@ -403,8 +405,67 @@ html:not(.js) #prk{min-height:0}
 .bok .h1 h1{font-size:34px!important}
 @media(max-width:599px){.nizko .h1 h1{font-size:31px!important}.nizko .h1 .l{flex-wrap:nowrap}.nizko .dek .en{font-size:13px;line-height:1.2}.nizko .names{margin-top:0;padding-top:0;padding-bottom:0}}
 
+/* a phone on its side: the six forms in two columns of three, so that all of them show at once */
+.bok #svet1{margin-bottom:-6px}
+.bok .verh{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;column-gap:24px}
+.bok .band h2{font-size:32px;height:38px;grid-area:1/1}
+.bok .verh .mean{grid-area:1/2;font-size:15px;margin:0}
+.bok .six{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:24px}
+.bok .six .lf{font-size:24px;line-height:32px;margin:0!important}
+.bok .six small{width:112px;font-size:13.5px}
+.bok .ts .pbar,.bok .ts .pbar a{height:38px}
+.bok .ts .ask{position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.bok .ts .ask em,.bok .ts .prizrak .ask{display:none}
+.bok .ts .line{font-size:46px}.bok .ts #out{min-height:26px}.bok .ts .say{font-size:13px}.bok .ts .say b{font-size:15px;display:inline;margin-right:.5em;padding:0}
+.bok .ts .sh{top:auto;bottom:3px;right:222px}.bok .ts .keys{padding:3px 0}
+.konec .lnk{justify-content:center}
+@media(max-width:760px){.bok .six .lf{font-size:19px}.bok .six small{width:96px;font-size:12px}}
+@media(max-width:599px){.nizko .names a{height:44px}}
+
+/* ---- the search sheet below 1100: the magnifier goes left, the field follows, a cross stays in its place ---- */
+@media(min-width:1100px){.list{display:none}}
+@media(max-width:1099px){
+ .list{position:fixed;z-index:30;left:0;right:0;top:var(--y,56px);bottom:0;visibility:hidden;pointer-events:none;transition:visibility 0s 240ms;touch-action:none}
+ .list.est{visibility:visible;pointer-events:auto;transition:none}
+ .list .fon{position:absolute;inset:-6px 0 -80px;background:var(--bg);opacity:0;transition:opacity 160ms linear 60ms}
+ .list.est .fon{opacity:1;transition:opacity 120ms linear}
+ .list form.poisk{position:absolute;inset:0;display:flex;flex-direction:column}
+ .list .str{padding:0 66px 0 16px;flex:none;height:46px}
+ .list .str::before{content:"";position:absolute;top:0;height:44px;right:66px;left:calc(100% - 57px);border-radius:22px;background:var(--key);box-shadow:inset 0 0 0 1px var(--edge);transition:left 220ms var(--out)}
+ .list.est .str::before{left:16px;transition:left 280ms var(--out)}
+ .list .str:has(input:focus)::before{box-shadow:inset 0 0 0 2px var(--navy)!important}
+ .list input{position:relative;font-size:17px;height:44px;min-width:0;padding-left:44px;background:none;box-shadow:none!important;opacity:0;transition:opacity 50ms linear}
+ .list.est input{opacity:1;transition:opacity 160ms linear 180ms}
+ .list .str>svg{left:29px;width:20px;z-index:2;color:var(--ink);transform:translateX(calc(100vw - 73px));transition:transform 220ms var(--out),color 220ms linear}
+ .list.est .str>svg{transform:none;color:var(--q);transition:transform 280ms var(--out),color 280ms linear}
+ .list form.poisk .zakr{display:grid;place-items:center;position:absolute;right:12px;top:0;width:44px;height:44px;border-radius:50%;background:var(--key);box-shadow:0 0 0 1px var(--edge);color:var(--ink);touch-action:manipulation}
+ .list .zakr svg{position:static;width:20px;color:inherit;opacity:0;transition:opacity 80ms linear}
+ .list.est .zakr svg{opacity:1;transition:opacity 160ms linear 120ms}
+ .list .pan{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:6px 4px 0;opacity:0;transition:opacity 80ms linear}
+ .list.est .pan{opacity:1;transition:opacity 160ms linear 100ms}
+ .list .pan ul{min-height:calc(100% - 30px);padding-bottom:calc(var(--kb,0px) + 12px)}
+ .list li a{padding:8px 12px;min-height:48px;-webkit-tap-highlight-color:transparent}
+ .list .zag{padding:6px 12px!important;font-size:15px!important;line-height:24px!important;min-height:36px}
+ .list .zag b[lang]{line-height:1!important}
+ .list li a:has(.po){display:block}
+ .list .po{display:block;text-align:left!important;margin-top:1px;white-space:normal!important}
+ .list .po>span,.list .po small{display:inline-block;white-space:nowrap}
+ .list li a:active,.list li a.zhmu{background:color-mix(in srgb,var(--navy) 14%,transparent)!important}
+ .list.uhod .perv li:first-child a:not(.zhmu){background:none}
+ .list.uhod{pointer-events:none}
+ .list.uhod .str,.list.uhod .pan{opacity:0;transition:opacity 140ms linear}
+ .list.uhod .fon{transition:opacity 240ms linear}
+ .list.uhod:not(.est){transition:visibility 0s 250ms}
+ .list.uhod .str::before,.list.uhod .str>svg,.list.uhod .zakr svg,.list.uhod input{transition:none}
+ .list.uhod .str::before{left:16px}.list.uhod .str>svg{transform:none}.list.uhod input{opacity:1}
+ .list.srazu,.list.srazu *,.list.srazu .str::before{transition:none!important}
+}
+@media(min-width:600px) and (max-width:1099px){.list .str,.list .pan{width:100%;max-width:672px;margin-left:auto;margin-right:auto}.list .str>svg{transform:translateX(calc(min(100vw,672px) - 73px))}}
+@media(max-width:340px){.list input{font-size:16px}}
+
 @media(prefers-reduced-motion:reduce){
  .pill:active,.keys button:active{transform:none}
  @view-transition{navigation:none}
  body{animation:proya 160ms linear}
 }
+@media(prefers-reduced-motion:reduce){.list .str::before{left:16px!important;transition:none!important}.list .str>svg{transform:none!important;transition:none!important}.list:not(.est) .str{opacity:0}.list .str{transition:opacity 160ms linear}}
