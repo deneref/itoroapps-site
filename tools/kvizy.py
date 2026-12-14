@@ -1,10 +1,12 @@
-"""Verb quiz pages: docs/verbisto/quiz/<verb>/ and the index docs/verbisto/quiz/.
+"""Verb section pages: reference (docs/verbisto/conjugation/<verb>/), practice (docs/verbisto/quiz/<verb>/), the two lists,
+search.json, the verbs lines of the sitemap and llms.txt.
 
-Forms and rules come straight from Verbisto's content (the app's JSON), so the site never
-disagrees with the app. Only the tenses the app has for a verb are shown and asked.
+Forms and rules come from Verbisto's content (the app's JSON), the tenses the app does not have yet from tools/vremena-dobavka.json
+(formed by the regular rules, checked in load()), so the site never disagrees with the app: where both have a tense, the app wins.
 
-  python3 -I tools/kvizy.py                 # the batch in BATCH
-  python3 -I tools/kvizy.py tener hacer     # just these
+  python3 -I tools/kvizy.py                 # every verb that has a page (+ the ones in BATCH)
+  python3 -I tools/kvizy.py tener hacer     # these too, then everything again
+  python3 -I tools/kvizy.py --only tener    # write only the two pages of tener (a check while building)
 """
 import hashlib, html, json, re, sys
 from datetime import datetime
@@ -14,7 +16,11 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/verbisto/quiz"
-CONTENT = Path("/Users/AI/Conjugador/Conjugador/Content/Resources/es")
+REF = ROOT / "docs/verbisto/conjugation"
+# the app's content: next to this repository's sibling checkout on the maker's machine; CONJUGADOR_CONTENT overrides
+import os
+CONTENT = Path(os.environ.get("CONJUGADOR_CONTENT") or Path.home() / "Conjugador/Conjugador/Content/Resources/es")
+EXTRA = Path(__file__).with_name("vremena-dobavka.json")  # the tenses the app lacks, 65 verbs
 SITE = "https://itoroapps.com"
 # first batch: the verbs people search most, all in the app
 BATCH = ["ser", "estar", "tener", "ir", "hacer", "hablar", "comer", "vivir", "poder", "querer", "decir", "saber"]
@@ -22,37 +28,70 @@ BATCH = ["ser", "estar", "tener", "ir", "hacer", "hablar", "comer", "vivir", "po
 TENSES = [  # id, English name, free in the app
     ("presente", "Present", True), ("indefinido", "Preterite", True), ("imperfecto", "Imperfect", False),
     ("perfecto", "Present perfect", False), ("pluscuamperfecto", "Past perfect", False), ("futuro", "Future", False)]
+KEY = {"presente": "pres", "indefinido": "pret", "imperfecto": "impf", "perfecto": "perf", "pluscuamperfecto": "past", "futuro": "fut"}
+BYKEY = {k: t for t, k in KEY.items()}
+MEAN = {"presente": "What is, and what usually happens.", "indefinido": "Happened and ended.",
+        "imperfecto": "Was going on, kept happening, set the scene.", "perfecto": "A past still tied to now.",
+        "pluscuamperfecto": "The past before the past.", "futuro": "What is still to come."}
 PERSONS = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"]
+PR = ["yo", "tú", "él, ella, usted", "nosotros", "vosotros", "ellos, ustedes"]  # the labels beside the forms
+ES = {"presente": "Presente", "indefinido": "P. Indefinido", "imperfecto": "Imperfecto", "perfecto": "P. Perfecto",
+      "pluscuamperfecto": "Pluscuamperfecto", "futuro": "Futuro"}
+# the one live sentence we have: a real phrase with its translation (tener, preterite, vosotros)
+PHRASE = {("tener", "indefinido", 4): {"pre": "Ayer", "post": "calor.", "en": "You were all hot yesterday."}}
 e = html.escape
+et = lambda s: html.escape(s, quote=False)
 
 
 def load():
+    """Every verb with its tenses: the app's data, then the missing tenses from the addition. Checks the addition on the way."""
     verbs = {}
     for tid, name, free in TENSES:
         for u in json.loads((CONTENT / f"{tid}.json").read_text(encoding="utf-8"))["units"]:
             for v in u["verbs"]:
-                d = verbs.setdefault(v["verbId"], {"inf": v["infinitive"], "en": v["translation"]["en"], "t": {}})
+                d = verbs.setdefault(v["verbId"], {"inf": v["infinitive"], "en": v["translation"]["en"], "t": {}, "added": []})
                 d["t"][tid] = {"forms": v["forms"], "unit": u["unitId"], "group": u["title"]["en"],
-                               "rule": u["microRule"]["en"], "mates": [x["verbId"] for x in u["verbs"]],
-                               "mf": {x["verbId"]: x["forms"] for x in u["verbs"]}}
+                               "rule": u["microRule"]["en"], "mates": [x["verbId"] for x in u["verbs"]]}
+    extra = json.loads(EXTRA.read_text(encoding="utf-8"))
+    both, odd, n = [], [], 0
+    for vid, o in extra.items():
+        v = verbs[vid]
+        for k, x in o["t"].items():
+            tid = BYKEY[k]
+            if tid in v["t"]:  # in both: the app is right
+                both.append((vid, tid))
+                continue
+            plain = [re.sub("</?b>", "", f) for f in x["f"]]
+            reg = regular(v["inf"], tid)
+            for p, f in enumerate(x["f"]):
+                n += 1
+                if bold(plain[p], reg[p]) != f:  # the irregular part found here must be the one the addition marked
+                    odd.append((vid, tid, p, f, bold(plain[p], reg[p])))
+            m = re.fullmatch(r"<b>(.*?)</b> ?(.*)", x["rule"], re.S)
+            v["t"][tid] = {"forms": plain, "unit": "extra", "group": m[1].removesuffix("."), "rule": m[2], "mates": x["same"]}
+            v["added"].append(tid)
+    if odd:
+        sys.exit(f"the marked part of the addition differs from mark(): {odd[:5]} ({len(odd)} forms)")
+    for vid, d in verbs.items():
+        if vid in extra:
+            assert set(d["t"]) == {t for t, _, _ in TENSES}, (vid, sorted(d["t"]))
+            ts = [t for t, _, _ in TENSES if t in d["t"]]
+            d["t"] = {t: d["t"][t] for t in ts}
+    load.report = {"forms_checked": n, "in_both_kept_from_app": both}
     return verbs
 
 
-ES = {"presente": "Presente", "indefinido": "P. Indefinido", "imperfecto": "Imperfecto", "perfecto": "P. Perfecto",
-      "pluscuamperfecto": "Pluscuamperfecto", "futuro": "Futuro"}
+def regular(inf, tid):  # (below: the regular endings; defined before load() runs)
+    base = inf.removesuffix("se")
+    stem, c = base[:-2], base[-2:].replace("ír", "ir")
+    if tid in HABER:
+        return [f"{h} {stem}{'ado' if c == 'ar' else 'ido'}" for h in HABER[tid]]
+    if tid == "futuro":
+        return [stem + c + x for x in REG[tid][c].split()]  # oír → oiré: the stress moves, the accent goes
+    return [stem + x for x in REG[tid][c].split()]
 
 
-def suffix(words):
-    """Longest ending all the forms share: the person ending of this group (0 when the group is too small to say)."""
-    if len(words) < 3:
-        return 0
-    n = 0
-    while all(len(w) > n + 1 for w in words) and len({w[-1 - n] for w in words}) == 1:
-        n += 1
-    return n
-
-
-REG = {  # regular person endings: a group's shared ending never counts longer than these
+REG = {  # regular person endings
     "presente": {"ar": "o as a amos áis an", "er": "o es e emos éis en", "ir": "o es e imos ís en"},
     "indefinido": {"ar": "é aste ó amos asteis aron", "er": "í iste ió imos isteis ieron", "ir": "í iste ió imos isteis ieron"},
     "imperfecto": {"ar": "aba abas aba ábamos abais aban", "er": "ía ías ía íamos íais ían", "ir": "ía ías ía íamos íais ían"},
@@ -61,17 +100,6 @@ REG = {  # regular person endings: a group's shared ending never counts longer t
 
 HABER = {"perfecto": "he has ha hemos habéis han".split(),
          "pluscuamperfecto": "había habías había habíamos habíais habían".split()}
-
-
-def regular(inf, tid):
-    """The six forms the verb would have if it followed its class: what the page compares against."""
-    base = inf.removesuffix("se")
-    stem, c = base[:-2], base[-2:].replace("ír", "ir")
-    if tid in HABER:
-        return [f"{h} {stem}{'ado' if c == 'ar' else 'ido'}" for h in HABER[tid]]
-    if tid == "futuro":
-        return [stem + c + x for x in REG[tid][c].split()]  # oír → oiré: the stress moves, the accent goes
-    return [stem + x for x in REG[tid][c].split()]
 
 
 def mark(form, reg):
@@ -91,48 +119,8 @@ def mark(form, reg):
     return f"{e(form[:i])}<mark>{e(form[i:k])}</mark>{e(form[k:])}"
 
 
-def sign(tid, labels=False):
-    """The app's tense sign (GlyphTenseSign.swift, box 72 x 22): the axis and the 'now' tick in text colour,
-    the mark in the tense's colour. With labels: the big scale of a tense block, as in the app: the axis stretched
-    to the full width (x 3), thickness and dots by the height (x 26/22), 'earlier · now · later' under it."""
-    kx, ky = (3, 26 / 22) if labels else (1, 1)
-    X = lambda x: round(x * kx, 2)
-    Y = lambda y: round(y * ky, 2)
-    a = lambda x0, y0, x1, y1, w=1.2: f'<path class="a" stroke-width="{Y(w)}" d="M{X(x0)} {Y(y0)}L{X(x1)} {Y(y1)}"/>'
-    dot = lambda x, r: f'<circle class="m" cx="{X(x)}" cy="{Y(11)}" r="{Y(r)}"/>'
-    axis, top, mark = a(2, 11, 70, 11), 4, ""
-    if tid == "indefinido":
-        mark = dot(24, 4.2)
-    elif tid == "perfecto":
-        mark = f'<path class="ms" stroke-width="{Y(2.6)}" d="M{X(26)} {Y(11)}L{X(50) - Y(2.1)} {Y(11)}"/>' + dot(26, 4.2)
-    elif tid == "imperfecto":
-        d = f"M{X(6)} {Y(11)}" + "".join(f"Q{X(6 + k * 5 + 2.5)} {Y(11 + (5 if k % 2 else -5))} {X(6 + k * 5 + 5)} {Y(11)}" for k in range(8))
-        mark = f'<path class="ms" stroke-width="{Y(2.4)}" d="{d}"/>'
-    elif tid == "pluscuamperfecto":
-        gap = Y(4.9) / kx
-        axis = a(2, 11, 34 - gap, 11) + a(34 + gap, 11, 70, 11)
-        mark = f'<circle class="ms" stroke-width="{Y(1.6)}" cx="{X(34)}" cy="{Y(11)}" r="{Y(3.6)}"/>' + dot(13, 4.2)
-    elif tid == "futuro":
-        mark = dot(62, 4.2)
-    elif tid == "presente":
-        top, mark = 0.8, dot(36, 3.36) + dot(50, 4.41) + dot(64, 3.36)
-    svg = (f'<svg class="sg{" big" if labels else ""} tc-{tid}" viewBox="0 0 {X(72)} {Y(22)}" aria-hidden="true">'
-           f'{axis}{a(50, top, 50, 18, 1.6)}{mark}</svg>')
-    if labels:
-        return f'<div class="t-scale tc-{tid}" aria-hidden="true">{svg}<p><span>earlier</span><span>now</span><span>later</span></p></div>'
-    return svg
-
-
-def quiz_tense(vid, tid, name, t):
-    others = [m for m in t["mates"] if m != vid]
-    cls = lambda m: m.removesuffix("se")[-2:]  # -ar / -er / -ir
-    kin = [fs for m, fs in t["mf"].items() if cls(m) == cls(vid)]
-    group = kin if len(kin) >= 3 else list(t["mf"].values())
-    return {"id": tid, "name": name, "es": ES[tid], "forms": t["forms"], "rule": t["rule"],
-            "ends": [0 if " " in f or tid not in REG else
-                     min(suffix([fs[p] for fs in group]), len(REG[tid][cls(vid).replace("ír", "ir")].split()[p]))
-                     for p, f in enumerate(t["forms"])],
-            "same": [[m, t["mf"][m]] for m in others[:2]], "sign": sign(tid)}
+bold = lambda form, reg: mark(form, reg).replace("<mark>", "<b>").replace("</mark>", "</b>")
+bracket = lambda form, reg: mark(form, reg).replace("<mark>", "[").replace("</mark>", "]")  # search.json: the odd part in [ ]
 
 
 LASTMOD = "__LASTMOD__"
@@ -145,27 +133,55 @@ def verb_term(vid, v):
             "url": f"{SITE}/verbisto/conjugation/{vid}/", "inDefinedTermSet": f"{SITE}/verbisto/conjugation/"}
 
 
-def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main="", node=None):
-    """One page of the verb section: the site's bars, the quiz styles, a head, then main."""
+def asset(path):
+    """/verbisto/…/file.ext?v=<hash of the file>: the address changes when the file does."""
+    p = ROOT / "docs" / path.lstrip("/")
+    return f"{path}?v={hashlib.sha256(p.read_bytes()).hexdigest()[:8]}"
+
+
+# one line in <head>, before the first frame: what the page needs to start in the right place. Sizes, the tense (?t= and #),
+# the classes the stylesheet waits for. window.vkR runs again when the window is resized (verbs.js).
+HEAD_JS = """<script>(function(){var K={presente:"pres",indefinido:"pret",imperfecto:"impf",perfecto:"perf",pluscuamperfecto:"past",futuro:"fut"},h=document.documentElement;
+window.vkR=function(){var w=h.clientWidth,H=innerHeight,m=matchMedia("(max-width:1099px)").matches,b=m&&w>=600&&H<500,l=m&&(b||w<600&&H<620);
+h.classList.toggle("nizko",l);h.classList.toggle("bok",b);[["--W",w+"px"],["--cw",(m?Math.min(w,672):Math.min(1200,w-80))+"px"],["--s",Math.min(1,w/1440)],["--q",Math.min(1.35,w/1440)]].forEach(function(x){h.style.setProperty(x[0],x[1])})};
+h.classList.add("js");vkR();h.dataset.t=K[location.hash.slice(1)]||K[new URLSearchParams(location.search).get("t")]||"pres"})()</script>
+"""
+# right under the table (desktop): the size of the forms and the columns are measured here, so the first frame is already right
+FIT_JS = """<script>window.vkF=function(){var h=document.documentElement,t=document.querySelector(".t1"),$=function(q){return document.querySelector(q)};if(!t)return;
+if(matchMedia("(max-width:1099px)").matches){$(".go1").style.width=$("#svet1").style.width=$(".h1 .l").style.width=$("h1").style.fontSize="";return}
+var W=h.clientWidth,CW=Math.min(1200,W-80),S=Math.min(1,W/1440),g=document.createElement("canvas").getContext("2d"),T=[].slice.call(t.querySelectorAll("thead th[data-t]")),FS=26.5,cw,x,n=0;
+g.font="100px "+getComputedStyle(h).getPropertyValue("--serif");
+var len=T.map(function(th){return Math.max.apply(0,[].map.call(t.querySelectorAll("tbody td[data-t="+th.dataset.t+"]"),function(c){return g.measureText(c.textContent).width*(c.querySelector("b")?1.035:1)}))/100}),
+sum=function(a){return a.reduce(function(p,q){return p+q},0)};
+do{FS-=.5;cw=len.map(function(l){return Math.max(126,l*FS+28)})}while(sum(cw)>CW-120&&FS>16.5);
+x=Math.max(0,Math.min(52,(CW-120-sum(cw))/T.length));cw=[120].concat(cw.map(function(c){return c+x}));
+var TW=Math.round(sum(cw)),FW=Math.round(1060*S+Math.max(0,(W-1440)/2)),kr=W-FW+(-167*.84*800/370+705)*S-48*800/370*.77*S,TT=Math.floor(kr-24-(W-CW)/2),
+v=document.querySelector("h1"),zw=g.measureText(v.textContent).width/100-.012*v.textContent.length;
+[].forEach.call(t.querySelectorAll("col"),function(c,i){c.style.width=cw[i]+"px"});t.style.setProperty("--fs",FS+"px");t.style.width=TW+"px";
+document.querySelector(".go1").style.width=Math.max(620,TW)+"px";document.querySelector("#svet1").style.width=FW+"px";
+document.querySelector(".h1 .l").style.width=TT+"px";v.style.fontSize=Math.min(70,Math.floor(TT/zw))+"px";t.style.setProperty("--th",t.offsetHeight+"px")};vkF()</script>
+"""
+
+
+def page_head(title, desc, url, crumbs, node, scripts=""):
+    """The <head> every page of the section shares: titles, canonical, social tags, the stylesheet, JSON-LD."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": k + 1, "name": n, "item": u} for k, (n, u) in enumerate(trail)]}
     if node:  # what the page is, for search and AI answers; LASTMOD is filled in by main() from the page's hash
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"},
               {"url": url, "inLanguage": "en", "isAccessibleForFree": True, "dateModified": LASTMOD, "publisher": PUBLISHER, **node}]}
-    kick = "".join(f'<a href="{u.removeprefix(SITE)}">{e(n.lower())}</a>' for n, u in crumbs[:-1])
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>{e(title)} · Verbisto</title>
 <meta name="description" content="{e(desc)}">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/verbisto/quiz/quiz.css?v=8">
+<link rel="stylesheet" href="{asset('/verbisto/conjugation/verbs.css')}">
 <link rel="preload" href="/verbisto/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="itoroapps">
@@ -174,32 +190,36 @@ def shell(title, desc, url, crumbs, h1, dek, main, script="", before_main="", no
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
 <script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-{script}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{HEAD_JS}{scripts}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body>
-<header class="bar">
-  <a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>
-  <nav><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="18" height="18"><span>léxito</span></a><a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="18" height="18"><span>verbisto</span></a><a href="/blog/">blog</a><a href="/verbisto/conjugation/" aria-current="true">verbs</a></nav>
-</header>
-<header class="head">
-  <nav class="kicker" aria-label="Breadcrumb">{kick}<span>Spain Spanish</span></nav>
-  <h1>{h1}</h1>
-  <p class="dek">{dek}</p>
-</header>
-{before_main}<main class="body">
-{main}</main>
-<footer><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span><span>No cookies, no analytics on this site.</span></footer>
-</body>
-</html>
 """
 
 
-def app_box(vid, v, tl, where):
-    free = " and ".join(tid.capitalize() for tid, _, f in tl if f)
-    return (f'<aside class="inapp" id="app" aria-label="Verbisto"><div class="phone raw"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)">'
-            f'<img src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy"></picture></div>'
-            f'<div><h3>{e(v["inf"].capitalize())} and the other common verbs in Verbisto.</h3><p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. {free} are free forever.</p>'
-            f'<a class="get" href="https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct={where}-{vid}&amp;mt=8"><img src="/verbisto/img/ikonka-120.png" alt="" width="28" height="28">Get Verbisto on the App Store</a></div></aside>\n')
+LUPA = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.9"/><path d="M13 13l4.6 4.6"/></svg>'
+
+
+def bar(search="/verbisto/conjugation/"):
+    """Site name, the search field (a plain GET form until the script takes it over) and the menu."""
+    return (f'<header class="bar"><div class="w"><a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>'
+            f'<form class="poisk" role="search" action="{search}" method="get" autocomplete="off" data-s="{asset("/verbisto/conjugation/search.json")}" data-base="{search}">'
+            f'<div class="str">{LUPA}<input type="search" name="q" aria-label="Find a verb or any of its forms" placeholder="Verb or form: ir, tuve, to go" '
+            f'autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div></form>'
+            '<nav aria-label="Site"><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="20" height="20"><span>léxito</span></a>'
+            '<a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="20" height="20"><span>verbisto</span></a><u></u>'
+            '<a href="/blog/">blog</a><a href="/verbisto/conjugation/" aria-current="page">verbs</a></nav></div></header>\n')
+
+
+def store(vid, where):
+    return f"https://apps.apple.com/app/apple-store/id6836263523?pt=129550662&amp;ct={where}-{quote(vid)}&amp;mt=8"
+
+
+def app_box(vid, v, where):
+    return (f'<section class="app w" id="app" aria-label="Verbisto"><div><h2>{e(v["inf"].capitalize())} and the other common verbs in Verbisto</h2>'
+            '<p>Our iPhone app for Spain Spanish brings back the forms you get wrong until they stick. Present and Preterite are free forever.</p>'
+            f'<a href="{store(vid, where)}"><img class="st" src="/verbisto/badges/app-store-en-us.svg" alt="Download on the App Store" width="120" height="40"></a></div>'
+            '<div class="ph"><picture><source srcset="/verbisto/img/razbor-en-dark.webp" media="(prefers-color-scheme: dark)">'
+            '<img class="sc" src="/verbisto/img/razbor-en-light.webp" alt="Verbisto marking the wrong part of a verb form" loading="lazy" width="1206" height="2622"></picture>'
+            '<img class="fr" src="/verbisto/img/ramka-iphone17-mist-blue.webp" alt="" loading="lazy" width="675" height="1380"></div></section>\n')
 
 
 def reads(vid, v):
@@ -210,29 +230,33 @@ def reads(vid, v):
         + (["spanish-future-tense-irregular-verbs"] if odd("futuro") else []) \
         + (["preterite-or-present-perfect-spain"] if "indefinido" in v["t"] and "perfecto" in v["t"] else []) \
         + ["vosotros-conjugation"]
-    cards = []
+    links = []
     for slug in want:
         f = ROOT / "docs/blog" / slug / "index.html"
         if not f.exists():
             continue
-        t = f.read_text(encoding="utf-8")
-        title = re.search(r"<title>(.*?) · itoroapps</title>", t).group(1)
-        desc = re.search(r'<meta name="description" content="([^"]*)"', t).group(1)
-        cards.append(f'<a class="ref-card" href="/blog/{slug}/"><span><b>{title}</b>{desc}</span><i aria-hidden="true">→</i></a>')
-    return f'<nav class="reads" aria-label="From the blog"><p>From the blog</p>{"".join(cards[:3])}</nav>\n' if cards else ""
+        title = re.search(r"<title>(.*?) · itoroapps</title>", f.read_text(encoding="utf-8")).group(1)
+        links.append(f'<a href="/blog/{slug}/">{title}</a>')
+    return f'<nav class="more w" aria-label="From the blog"><h2>From the blog</h2>{"".join(links[:3])}</nav>\n' if links else ""
 
 
-def sources(inf):
-    return (f'<section class="notes"><h2>Sources</h2>\n<ol><li>The forms and rules on this page come from Verbisto\'s verb list, the same data the app uses. '
-            f'Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{e(inf)}">dle.rae.es/{e(inf)}</a></li></ol>\n'
-            f'<p class="checked">Made by the <a href="/about/">itoroapps team</a> · Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>\n')
+def sources(vid, v, crumb, link=False):
+    inf = v["inf"]
+    names = [n.lower() for t, n, _ in TENSES if t in v["added"]]
+    and_ = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    gap = (f' The {and_(names)} of <span lang="es">{e(inf)}</span> {"is" if len(names) == 1 else "are"} not in the app yet; '
+           f'we formed {"it" if len(names) == 1 else "them"} by the same rules.') if names else ""
+    return (f'<footer class="w"><nav class="trail" aria-label="Breadcrumb">{crumb}</nav>'
+            f'<section class="notes"><h2>Sources</h2>\n<p>The forms and rules on this page come from Verbisto\'s verb list, the same data the app uses.{gap} '
+            f'Check them against the Real Academia Española conjugation table: <a href="https://dle.rae.es/{quote(inf)}">dle.rae.es/{e(inf)}</a></p>\n'
+            f'<p>Made by the <a href="/about/">itoroapps team</a> · Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>\n'
+            + site_foot(link) + "</footer>\n")
 
 
-SHORT = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ellas / ustedes"]
-# phones show one tense of the big table at a time; the chips above it switch
-PICK = """<script>document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".conj-pick button");if(!b)return;
-var c=b.closest(".conj");c.dataset.show=b.dataset.c;c.querySelectorAll(".conj-pick button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});b.scrollIntoView({inline:"nearest",block:"nearest",behavior:"smooth"})});</script>
-"""
+def site_foot(link=False):
+    return ('<p class="site"><span>' + ('<a href="/" translate="no">itoro·apps</a> — ' if link else "itoro·apps — ")
+            + 'independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a>'
+            + (' · <a href="/verbisto/conjugation/">verbs</a>' if link else "") + '</span> <span>No cookies, no analytics on this site.</span></p>')
 
 
 def in_short(inf, v, tl):
@@ -257,107 +281,207 @@ def in_short(inf, v, tl):
             + (f"; regular in the {and_(ok)}." if ok else "."))
 
 
+# --- the line about the verb itself and the rule's heading (what the page says, not where the app files it)
+LC = ["yo", "tú", "él", "nosotros", "vosotros", "ellos"]
+CH = ["", "one", "two", "three", "four", "five"]
+sp = lambda x: f'<span lang="es">{x}</span>'
+ZAG = {"Regular: -ar, -er, -ir.": 1, "More regular verbs.": 1, "More irregulars.": "Irregular participle.",
+       "Common irregulars.": "Irregular participle.", "Most common irregulars.": "Six verbs without a rule.",
+       "-ar verbs.": "Regular -ar.", "-er / -ir verbs.": "Regular -er / -ir."}
+IM = [(r"\b(?:P\. )?indefinido\b", "preterite"), (r"\bimperfecto\b", "imperfect"), (r"\bperfecto\b", "present perfect"), (r"\bfuturo\b", "future")]
+
+
+def svoe(inf, tid, F, reg):
+    """The line under the forms: what the verb does in this tense, said with its own forms."""
+    s0, l = inf[:-2], lambda a: ", ".join(sp(x) for x in a)
+    if tid in HABER:
+        p, k = F[0].split(" ")[1], "ado" if inf.endswith("ar") else "ido"
+        return f'{sp(s0 + "-")} + {sp(k)} → {sp(p)}' if p == s0 + k else f"{sp(inf)} → {sp(p)}, the same for every person"
+    if tid == "futuro":
+        s = F[0][:-1]
+        if all(f.startswith(s) for f in F):
+            return f"{sp(inf)} + {l([f[len(s):] for f in F])}" if s == inf else f'{sp(inf)} → {sp(s + "-")}: {l(F[:3])}'
+    b = [f != r for f, r in zip(F, reg)]
+    n = sum(b)
+    if not n and all(f.startswith(s0) for f in F):
+        return f'{sp(s0 + "-")} + {l([f[len(s0):] for f in F])}'
+    if n == 6:
+        s = re.sub(r"iste$", "", F[1]) if tid == "indefinido" else re.sub(r"ía$", "", F[0]) if tid == "imperfecto" else ""
+        ne = [i for i, f in enumerate(F) if not f.startswith(s)]
+        if s and s != F[1] and s != F[0] and (tid == "imperfecto" or F[0] == s + "e") and len(ne) < 2:
+            return f'{sp(inf)} → {sp(s + "-")}: {l(F[:2])}' + (f", but {LC[ne[0]]} {F[ne[0]]}" if ne else "")
+        return f"None of the six follows the regular pattern: {l(F[:3])}"
+    r = [f for f, x in zip(F, b) if not x]
+    return (", ".join(sp(LC[i] + " " + f) for i, f in enumerate(F) if b[i])
+            + f'. The other {CH[len(r)]} {"are" if len(r) > 1 else "is"} regular' + (": " + l(r) if len(r) < 3 else "") + ".")
+
+
+def pravilo(inf, tid, group, rule, F, reg):
+    ar = inf.endswith("ar")
+    h = group + "."
+    z = ZAG.get(h)
+    h = f'Regular -{"ar" if ar else inf[-2:].replace("í", "i")}.' if z == 1 else z or h
+    if ar and tid == "presente":
+        rule = re.sub(r"The -er and -ir sets differ[^.]*\. ", "", rule, count=1)
+    x = f"<b>{et(h)}</b> {et(rule)}"
+    for a, b in IM:
+        x = re.sub(a, b, x)
+    x = re.sub(r"-([^\W\d_]+)", lambda m: f'<span class="nw">-{m[1]}</span>', x)  # -ar, -er: never broken from the dash
+    return f'<p class="svoe">{svoe(inf, tid, F, reg)}</p>\n<p class="rule">{x}</p>'
+
+
+def tagof(f, reg):
+    bad = [p for p in range(6) if f[p] != reg[p]]
+    return "regular" if not bad else "all six irregular" if len(bad) == 6 else f"{len(bad)} of 6 irregular"
+
+
+def intro(v, short):
+    """«To have. Irregular in the present (yo tengo, tú tienes), …»"""
+    s = short.split(" is ", 1)[1]
+    s = re.sub(r"\(([^)]*)\)", lambda m: f'(<span lang="es">{m[1]}</span>)', et(s[0].upper() + s[1:]))
+    return f'<b class="d">{et(v["en"].capitalize())}.</b><span class="en">{et(v["en"])}</span> <span class="sum">{s}</span>'
+
+
 def conj_page(vid, v, made):
-    """The reference page: the whole verb in one table, then what is odd, then one block per tense."""
+    """The reference page: every form in one table (from 1100) or one tense at a time (below), the rule under each tense."""
     inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
-    quiz = f"/verbisto/quiz/{vid}/"
-    head = "".join(f'<th scope="col" class="tc-{tid}" data-c="{tid}">{sign(tid)}<span>{ES[tid]}</span></th>' for tid, _, _ in tl)
-    rows = "".join(f'<tr><th scope="row">{who}</th>' + "".join(
-        f'<td class="tc-{tid}" data-c="{tid}" lang="es">{mark(v["t"][tid]["forms"][p], regular(inf, tid)[p])}</td>' for tid, _, _ in tl) + "</tr>"
-        for p, who in enumerate(SHORT))
-    pick = "".join(f'<button type="button" class="tc-{tid}" data-c="{tid}" aria-pressed="{str(k == 0).lower()}">{sign(tid)}{ES[tid]}</button>'
-                   for k, (tid, _, _) in enumerate(tl))
-    table = (f'<section class="conj" data-show="{tl[0][0]}" aria-label="All forms of {e(inf)}">'
-             f'<div class="conj-pick" role="group" aria-label="Tense">{pick}</div>'
-             f'<p class="conj-note">Marked: the part that breaks the regular -{inf.removesuffix("se")[-2:]} pattern.</p>'
-             f'<div class="conj-scroll"><table><thead><tr><td></td>{head}</tr></thead><tbody>{rows}</tbody></table></div></section>\n'
-             f'<a class="conj-cta" href="{quiz}"><span><b>Practise <span lang="es">{e(inf)}</span></b>12 questions. You type each form; a mistake shows which part is off.</span><i aria-hidden="true">→</i></a>\n')
-    blocks, odd, chips = [], [], []
-    for tid, n, free in tl:
-        t = v["t"][tid]
-        reg = regular(inf, tid)
-        bad = [p for p, f in enumerate(t["forms"]) if f != reg[p]]
-        rows = "".join(f'<tr{" class=odd" if p in bad else ""}><th scope="row">{p_}</th><td lang="es">{mark(f, reg[p])}</td></tr>'
-                       for p, (p_, f) in enumerate(zip(PERSONS, t["forms"])))
-        mates = [m for m in t["mates"] if m != vid and m in made][:8]
-        like = "".join(f'<a href="/verbisto/conjugation/{m}/" lang="es">{m}</a>' for m in mates if m in made)
-        tag = "regular" if not bad else "all six irregular" if len(bad) == 6 else f"{len(bad)} of 6 irregular"
-        chips.append(f'<a href="#{tid}" class="tc-{tid}{" odd" if bad else ""}">{sign(tid)}<span>{ES[tid]}<small>{tag}</small></span></a>')
-        if bad:
-            if tid in HABER and len(bad) == 6:  # one participle carries the whole tense: show it once
-                got = t["forms"][0].split(" ", 1)[1]
-                shown = f'{HABER[tid][0]}, {HABER[tid][1]}… + {mark(got, reg[0].split(" ", 1)[1])}'
-            else:
-                shown = " · ".join(mark(t["forms"][p], reg[p]) for p in bad[:3]) + (" …" if len(bad) > 3 else "")
-            odd.append(f'<li><a href="#{tid}" class="tc-{tid}"><span>{sign(tid)}{ES[tid]}</span><b lang="es">{shown}</b></a></li>')
-        blocks.append(
-            f'<section class="tense tc-{tid}{" is-odd" if bad else ""}" id="{tid}">\n'
-            f'<div class="t-text"><h2>{n} <small lang="es">{ES[tid]}</small></h2>\n'
-            f'{sign(tid, True)}<p class="t-tag">{tag}</p>\n'
-            f'<p class="rule"><b>{e(t["group"])}.</b> {e(t["rule"])}</p>\n'
-            + (f'<div class="t-same"><p>Built the same way: <b>{e(t["group"])}</b></p><div>{like}</div></div>\n' if like else "")
-            + f'</div>\n<table class="t-forms"><tbody>{rows}</tbody></table>\n'
-            f'<a class="t-try" href="{quiz}?t={tid}">Practise the {n.lower()}</a>\n</section>\n')
-    head = (f'<section class="odd-card" aria-labelledby="odd-h"><h2 id="odd-h">What is irregular in <span lang="es">{e(inf)}</span></h2>'
-            + (f'<p>Marked: the part that breaks the regular -{inf.removesuffix("se")[-2:]} pattern.</p><ul>{"".join(odd)}</ul>' if odd else
-               f'<p><span lang="es">{e(inf)}</span> is regular in every tense here: learn the endings once and they work.</p>')
-            + "</section>\n"
-            + f'<nav class="t-nav" aria-label="Tenses">{"".join(chips)}</nav>\n')
-    url = f"{SITE}/verbisto/conjugation/{vid}/"
-    names = ", ".join(n.lower() for _, n, _ in tl)
+    quiz, here = f"/verbisto/quiz/{quote(vid)}/", f"/verbisto/conjugation/{quote(vid)}/"
+    regs = {tid: regular(inf, tid) for tid, _, _ in tl}
+    cell = lambda tid, p: bold(v["t"][tid]["forms"][p], regs[tid][p])
+    odd_any = any(v["t"][tid]["forms"][p] != regs[tid][p] for tid, _, _ in tl for p in range(6))
+    short = in_short(inf, v, tl)
+    cls = inf.removesuffix("se")[-2:].replace("ír", "ir")
+    # the table
+    th = "".join(f'<th scope="col" data-t="{KEY[tid]}"><button type="button"><span>{n}</span><small lang="es">{ES[tid]}</small></button></th>' for tid, n, _ in tl)
+    rows = "".join(f'<tr{" class=g" if p == 3 else ""}><th scope="row">{PR[p]}</th>'
+                   + "".join(f'<td data-t="{KEY[tid]}" lang="es">{cell(tid, p)}</td>' for tid, _, _ in tl) + "</tr>" for p in range(6))
+    foot = "".join(f'<td data-t="{KEY[tid]}"><a href="#{tid}" aria-label="{n}: {tagof(v["t"][tid]["forms"], regs[tid])}. Read the rule">'
+                   f'{tagof(v["t"][tid]["forms"], regs[tid])}&nbsp;<i aria-hidden="true">↓</i></a></td>' for tid, n, _ in tl)
+    table = (f'<div class="tw w"><table class="t1"><colgroup>{"<col>" * (len(tl) + 1)}</colgroup><thead><tr><td></td>{th}</tr></thead>'
+             f'<tbody>{rows}</tbody><tfoot><tr><td></td>{foot}</tr></tfoot></table></div>\n')
+    captions = "".join(f'<p data-t="{KEY[tid]}"><b>{n}</b>{MEAN[tid]}</p>' for tid, n, _ in tl)
+    names = "".join(f'<a href="#{tid}" data-t="{KEY[tid]}"><span>{n}</span></a>' for tid, n, _ in tl)
+    # one section per tense
+    bands = []
+    for tid, n, _ in tl:
+        t, k, reg = v["t"][tid], KEY[tid], regs[tid]
+        six = "\n".join(f'<p class="lf"><small>{PR[p]}</small> <span class="es" lang="es">{cell(tid, p)}</span></p>' for p in range(6))
+        mates = [m for m in t["mates"] if m != vid and m in made][:6]
+        same = (f'<p class="same"><span>Built the same way:</span> ' + " ".join(
+            f'<a href="/verbisto/conjugation/{quote(m)}/?t={tid}" lang="es">{e(m)}</a>' for m in mates) + "</p>\n") if mates else ""
+        bands.append(
+            f'<section class="band {k}" id="{tid}" data-t="{k}" aria-labelledby="h-{tid}">\n<i class="cv" data-c="{k}" aria-hidden="true"></i>\n'
+            f'<div class="tx"><div class="verh"><h2 id="h-{tid}">{n}<em lang="es">{ES[tid]}</em></h2>\n<p class="mean">{MEAN[tid]}</p>\n'
+            f'<div class="six">{six}</div></div>\n<div class="nizh">\n{pravilo(inf, tid, t["group"], t["rule"], t["forms"], reg)}\n{same}'
+            f'<p class="pr"><a class="lnk" href="{quiz}?t={tid}">Practise the {n.lower()}</a><a class="lnk up" href="{here}?t={tid}">All forms ↑</a></p>\n</div></div>\n</section>\n')
+    pill = f'<a class="pill" href="{quiz}">Practise <span lang="es">{e(inf)}</span></a>'
+    getapp = f'<a class="lnk" href="{store(vid, "conj")}">Get the Verbisto app</a>'
+    go1 = (f'<div class="go1 w"><p>{"In colour: the part that breaks the regular -" + cls + " pattern." if odd_any else ""}</p><div>{getapp}{pill}</div></div>\n')
+    cta = f'<div class="cta">{pill}<p>{getapp}</p></div>\n'
+    h1 = (f'<div class="h1 w"><div class="l"><h1><span lang="es">{e(inf.capitalize())}</span><span class="chit"> conjugation</span></h1>\n'
+          f'<p class="dek">{intro(v, short)}</p></div>\n<a class="lupa" href="/verbisto/conjugation/" aria-label="Find a verb or form">{LUPA}</a>\n'
+          f'<div class="imena" aria-live="polite">{captions}</div></div>\n')
+    nxt = next_band(vid, v, tl, quiz)
+    url = f"{SITE}/verbisto/conjugation/{quote(vid)}/"
+    tnames = ", ".join(n.lower() for _, n, _ in tl)
     top = ", ".join(n.lower() for tid, n, _ in tl if tid in ("presente", "indefinido", "imperfecto"))
-    return shell(f"{inf.capitalize()} conjugation: {top}, vosotros included",
-                 f"All forms of {inf} ({v['en']}) in the {names}, the way Spain uses it. The irregular parts are marked.",
-                 url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
-                 f'<span class="verb" lang="es">{e(inf.capitalize())}</span> conjugation',
-                 f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. {e(in_short(inf, v, tl))} All {len(tl)} tenses the way Spain speaks, vosotros included.',
-                 head + "".join(blocks) + reads(vid, v) + app_box(vid, v, tl, "conj") + sources(inf), script=PICK, before_main=table,
-                 node={"@type": "LearningResource", "name": f"{inf.capitalize()} conjugation", "description": in_short(inf, v, tl),
+    crumb = f'<a href="/verbisto/">verbisto</a> / <a href="/verbisto/conjugation/">conjugation</a> / <span lang="es">{e(inf)}</span>'
+    body = ('<div class="pg">' + bar() + f'<main>\n{h1}<nav class="names" aria-label="Tenses">{names}</nav>\n<div class="svet" id="svet1" aria-hidden="true"></div>\n'
+            f'<p class="sr" id="skaz" role="status"></p>\n{table}{go1}{FIT_JS}<div class="stek">\n{"".join(bands)}{cta}</div>\n</main></div>\n'
+            f'{nxt}{app_box(vid, v, "conj")}{reads(vid, v)}{sources(vid, v, crumb)}'
+            f'<script src="{asset("/verbisto/conjugation/svet.js")}" defer></script>\n<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
+    return (page_head(f"{inf.capitalize()} conjugation: {top}, vosotros included",
+                      f"All forms of {inf} ({v['en']}) in the {tnames}, the way Spain uses it. The irregular parts are marked.",
+                      url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
+                      {"@type": "LearningResource", "name": f"{inf.capitalize()} conjugation", "description": short,
                        "learningResourceType": "conjugation table", "educationalUse": "reference",
-                       "teaches": f"All forms of the Spanish verb {inf} ({v['en']}) in the {names}, as used in Spain, vosotros included",
-                       "about": verb_term(vid, v)})
+                       "teaches": f"All forms of the Spanish verb {inf} ({v['en']}) in the {tnames}, as used in Spain, vosotros included",
+                       "about": verb_term(vid, v)}) + f'<body class="ref">\n{body}</body>\n</html>\n')
+
+
+def next_band(vid, v, tl, quiz):
+    """The dark band: the first question of the practice, without the table."""
+    kt = "indefinido" if "indefinido" in v["t"] else tl[0][0]
+    ph = PHRASE.get((vid, kt, 4))
+    task = "" if ph else f'<p class="zadn"><b lang="es">{e(v["inf"])}</b> {e(v["en"])} &nbsp;·&nbsp; {dict((t, n) for t, n, _ in tl)[kt].lower()}</p>'
+    big = f'Ayer <u></u> <br class="m">calor.' if ph else "vosotros <u></u>"
+    return (f'<section class="next" data-t="{KEY[kt]}"><i class="cv" data-c="konec" aria-hidden="true"></i><div class="tx">{task}'
+            f'<div class="big" lang="es">{big}</div>\n<p>Now without the table. 12 questions: you type each form,<br class="d"> and a mistake shows which part is off.</p>'
+            f'<a class="pill" href="{quiz}">Practise <span lang="es">{e(v["inf"])}</span></a></div></section>\n')
+
+
+def quiz_tense(inf, tid, name, t):
+    reg = regular(inf, tid)
+    c = inf.removesuffix("se")[-2:].replace("ír", "ir")
+    return {"id": tid, "k": KEY[tid], "name": name, "es": ES[tid], "forms": t["forms"],
+            "h": [bold(f, reg[p]) for p, f in enumerate(t["forms"])],
+            "reg": REG[tid][c].split() if tid in REG else None}
 
 
 def page(vid, v, made):
-    """The quiz page: the quiz alone; the reference is a page of its own."""
+    """The practice page: the first screen is the question; the rest of the page is below it."""
     inf, tl = v["inf"], [t for t in TENSES if t[0] in v["t"]]
-    url = f"{SITE}/verbisto/quiz/{vid}/"
+    url = f"{SITE}/verbisto/quiz/{quote(vid)}/"
     names = ", ".join(n.lower() for _, n, _ in tl)
-    data = {"verb": inf, "en": v["en"], "persons": PERSONS, "ref": f"/verbisto/conjugation/{vid}/",
-            "tenses": [quiz_tense(vid, tid, n, v["t"][tid]) for tid, n, _ in tl]}
-    quiz = (f'<div class="qwrap"><section class="quiz" id="quiz" aria-label="Quiz">\n'
-            f'<script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>\n'
-            f'<noscript><p>The quiz needs JavaScript. <a href="{data["ref"]}">All forms of {e(inf)}</a> are on their own page.</p></noscript>\n'
-            f'</section></div>\n')
-    ref = (f'<a class="ref-card" href="{data["ref"]}"><span><b>All forms of <span lang="es">{e(inf)}</span></b>'
-           f'Every tense in one table, the irregular parts marked, the rule for each tense.</span><i aria-hidden="true">→</i></a>\n')
-    return shell(f"{inf.capitalize()} conjugation quiz: type every form, vosotros included",
-                 f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. Type each form; a mistake shows which part went wrong.",
-                 url, [("Verb quizzes", f"{SITE}/verbisto/quiz/"), (inf, url)],
-                 f'<span class="verb" lang="es">{e(inf.capitalize())}</span> quiz',
-                 f'<span lang="es">{e(inf)}</span> — {e(v["en"])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.',
-                 ref + app_box(vid, v, tl, "quiz") + sources(inf),
-                 script='<script src="/verbisto/quiz/quiz.js?v=5" defer></script>\n', before_main=quiz,
-                 node={"@type": "Quiz", "name": f"{inf.capitalize()} conjugation quiz", "educationalUse": "practice",
+    ref = f"/verbisto/conjugation/{quote(vid)}/"
+    data = {"verb": inf, "en": v["en"], "ref": ref,
+            "tenses": [quiz_tense(inf, tid, n, v["t"][tid]) for tid, n, _ in tl],
+            "phrase": {f"{tid}:{p}": x for (w, tid, p), x in PHRASE.items() if w == vid}}
+    first = (f'<div class="prk" id="prk"><div class="svet" id="svet2" aria-hidden="true"></div><main class="w">'
+             f'<div class="pbar"><a id="back" href="{ref}">‹ All forms of <span lang="es">{e(inf)}</span></a><span id="n"></span></div>'
+             f'<div id="verh"></div>\n<form id="f" autocomplete="off"></form>\n'
+             f'<script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>\n'
+             f'<noscript><p class="nojs">The quiz needs JavaScript. <a href="{ref}">All forms of {e(inf)}</a> are on their own page.</p></noscript>\n'
+             f'</main></div>\n')
+    crumb = f'<a href="/verbisto/">verbisto</a> / <a href="/verbisto/quiz/">verb quizzes</a> / <span lang="es">{e(inf)}</span>'
+    rest = (f'<div class="rest"><div class="w"><h1><span lang="es">{e(inf.capitalize())}</span> quiz</h1>\n'
+            f'<p class="dek"><span lang="es">{e(inf)}</span> — {e(v["en"])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>\n'
+            f'<p class="all"><a class="lnk" href="{ref}">All forms of <span lang="es">{e(inf)}</span></a></p></div></div>\n')
+    body = (first + rest + app_box(vid, v, "quiz") + sources(vid, v, crumb, True)
+            + f'<script src="{asset("/verbisto/conjugation/svet.js")}" defer></script>\n<script src="{asset("/verbisto/quiz/praktika.js")}" defer></script>\n')
+    return (page_head(f"{inf.capitalize()} conjugation quiz: type every form, vosotros included",
+                      f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. Type each form; a mistake shows which part went wrong.",
+                      url, [("Verb quizzes", f"{SITE}/verbisto/quiz/"), (inf, url)],
+                      {"@type": "Quiz", "name": f"{inf.capitalize()} conjugation quiz", "educationalUse": "practice",
                        "description": f"Type every form of {inf} ({v['en']}) in the {names}; a mistake shows which part went wrong.",
-                       "about": verb_term(vid, v)})
+                       "about": verb_term(vid, v)}) + f'<body class="pk">\n{body}</body>\n</html>\n')
 
 
 def index(verbs, made, kind):
     quiz = kind == "quiz"
     base = "/verbisto/quiz/" if quiz else "/verbisto/conjugation/"
-    items = "".join(f'<li><a href="{base}{m}/"><b lang="es">{m}</b><span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
+    items = "".join(f'<li><a href="{base}{quote(m)}/"><b lang="es">{e(m)}</b> <span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
     title = "Spanish verb quizzes" if quiz else "Spanish verb conjugation"
     dek = (f"Pick one of {len(made)} common verbs and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark." if quiz else
            f"Every form of {len(made)} of the most used verbs, the way Spain speaks, vosotros included. The irregular parts are marked.")
-    return shell(f"{title}, vosotros included", dek, f"{SITE}{base}", [(title, f"{SITE}{base}")], title, dek, f'<ul class="verbs">{items}</ul>\n',
-                 node={"@type": "CollectionPage", "name": title, "description": dek, "mainEntity": {"@type": "ItemList", "numberOfItems": len(made),
+    url = f"{SITE}{base}"
+    crumb = f'<a href="/verbisto/">verbisto</a> / {"verb quizzes" if quiz else "conjugation"}'
+    body = (bar(base) + f'<main><div class="lh w"><h1>{title}</h1><a class="lupa" href="{base}" aria-label="Find a verb or form">{LUPA}</a>\n<p class="dek">{dek}</p></div>\n'
+            f'<ul class="vl w">{items}</ul></main>\n<footer class="w"><nav class="trail" aria-label="Breadcrumb">{crumb}</nav>{site_foot()}</footer>\n'
+            f'<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
+    return (page_head(f"{title}, vosotros included", dek, url, [(title, url)],
+                      {"@type": "CollectionPage", "name": title, "description": dek, "mainEntity": {"@type": "ItemList", "numberOfItems": len(made),
                        "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": m, "url": f"{SITE}{base}{quote(m)}/"} for k, m in enumerate(made)]}})
+            + f'<body class="lst">\n{body}</body>\n</html>\n')
+
+
+def search_json(verbs, made):
+    """[verb, meaning, {tense: forms}] for the search; [ ] hold the odd part, the compound tenses keep only the participle."""
+    rows = []
+    for m in made:
+        v, o = verbs[m], {}
+        for tid, _, _ in TENSES:
+            if tid in v["t"]:
+                f, reg = v["t"][tid]["forms"], regular(v["inf"], tid)
+                o[KEY[tid]] = bracket(f[0].split(" ", 1)[1], reg[0].split(" ", 1)[1]) if tid in HABER else " ".join(bracket(x, reg[p]) for p, x in enumerate(f))
+        rows.append([v["inf"], v["en"], o])
+    return json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
 
 
 def main(args):
+    only = args[1:] if args[:1] == ["--only"] else None
     verbs = load()
-    want = args or BATCH
+    want = only or args or BATCH
     bad = [w for w in want if w not in verbs]
     if bad:
         sys.exit(f"not in the app: {bad}")
@@ -366,7 +490,6 @@ def main(args):
     if thin:
         sys.exit(f"too few tenses in the app for a page: {thin}")
     made = sorted({p.name for p in OUT.iterdir() if (p / "index.html").exists()} | set(want)) if OUT.exists() else sorted(want)
-    REF = OUT.parent / "conjugation"
     dates = json.loads(DATES.read_text(encoding="utf-8")) if DATES.exists() else {}
     today = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     def write(path, html):  # lastmod moves only when the page itself changed, so the date stays honest
@@ -375,22 +498,36 @@ def main(args):
         if dates.get(key, {}).get("h") != h:
             dates[key] = {"h": h, "d": today}
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(html.replace(LASTMOD, dates[key]["d"]), encoding="utf-8")
-    for vid in made:  # every page again, so "same pattern" links reach new pages
+        text = html.replace(LASTMOD, dates[key]["d"])
+        if not path.exists() or path.read_text(encoding="utf-8") != text:  # a second run touches nothing
+            path.write_text(text, encoding="utf-8")
+    sj = REF / "search.json"
+    sj.parent.mkdir(parents=True, exist_ok=True)
+    new = search_json(verbs, made)
+    if not sj.exists() or sj.read_text(encoding="utf-8") != new:
+        sj.write_text(new, encoding="utf-8")
+    for vid in (only or made):  # every page again, so "same pattern" links reach new pages
         for d, build in ((OUT, page), (REF, conj_page)):
             write(d / vid / "index.html", build(vid, verbs[vid], set(made)))
+    if only:
+        print(f"only: {', '.join(only)}")
+        return
     write(OUT / "index.html", index(verbs, made, "quiz"))
     write(REF / "index.html", index(verbs, made, "conj"))
-    DATES.write_text(json.dumps(dates, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    text = json.dumps(dates, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
+    if not DATES.exists() or DATES.read_text(encoding="utf-8") != text:
+        DATES.write_text(text, encoding="utf-8")
     sm = OUT.parent / "sitemap.xml"  # quiz/conjugation lines rebuilt, the rest kept
     keep = [l for l in sm.read_text(encoding="utf-8").splitlines()
             if "/verbisto/quiz/" not in l and "/verbisto/conjugation/" not in l and l.strip() != "</urlset>"]
-    new = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc><lastmod>{dates[f'verbisto/{k}/{m}']['d']}</lastmod></url>"  # oír → o%C3%ADr: sitemaps want escaped URLs
-           for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
-    sm.write_text("\n".join(keep + new + ["</urlset>"]) + "\n", encoding="utf-8")
+    lines = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc><lastmod>{dates[f'verbisto/{k}/{m}']['d']}</lastmod></url>"  # oír → o%C3%ADr: sitemaps want escaped URLs
+             for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
+    text = "\n".join(keep + lines + ["</urlset>"]) + "\n"
+    if sm.read_text(encoding="utf-8") != text:
+        sm.write_text(text, encoding="utf-8")
     ll = OUT.parent / "llms.txt"  # the pages line and a "## Verbs" section with one quotable fact per verb follow the pages
-    lines, out, skip = ll.read_text(encoding="utf-8").split("\n"), [], False
-    for l in lines:
+    rows, out, skip = ll.read_text(encoding="utf-8").split("\n"), [], False
+    for l in rows:
         if l.startswith("## "):
             skip = l == "## Verbs"
             if l == "## Optional":
@@ -402,8 +539,11 @@ def main(args):
         out.append(f"- Each verb has two pages, {SITE}/verbisto/conjugation/<verb>/ (all forms, irregular parts marked, the rule for each tense) "
                    f"and {SITE}/verbisto/quiz/<verb>/ (a typing quiz). {len(made)} verbs, listed with what is irregular in each under Verbs below."
                    if l.startswith("- Each verb has two pages") else l)
-    ll.write_text("\n".join(out), encoding="utf-8")
-    print(f"{len(made)} quiz pages: {', '.join(made)}")
+    text = "\n".join(out)
+    if ll.read_text(encoding="utf-8") != text:
+        ll.write_text(text, encoding="utf-8")
+    print(f"{len(made)} verbs, {2 * len(made) + 2} pages; addition: {load.report['forms_checked']} forms checked, "
+          f"{len(load.report['in_both_kept_from_app'])} tenses in both (app kept)")
 
 
 if __name__ == "__main__":

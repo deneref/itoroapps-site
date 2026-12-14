@@ -1,0 +1,3261 @@
+{
+ "andar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he andado",
+     "has andado",
+     "ha andado",
+     "hemos andado",
+     "habéis andado",
+     "han andado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había andado",
+     "habías andado",
+     "había andado",
+     "habíamos andado",
+     "habíais andado",
+     "habían andado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Andar is irregular in the preterite (yo anduve, tú anduviste); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "buscar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he buscado",
+     "has buscado",
+     "ha buscado",
+     "hemos buscado",
+     "habéis buscado",
+     "han buscado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había buscado",
+     "habías buscado",
+     "había buscado",
+     "habíamos buscado",
+     "habíais buscado",
+     "habían buscado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Buscar is irregular in the preterite (yo busqué); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "conducir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he conducido",
+     "has conducido",
+     "ha conducido",
+     "hemos conducido",
+     "habéis conducido",
+     "han conducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había conducido",
+     "habías conducido",
+     "había conducido",
+     "habíamos conducido",
+     "habíais conducido",
+     "habían conducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Conducir is irregular in the present (yo conduzco) and the preterite (yo conduje, tú condujiste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "considerar": {
+  "t": {
+   "impf": {
+    "f": [
+     "consideraba",
+     "considerabas",
+     "consideraba",
+     "considerábamos",
+     "considerabais",
+     "consideraban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había considerado",
+     "habías considerado",
+     "había considerado",
+     "habíamos considerado",
+     "habíais considerado",
+     "habían considerado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "consideraré",
+     "considerarás",
+     "considerará",
+     "consideraremos",
+     "consideraréis",
+     "considerarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Considerar is a regular -ar verb: every form follows the pattern."
+ },
+ "construir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he construido",
+     "has construido",
+     "ha construido",
+     "hemos construido",
+     "habéis construido",
+     "han construido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había construido",
+     "habías construido",
+     "había construido",
+     "habíamos construido",
+     "habíais construido",
+     "habían construido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Construir is irregular in the present (yo construyo, tú construyes) and the preterite (él construyó, ellos construyeron); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "contar": {
+  "t": {
+   "impf": {
+    "f": [
+     "contaba",
+     "contabas",
+     "contaba",
+     "contábamos",
+     "contabais",
+     "contaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había contado",
+     "habías contado",
+     "había contado",
+     "habíamos contado",
+     "habíais contado",
+     "habían contado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "contaré",
+     "contarás",
+     "contará",
+     "contaremos",
+     "contaréis",
+     "contarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Contar is irregular in the present (yo cuento, tú cuentas); regular in the preterite, imperfect, present perfect, past perfect and future."
+ },
+ "contener": {
+  "t": {
+   "perf": {
+    "f": [
+     "he contenido",
+     "has contenido",
+     "ha contenido",
+     "hemos contenido",
+     "habéis contenido",
+     "han contenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había contenido",
+     "habías contenido",
+     "había contenido",
+     "habíamos contenido",
+     "habíais contenido",
+     "habían contenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Contener is irregular in the present (yo contengo, tú contienes), the preterite (yo contuve, tú contuviste) and the future (yo contendré, tú contendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "convenir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he convenido",
+     "has convenido",
+     "ha convenido",
+     "hemos convenido",
+     "habéis convenido",
+     "han convenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había convenido",
+     "habías convenido",
+     "había convenido",
+     "habíamos convenido",
+     "habíais convenido",
+     "habían convenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Convenir is irregular in the present (yo convengo, tú convienes), the preterite (yo convine, tú conviniste) and the future (yo convendré, tú convendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "crear": {
+  "t": {
+   "impf": {
+    "f": [
+     "creaba",
+     "creabas",
+     "creaba",
+     "creábamos",
+     "creabais",
+     "creaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había creado",
+     "habías creado",
+     "había creado",
+     "habíamos creado",
+     "habíais creado",
+     "habían creado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "crearé",
+     "crearás",
+     "creará",
+     "crearemos",
+     "crearéis",
+     "crearán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Crear is a regular -ar verb: every form follows the pattern."
+ },
+ "cubrir": {
+  "t": {
+   "pret": {
+    "f": [
+     "cubrí",
+     "cubriste",
+     "cubrió",
+     "cubrimos",
+     "cubristeis",
+     "cubrieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Cubrir is irregular in the past participle (cubierto); regular in the present, preterite, imperfect and future."
+ },
+ "dar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he dado",
+     "has dado",
+     "ha dado",
+     "hemos dado",
+     "habéis dado",
+     "han dado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había dado",
+     "habías dado",
+     "había dado",
+     "habíamos dado",
+     "habíais dado",
+     "habían dado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Dar is irregular in the present (yo doy, vosotros dais) and the preterite (yo di, tú diste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "deber": {
+  "t": {
+   "impf": {
+    "f": [
+     "debía",
+     "debías",
+     "debía",
+     "debíamos",
+     "debíais",
+     "debían"
+    ],
+    "tag": "regular",
+    "rule": "<b>-er / -ir verbs.</b> -er and -ir verbs share one set: -ía, -ías, -ía, -íamos, -íais, -ían. Every form carries the accent on í: without it the two vowels would merge into one syllable. The yo and he/she forms are the same: corría.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   },
+   "past": {
+    "f": [
+     "había debido",
+     "habías debido",
+     "había debido",
+     "habíamos debido",
+     "habíais debido",
+     "habían debido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "fut": {
+    "f": [
+     "deberé",
+     "deberás",
+     "deberá",
+     "deberemos",
+     "deberéis",
+     "deberán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Deber is a regular -er verb: every form follows the pattern."
+ },
+ "dejar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he dejado",
+     "has dejado",
+     "ha dejado",
+     "hemos dejado",
+     "habéis dejado",
+     "han dejado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había dejado",
+     "habías dejado",
+     "había dejado",
+     "habíamos dejado",
+     "habíais dejado",
+     "habían dejado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Dejar is a regular -ar verb: every form follows the pattern."
+ },
+ "describir": {
+  "t": {
+   "pret": {
+    "f": [
+     "describí",
+     "describiste",
+     "describió",
+     "describimos",
+     "describisteis",
+     "describieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Describir is irregular in the past participle (descrito); regular in the present, preterite, imperfect and future."
+ },
+ "descubrir": {
+  "t": {
+   "pret": {
+    "f": [
+     "descubrí",
+     "descubriste",
+     "descubrió",
+     "descubrimos",
+     "descubristeis",
+     "descubrieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Descubrir is irregular in the past participle (descubierto); regular in the present, preterite, imperfect and future."
+ },
+ "detener": {
+  "t": {
+   "perf": {
+    "f": [
+     "he detenido",
+     "has detenido",
+     "ha detenido",
+     "hemos detenido",
+     "habéis detenido",
+     "han detenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había detenido",
+     "habías detenido",
+     "había detenido",
+     "habíamos detenido",
+     "habíais detenido",
+     "habían detenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Detener is irregular in the present (yo detengo, tú detienes), the preterite (yo detuve, tú detuviste) and the future (yo detendré, tú detendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "devolver": {
+  "t": {
+   "pret": {
+    "f": [
+     "devolví",
+     "devolviste",
+     "devolvió",
+     "devolvimos",
+     "devolvisteis",
+     "devolvieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Devolver is irregular in the present (yo devuelvo, tú devuelves) and the past participle (devuelto); regular in the preterite, imperfect and future."
+ },
+ "encontrar": {
+  "t": {
+   "impf": {
+    "f": [
+     "encontraba",
+     "encontrabas",
+     "encontraba",
+     "encontrábamos",
+     "encontrabais",
+     "encontraban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había encontrado",
+     "habías encontrado",
+     "había encontrado",
+     "habíamos encontrado",
+     "habíais encontrado",
+     "habían encontrado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "encontraré",
+     "encontrarás",
+     "encontrará",
+     "encontraremos",
+     "encontraréis",
+     "encontrarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Encontrar is irregular in the present (yo encuentro, tú encuentras); regular in the preterite, imperfect, present perfect, past perfect and future."
+ },
+ "envolver": {
+  "t": {
+   "pret": {
+    "f": [
+     "envolví",
+     "envolviste",
+     "envolvió",
+     "envolvimos",
+     "envolvisteis",
+     "envolvieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Envolver is irregular in the present (yo envuelvo, tú envuelves) and the past participle (envuelto); regular in the preterite, imperfect and future."
+ },
+ "estar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he estado",
+     "has estado",
+     "ha estado",
+     "hemos estado",
+     "habéis estado",
+     "han estado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había estado",
+     "habías estado",
+     "había estado",
+     "habíamos estado",
+     "habíais estado",
+     "habían estado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Estar is irregular in the present (yo estoy, tú estás) and the preterite (yo estuve, tú estuviste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "existir": {
+  "t": {
+   "impf": {
+    "f": [
+     "existía",
+     "existías",
+     "existía",
+     "existíamos",
+     "existíais",
+     "existían"
+    ],
+    "tag": "regular",
+    "rule": "<b>-er / -ir verbs.</b> -er and -ir verbs share one set: -ía, -ías, -ía, -íamos, -íais, -ían. Every form carries the accent on í: without it the two vowels would merge into one syllable. The yo and he/she forms are the same: corría.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   },
+   "past": {
+    "f": [
+     "había existido",
+     "habías existido",
+     "había existido",
+     "habíamos existido",
+     "habíais existido",
+     "habían existido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "fut": {
+    "f": [
+     "existiré",
+     "existirás",
+     "existirá",
+     "existiremos",
+     "existiréis",
+     "existirán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Existir is a regular -ir verb: every form follows the pattern."
+ },
+ "explicar": {
+  "t": {
+   "impf": {
+    "f": [
+     "explicaba",
+     "explicabas",
+     "explicaba",
+     "explicábamos",
+     "explicabais",
+     "explicaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había explicado",
+     "habías explicado",
+     "había explicado",
+     "habíamos explicado",
+     "habíais explicado",
+     "habían explicado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "explicaré",
+     "explicarás",
+     "explicará",
+     "explicaremos",
+     "explicaréis",
+     "explicarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Explicar is irregular in the preterite (yo expliqué); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "intentar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he intentado",
+     "has intentado",
+     "ha intentado",
+     "hemos intentado",
+     "habéis intentado",
+     "han intentado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había intentado",
+     "habías intentado",
+     "había intentado",
+     "habíamos intentado",
+     "habíais intentado",
+     "habían intentado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Intentar is a regular -ar verb: every form follows the pattern."
+ },
+ "intervenir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he intervenido",
+     "has intervenido",
+     "ha intervenido",
+     "hemos intervenido",
+     "habéis intervenido",
+     "han intervenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había intervenido",
+     "habías intervenido",
+     "había intervenido",
+     "habíamos intervenido",
+     "habíais intervenido",
+     "habían intervenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Intervenir is irregular in the present (yo intervengo, tú intervienes), the preterite (yo intervine, tú interviniste) and the future (yo intervendré, tú intervendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "introducir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he introducido",
+     "has introducido",
+     "ha introducido",
+     "hemos introducido",
+     "habéis introducido",
+     "han introducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había introducido",
+     "habías introducido",
+     "había introducido",
+     "habíamos introducido",
+     "habíais introducido",
+     "habían introducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Introducir is irregular in the present (yo introduzco) and the preterite (yo introduje, tú introdujiste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "ir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he ido",
+     "has ido",
+     "ha ido",
+     "hemos ido",
+     "habéis ido",
+     "han ido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había ido",
+     "habías ido",
+     "había ido",
+     "habíamos ido",
+     "habíais ido",
+     "habían ido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Ir is irregular in the present (yo voy, tú vas), the preterite (yo fui, tú fuiste) and the imperfect (yo iba, tú ibas); regular in the present perfect, past perfect and future."
+ },
+ "jugar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he jugado",
+     "has jugado",
+     "ha jugado",
+     "hemos jugado",
+     "habéis jugado",
+     "han jugado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había jugado",
+     "habías jugado",
+     "había jugado",
+     "habíamos jugado",
+     "habíais jugado",
+     "habían jugado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Jugar is irregular in the present (yo juego, tú juegas) and the preterite (yo jugué); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "llegar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he llegado",
+     "has llegado",
+     "ha llegado",
+     "hemos llegado",
+     "habéis llegado",
+     "han llegado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había llegado",
+     "habías llegado",
+     "había llegado",
+     "habíamos llegado",
+     "habíais llegado",
+     "habían llegado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Llegar is irregular in the preterite (yo llegué); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "llevar": {
+  "t": {
+   "impf": {
+    "f": [
+     "llevaba",
+     "llevabas",
+     "llevaba",
+     "llevábamos",
+     "llevabais",
+     "llevaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había llevado",
+     "habías llevado",
+     "había llevado",
+     "habíamos llevado",
+     "habíais llevado",
+     "habían llevado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "llevaré",
+     "llevarás",
+     "llevará",
+     "llevaremos",
+     "llevaréis",
+     "llevarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Llevar is a regular -ar verb: every form follows the pattern."
+ },
+ "mantener": {
+  "t": {
+   "perf": {
+    "f": [
+     "he mantenido",
+     "has mantenido",
+     "ha mantenido",
+     "hemos mantenido",
+     "habéis mantenido",
+     "han mantenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había mantenido",
+     "habías mantenido",
+     "había mantenido",
+     "habíamos mantenido",
+     "habíais mantenido",
+     "habían mantenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Mantener is irregular in the present (yo mantengo, tú mantienes), the preterite (yo mantuve, tú mantuviste) and the future (yo mantendré, tú mantendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "obtener": {
+  "t": {
+   "perf": {
+    "f": [
+     "he obtenido",
+     "has obtenido",
+     "ha obtenido",
+     "hemos obtenido",
+     "habéis obtenido",
+     "han obtenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había obtenido",
+     "habías obtenido",
+     "había obtenido",
+     "habíamos obtenido",
+     "habíais obtenido",
+     "habían obtenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Obtener is irregular in the present (yo obtengo, tú obtienes), the preterite (yo obtuve, tú obtuviste) and the future (yo obtendré, tú obtendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "olvidar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he olvidado",
+     "has olvidado",
+     "ha olvidado",
+     "hemos olvidado",
+     "habéis olvidado",
+     "han olvidado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había olvidado",
+     "habías olvidado",
+     "había olvidado",
+     "habíamos olvidado",
+     "habíais olvidado",
+     "habían olvidado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Olvidar is a regular -ar verb: every form follows the pattern."
+ },
+ "pagar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he pagado",
+     "has pagado",
+     "ha pagado",
+     "hemos pagado",
+     "habéis pagado",
+     "han pagado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había pagado",
+     "habías pagado",
+     "había pagado",
+     "habíamos pagado",
+     "habíais pagado",
+     "habían pagado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Pagar is irregular in the preterite (yo pagué); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "parecer": {
+  "t": {
+   "impf": {
+    "f": [
+     "parecía",
+     "parecías",
+     "parecía",
+     "parecíamos",
+     "parecíais",
+     "parecían"
+    ],
+    "tag": "regular",
+    "rule": "<b>-er / -ir verbs.</b> -er and -ir verbs share one set: -ía, -ías, -ía, -íamos, -íais, -ían. Every form carries the accent on í: without it the two vowels would merge into one syllable. The yo and he/she forms are the same: corría.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   },
+   "past": {
+    "f": [
+     "había parecido",
+     "habías parecido",
+     "había parecido",
+     "habíamos parecido",
+     "habíais parecido",
+     "habían parecido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "fut": {
+    "f": [
+     "pareceré",
+     "parecerás",
+     "parecerá",
+     "pareceremos",
+     "pareceréis",
+     "parecerán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Parecer is irregular in the present (yo parezco); regular in the preterite, imperfect, present perfect, past perfect and future."
+ },
+ "pasar": {
+  "t": {
+   "pret": {
+    "f": [
+     "pasé",
+     "pasaste",
+     "pasó",
+     "pasamos",
+     "pasasteis",
+     "pasaron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The -ar indefinido endings are -é, -aste, -ó, -amos, -asteis, -aron. In the yo and he/she forms the accent marks the stressed ending: without it, cantó reads as canto, 'I sing'.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "usar",
+     "olvidar"
+    ]
+   }
+  },
+  "sum": "Pasar is a regular -ar verb: every form follows the pattern."
+ },
+ "pensar": {
+  "t": {
+   "impf": {
+    "f": [
+     "pensaba",
+     "pensabas",
+     "pensaba",
+     "pensábamos",
+     "pensabais",
+     "pensaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había pensado",
+     "habías pensado",
+     "había pensado",
+     "habíamos pensado",
+     "habíais pensado",
+     "habían pensado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "pensaré",
+     "pensarás",
+     "pensará",
+     "pensaremos",
+     "pensaréis",
+     "pensarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Pensar is irregular in the present (yo pienso, tú piensas); regular in the preterite, imperfect, present perfect, past perfect and future."
+ },
+ "permitir": {
+  "t": {
+   "impf": {
+    "f": [
+     "permitía",
+     "permitías",
+     "permitía",
+     "permitíamos",
+     "permitíais",
+     "permitían"
+    ],
+    "tag": "regular",
+    "rule": "<b>-er / -ir verbs.</b> -er and -ir verbs share one set: -ía, -ías, -ía, -íamos, -íais, -ían. Every form carries the accent on í: without it the two vowels would merge into one syllable. The yo and he/she forms are the same: corría.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   },
+   "past": {
+    "f": [
+     "había permitido",
+     "habías permitido",
+     "había permitido",
+     "habíamos permitido",
+     "habíais permitido",
+     "habían permitido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "fut": {
+    "f": [
+     "permitiré",
+     "permitirás",
+     "permitirá",
+     "permitiremos",
+     "permitiréis",
+     "permitirán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Permitir is a regular -ir verb: every form follows the pattern."
+ },
+ "poder": {
+  "t": {
+   "perf": {
+    "f": [
+     "he podido",
+     "has podido",
+     "ha podido",
+     "hemos podido",
+     "habéis podido",
+     "han podido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había podido",
+     "habías podido",
+     "había podido",
+     "habíamos podido",
+     "habíais podido",
+     "habían podido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Poder is irregular in the present (yo puedo, tú puedes), the preterite (yo pude, tú pudiste) and the future (yo podré, tú podrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "predecir": {
+  "t": {
+   "fut": {
+    "f": [
+     "predeciré",
+     "predecirás",
+     "predecirá",
+     "predeciremos",
+     "predeciréis",
+     "predecirán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Predecir is irregular in the present (yo predigo, tú predices), the preterite (yo predije, tú predijiste) and the past participle (predicho); regular in the imperfect and future."
+ },
+ "preferir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he preferido",
+     "has preferido",
+     "ha preferido",
+     "hemos preferido",
+     "habéis preferido",
+     "han preferido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había preferido",
+     "habías preferido",
+     "había preferido",
+     "habíamos preferido",
+     "habíais preferido",
+     "habían preferido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Preferir is irregular in the present (yo prefiero, tú prefieres) and the preterite (él prefirió, ellos prefirieron); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "presentar": {
+  "t": {
+   "impf": {
+    "f": [
+     "presentaba",
+     "presentabas",
+     "presentaba",
+     "presentábamos",
+     "presentabais",
+     "presentaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había presentado",
+     "habías presentado",
+     "había presentado",
+     "habíamos presentado",
+     "habíais presentado",
+     "habían presentado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "presentaré",
+     "presentarás",
+     "presentará",
+     "presentaremos",
+     "presentaréis",
+     "presentarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Presentar is a regular -ar verb: every form follows the pattern."
+ },
+ "prevenir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he prevenido",
+     "has prevenido",
+     "ha prevenido",
+     "hemos prevenido",
+     "habéis prevenido",
+     "han prevenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había prevenido",
+     "habías prevenido",
+     "había prevenido",
+     "habíamos prevenido",
+     "habíais prevenido",
+     "habían prevenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Prevenir is irregular in the present (yo prevengo, tú previenes), the preterite (yo previne, tú previniste) and the future (yo prevendré, tú prevendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "producir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he producido",
+     "has producido",
+     "ha producido",
+     "hemos producido",
+     "habéis producido",
+     "han producido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había producido",
+     "habías producido",
+     "había producido",
+     "habíamos producido",
+     "habíais producido",
+     "habían producido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Producir is irregular in the present (yo produzco) and the preterite (yo produje, tú produjiste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "querer": {
+  "t": {
+   "perf": {
+    "f": [
+     "he querido",
+     "has querido",
+     "ha querido",
+     "hemos querido",
+     "habéis querido",
+     "han querido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había querido",
+     "habías querido",
+     "había querido",
+     "habíamos querido",
+     "habíais querido",
+     "habían querido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Querer is irregular in the present (yo quiero, tú quieres), the preterite (yo quise, tú quisiste) and the future (yo querré, tú querrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "realizar": {
+  "t": {
+   "impf": {
+    "f": [
+     "realizaba",
+     "realizabas",
+     "realizaba",
+     "realizábamos",
+     "realizabais",
+     "realizaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había realizado",
+     "habías realizado",
+     "había realizado",
+     "habíamos realizado",
+     "habíais realizado",
+     "habían realizado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "realizaré",
+     "realizarás",
+     "realizará",
+     "realizaremos",
+     "realizaréis",
+     "realizarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Realizar is irregular in the preterite (yo realicé); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "recordar": {
+  "t": {
+   "impf": {
+    "f": [
+     "recordaba",
+     "recordabas",
+     "recordaba",
+     "recordábamos",
+     "recordabais",
+     "recordaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había recordado",
+     "habías recordado",
+     "había recordado",
+     "habíamos recordado",
+     "habíais recordado",
+     "habían recordado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "recordaré",
+     "recordarás",
+     "recordará",
+     "recordaremos",
+     "recordaréis",
+     "recordarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Recordar is irregular in the present (yo recuerdo, tú recuerdas); regular in the preterite, imperfect, present perfect, past perfect and future."
+ },
+ "reducir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he reducido",
+     "has reducido",
+     "ha reducido",
+     "hemos reducido",
+     "habéis reducido",
+     "han reducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había reducido",
+     "habías reducido",
+     "había reducido",
+     "habíamos reducido",
+     "habíais reducido",
+     "habían reducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Reducir is irregular in the present (yo reduzco) and the preterite (yo reduje, tú redujiste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "repetir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he repetido",
+     "has repetido",
+     "ha repetido",
+     "hemos repetido",
+     "habéis repetido",
+     "han repetido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había repetido",
+     "habías repetido",
+     "había repetido",
+     "habíamos repetido",
+     "habíais repetido",
+     "habían repetido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Repetir is irregular in the present (yo repito, tú repites) and the preterite (él repitió, ellos repitieron); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "resolver": {
+  "t": {
+   "pret": {
+    "f": [
+     "resolví",
+     "resolviste",
+     "resolvió",
+     "resolvimos",
+     "resolvisteis",
+     "resolvieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Resolver is irregular in the present (yo resuelvo, tú resuelves) and the past participle (resuelto); regular in the preterite, imperfect and future."
+ },
+ "reír": {
+  "t": {
+   "pret": {
+    "f": [
+     "reí",
+     "re<b>í</b>ste",
+     "r<b>io</b>",
+     "re<b>í</b>mos",
+     "re<b>í</b>steis",
+     "r<b>i</b>eron"
+    ],
+    "tag": "5 of 6 irregular",
+    "rule": "<b>Reír and sonreír.</b> The he/she and they forms lose the e of the stem: rio, rieron — sonrió, sonrieron. Rio is one syllable, so it carries no accent. In tú, nosotros and vosotros the i carries one: reíste, reímos, reísteis.",
+    "same": [
+     "sonreír"
+    ]
+   }
+  },
+  "sum": "Reír is irregular in the present (yo río, tú ríes), the preterite (tú reíste, él rio) and the past participle (reído); regular in the imperfect and future."
+ },
+ "romper": {
+  "t": {
+   "pret": {
+    "f": [
+     "rompí",
+     "rompiste",
+     "rompió",
+     "rompimos",
+     "rompisteis",
+     "rompieron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> -er and -ir verbs share one set of endings in the indefinido: -í, -iste, -ió, -imos, -isteis, -ieron. There is no separate -ir row to learn.",
+    "same": [
+     "comer",
+     "beber",
+     "aprender",
+     "vender",
+     "perder",
+     "volver",
+     "vivir",
+     "escribir"
+    ]
+   }
+  },
+  "sum": "Romper is irregular in the past participle (roto); regular in the present, preterite, imperfect and future."
+ },
+ "saber": {
+  "t": {
+   "perf": {
+    "f": [
+     "he sabido",
+     "has sabido",
+     "ha sabido",
+     "hemos sabido",
+     "habéis sabido",
+     "han sabido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había sabido",
+     "habías sabido",
+     "había sabido",
+     "habíamos sabido",
+     "habíais sabido",
+     "habían sabido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Saber is irregular in the present (yo sé), the preterite (yo supe, tú supiste) and the future (yo sabré, tú sabrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "sacar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he sacado",
+     "has sacado",
+     "ha sacado",
+     "hemos sacado",
+     "habéis sacado",
+     "han sacado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había sacado",
+     "habías sacado",
+     "había sacado",
+     "habíamos sacado",
+     "habíais sacado",
+     "habían sacado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Sacar is irregular in the preterite (yo saqué); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "seguir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he seguido",
+     "has seguido",
+     "ha seguido",
+     "hemos seguido",
+     "habéis seguido",
+     "han seguido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había seguido",
+     "habías seguido",
+     "había seguido",
+     "habíamos seguido",
+     "habíais seguido",
+     "habían seguido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Seguir is irregular in the present (yo sigo, tú sigues) and the preterite (él siguió, ellos siguieron); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "sentir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he sentido",
+     "has sentido",
+     "ha sentido",
+     "hemos sentido",
+     "habéis sentido",
+     "han sentido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había sentido",
+     "habías sentido",
+     "había sentido",
+     "habíamos sentido",
+     "habíais sentido",
+     "habían sentido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Sentir is irregular in the present (yo siento, tú sientes) and the preterite (él sintió, ellos sintieron); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "ser": {
+  "t": {
+   "perf": {
+    "f": [
+     "he sido",
+     "has sido",
+     "ha sido",
+     "hemos sido",
+     "habéis sido",
+     "han sido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había sido",
+     "habías sido",
+     "había sido",
+     "habíamos sido",
+     "habíais sido",
+     "habían sido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Ser is irregular in the present (yo soy, tú eres), the preterite (yo fui, tú fuiste) and the imperfect (yo era, tú eras); regular in the present perfect, past perfect and future."
+ },
+ "servir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he servido",
+     "has servido",
+     "ha servido",
+     "hemos servido",
+     "habéis servido",
+     "han servido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había servido",
+     "habías servido",
+     "había servido",
+     "habíamos servido",
+     "habíais servido",
+     "habían servido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Servir is irregular in the present (yo sirvo, tú sirves) and the preterite (él sirvió, ellos sirvieron); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "sonreír": {
+  "t": {
+   "pret": {
+    "f": [
+     "sonreí",
+     "sonre<b>í</b>ste",
+     "sonr<b>i</b>ó",
+     "sonre<b>í</b>mos",
+     "sonre<b>í</b>steis",
+     "sonr<b>i</b>eron"
+    ],
+    "tag": "5 of 6 irregular",
+    "rule": "<b>Reír and sonreír.</b> The he/she and they forms lose the e of the stem: rio, rieron — sonrió, sonrieron. Rio is one syllable, so it carries no accent. In tú, nosotros and vosotros the i carries one: reíste, reímos, reísteis.",
+    "same": [
+     "reír"
+    ]
+   }
+  },
+  "sum": "Sonreír is irregular in the present (yo sonrío, tú sonríes), the preterite (tú sonreíste, él sonrió) and the past participle (sonreído); regular in the imperfect and future."
+ },
+ "sostener": {
+  "t": {
+   "perf": {
+    "f": [
+     "he sostenido",
+     "has sostenido",
+     "ha sostenido",
+     "hemos sostenido",
+     "habéis sostenido",
+     "han sostenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había sostenido",
+     "habías sostenido",
+     "había sostenido",
+     "habíamos sostenido",
+     "habíais sostenido",
+     "habían sostenido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Sostener is irregular in the present (yo sostengo, tú sostienes), the preterite (yo sostuve, tú sostuviste) and the future (yo sostendré, tú sostendrás); regular in the imperfect, present perfect and past perfect."
+ },
+ "terminar": {
+  "t": {
+   "pret": {
+    "f": [
+     "terminé",
+     "terminaste",
+     "terminó",
+     "terminamos",
+     "terminasteis",
+     "terminaron"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The -ar indefinido endings are -é, -aste, -ó, -amos, -asteis, -aron. In the yo and he/she forms the accent marks the stressed ending: without it, cantó reads as canto, 'I sing'.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "usar",
+     "olvidar"
+    ]
+   }
+  },
+  "sum": "Terminar is a regular -ar verb: every form follows the pattern."
+ },
+ "tocar": {
+  "t": {
+   "perf": {
+    "f": [
+     "he tocado",
+     "has tocado",
+     "ha tocado",
+     "hemos tocado",
+     "habéis tocado",
+     "han tocado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> The perfecto is 'have done': haber (present) + participle. Regular -ar participles end in -ado. Only haber changes by person; the participle is fixed.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había tocado",
+     "habías tocado",
+     "había tocado",
+     "habíamos tocado",
+     "habíais tocado",
+     "habían tocado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   }
+  },
+  "sum": "Tocar is irregular in the preterite (yo toqué); regular in the present, imperfect, present perfect, past perfect and future."
+ },
+ "tomar": {
+  "t": {
+   "impf": {
+    "f": [
+     "tomaba",
+     "tomabas",
+     "tomaba",
+     "tomábamos",
+     "tomabais",
+     "tomaban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había tomado",
+     "habías tomado",
+     "había tomado",
+     "habíamos tomado",
+     "habíais tomado",
+     "habían tomado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "tomaré",
+     "tomarás",
+     "tomará",
+     "tomaremos",
+     "tomaréis",
+     "tomarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Tomar is a regular -ar verb: every form follows the pattern."
+ },
+ "traducir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he traducido",
+     "has traducido",
+     "ha traducido",
+     "hemos traducido",
+     "habéis traducido",
+     "han traducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había traducido",
+     "habías traducido",
+     "había traducido",
+     "habíamos traducido",
+     "habíais traducido",
+     "habían traducido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Traducir is irregular in the present (yo traduzco) and the preterite (yo traduje, tú tradujiste); regular in the imperfect, present perfect, past perfect and future."
+ },
+ "tratar": {
+  "t": {
+   "impf": {
+    "f": [
+     "trataba",
+     "tratabas",
+     "trataba",
+     "tratábamos",
+     "tratabais",
+     "trataban"
+    ],
+    "tag": "regular",
+    "rule": "<b>-ar verbs.</b> -ar verbs take -aba, -abas, -aba, -ábamos, -abais, -aban. The yo and he/she forms are the same. Only nosotros carries an accent: the stress there falls third from the end, as in cantábamos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   },
+   "past": {
+    "f": [
+     "había tratado",
+     "habías tratado",
+     "había tratado",
+     "habíamos tratado",
+     "habíais tratado",
+     "habían tratado"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -ar.</b> Haber goes in the imperfecto: había, habías, había, habíamos, habíais, habían. Regular -ar participles end in -ado and stay the same for every person.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "usar",
+     "terminar",
+     "empezar"
+    ]
+   },
+   "fut": {
+    "f": [
+     "trataré",
+     "tratarás",
+     "tratará",
+     "trataremos",
+     "trataréis",
+     "tratarán"
+    ],
+    "tag": "regular",
+    "rule": "<b>Infinitive + ending.</b> The ending goes on the whole infinitive: -é, -ás, -á, -emos, -éis, -án — one set for -ar, -er and -ir. Every person but nosotros carries the accent on it: cantaré, cantaremos.",
+    "same": [
+     "hablar",
+     "trabajar",
+     "comprar",
+     "estudiar",
+     "esperar",
+     "dejar",
+     "cambiar",
+     "usar"
+    ]
+   }
+  },
+  "sum": "Tratar is a regular -ar verb: every form follows the pattern."
+ },
+ "venir": {
+  "t": {
+   "perf": {
+    "f": [
+     "he venido",
+     "has venido",
+     "ha venido",
+     "hemos venido",
+     "habéis venido",
+     "han venido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido. The participle never changes for gender, number or person.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   },
+   "past": {
+    "f": [
+     "había venido",
+     "habías venido",
+     "había venido",
+     "habíamos venido",
+     "habíais venido",
+     "habían venido"
+    ],
+    "tag": "regular",
+    "rule": "<b>Regular -er / -ir.</b> Regular -er/-ir participles end in -ido and stay the same for every person. Only haber changes: había, habías, había, habíamos, habíais, habían.",
+    "same": [
+     "comer",
+     "beber",
+     "vender",
+     "vivir",
+     "recibir",
+     "salir",
+     "conocer",
+     "tener"
+    ]
+   }
+  },
+  "sum": "Venir is irregular in the present (yo vengo, tú vienes), the preterite (yo vine, tú viniste) and the future (yo vendré, tú vendrás); regular in the imperfect, present perfect and past perfect."
+ }
+}
