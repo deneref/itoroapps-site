@@ -6,7 +6,6 @@ Forms and rules come from Verbisto's content (the app's JSON), the tenses the ap
 
   python3 -I tools/kvizy.py                 # every verb that has a page (+ the ones in BATCH)
   python3 -I tools/kvizy.py tener hacer     # these too, then everything again
-  python3 -I tools/kvizy.py --only tener    # write only the two pages of tener (a check while building)
 """
 import hashlib, html, json, re, sys
 from datetime import datetime
@@ -479,9 +478,8 @@ def search_json(verbs, made):
 
 
 def main(args):
-    only = args[1:] if args[:1] == ["--only"] else None
     verbs = load()
-    want = only or args or BATCH
+    want = args or BATCH
     bad = [w for w in want if w not in verbs]
     if bad:
         sys.exit(f"not in the app: {bad}")
@@ -506,12 +504,9 @@ def main(args):
     new = search_json(verbs, made)
     if not sj.exists() or sj.read_text(encoding="utf-8") != new:
         sj.write_text(new, encoding="utf-8")
-    for vid in (only or made):  # every page again, so "same pattern" links reach new pages
+    for vid in made:  # every page again, so "same pattern" links reach new pages
         for d, build in ((OUT, page), (REF, conj_page)):
             write(d / vid / "index.html", build(vid, verbs[vid], set(made)))
-    if only:
-        print(f"only: {', '.join(only)}")
-        return
     write(OUT / "index.html", index(verbs, made, "quiz"))
     write(REF / "index.html", index(verbs, made, "conj"))
     text = json.dumps(dates, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
