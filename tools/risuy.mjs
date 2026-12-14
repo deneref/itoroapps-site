@@ -40,7 +40,7 @@ const sled = (name, night) => { const p = pal("perf", night); save(name, -E, L +
 // On the page it has no upper edge either; on the dark band it reaches the edge, as on the app's card
 const vozduh = (name, t, night, sh, polosa) => { const c = pal(t, night)[night ? 2 : 3]; save(name, -5.5, 4.5, -1.8, 1.8, 40, 100, (x, y) => {
   let a = 0; for (const [d, o] of sh) a = Math.max(a, Math.sqrt(o) * Math.exp(-Math.pow(Math.hypot((x - d) * .7, y + .25) / 1.75, 2)) * (1 - ss(.2, 1.9, -((x - d) * LX + y * LY))));
-  return [c, a * (1 - ss(.1, 1.7, y)) * ss(-5.5, -4, x) * (polosa ? 1 : ss(-1.22, -.35, y)) * (night ? .26 : .85)]; }); };
+  return [c, a * (1 - ss(.1, 1.7, y)) * ss(-5.5, -4, x) * (1 - ss(2.8, 4.4, x)) * (polosa ? 1 : ss(-1.22, -.35, y)) * (night ? .26 : .85)]; }); };
 const AIR = {pres: [[0, 1], [-.75, .46], [.75, .46], [-1.5, .26], [1.5, .26]], pret: [[0, 1]], impf: [[0, .79], [-25 / 48, .64], [-50 / 48, .49], [-75 / 48, .34]], perf: [[0, 1]], past: [[0, 1], [88 / 48, .32]], fut: [[0, 1]]};
 const SOFT = {pres: [0, .02, .05], pret: [0], impf: [0, .03, .06, .09], past: [0, .14], fut: [0]};
 mkdirSync(OUT, {recursive: true});
