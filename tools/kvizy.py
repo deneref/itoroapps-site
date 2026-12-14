@@ -162,9 +162,10 @@ document.querySelector(".h1 .l").style.width=TT+"px";v.style.fontSize=Math.min(7
 """
 
 
-def page_head(title, desc, url, crumbs, node, scripts=""):
+def page_head(title, desc, url, crumbs, node, scripts="", banner=True):
     """The <head> every page of the section shares: titles, canonical, social tags, the stylesheet, JSON-LD."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
+    banner = '<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>\n' if banner else ""  # the practice pages have no banner: it takes 65 px from the exercise
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": k + 1, "name": n, "item": u} for k, (n, u) in enumerate(trail)]}
     if node:  # what the page is, for search and AI answers; LASTMOD is filled in by main() from the page's hash
@@ -188,8 +189,7 @@ def page_head(title, desc, url, crumbs, node, scripts=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
-<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>
-{HEAD_JS}{scripts}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{banner}{HEAD_JS}{scripts}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 """
 
@@ -443,7 +443,7 @@ def page(vid, v, made):
                       url, [("Verb quizzes", f"{SITE}/verbisto/quiz/"), (inf, url)],
                       {"@type": "Quiz", "name": f"{inf.capitalize()} conjugation quiz", "educationalUse": "practice",
                        "description": f"Type every form of {inf} ({v['en']}) in the {names}; a mistake shows which part went wrong.",
-                       "about": verb_term(vid, v)}) + f'<body class="pk">\n{body}</body>\n</html>\n')
+                       "about": verb_term(vid, v)}, banner=False) + f'<body class="pk">\n{body}</body>\n</html>\n')
 
 
 def index(verbs, made, kind):

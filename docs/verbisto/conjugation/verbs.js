@@ -147,8 +147,9 @@ function poisk(k) {
   });
   return {ryad, i};
 }
-/* The sheet below 1100: the magnifier is the head, the field its trail. The magnifier goes left, a cross stays in its place.
-   One target, one class (est): CSS transitions move it, so closing halfway turns it around where it is. */
+/* The sheet below 1100: one layer that comes up and goes out whole, nothing travels inside it. The circle of the magnifier and the circle
+   of the cross lie one on the other. In the tap itself only the class and the focus change; what makes Safari think (inert, the history)
+   waits for the end of the fade. */
 let LIST = null;
 function list() {
   const d = document.createElement("div"); d.className = "poisk list"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Find a verb or form");
@@ -162,23 +163,26 @@ function list() {
   const inert = x => [...B.children].forEach(c => { if (c !== d && c.tagName !== "SCRIPT") c.inert = x; });
   const api = {get on() { return on; },
     otkr(b) {
-      if (on) return; lupa = b; clearTimeout(tm); cargar(); waiting.push(o.ryad);
+      if (on) return; lupa = b; clearTimeout(tm); cargar(); if (!NAITI) waiting.push(o.ryad);
       d.style.setProperty("--y", Math.max(6, b.getBoundingClientRect().top) + "px"); d.classList.remove("uhod", "srazu"); if (!d.classList.contains("zh")) d.sbros();
-      on = true; d.classList.add("est"); i.focus({preventScroll: true}); inert(true); istoriya(); mera(); // the focus goes in the tap itself: otherwise iOS shows no keyboard
+      on = true; d.classList.add("est"); i.focus({preventScroll: true}); // the focus goes in the tap itself: otherwise iOS shows no keyboard
+      tm = setTimeout(() => { inert(true); istoriya(); mera(); }, 220);
     },
     zakr(srazu) {
-      if (!on) return; on = false; d.classList.toggle("srazu", !!srazu); d.classList.add("zh"); d.classList.remove("est"); i.blur(); inert(false); lupa && lupa.focus({preventScroll: true}); istoriya();
-      clearTimeout(tm); tm = setTimeout(() => { d.classList.remove("zh", "srazu"); kb = 0; d.style.removeProperty("--kb"); d.sbros(); const z = $(".zhmu", d); z && z.classList.remove("zhmu"); }, srazu ? 0 : 260);
+      if (!on) return; on = false; d.classList.toggle("srazu", !!srazu); d.classList.add("zh"); d.classList.remove("est"); i.blur();
+      const konec = () => { inert(false); lupa && lupa.focus({preventScroll: true}); istoriya(); d.classList.remove("zh", "srazu"); kb = 0; d.style.removeProperty("--kb"); d.sbros(); const z = $(".zhmu", d); z && z.classList.remove("zhmu"); };
+      clearTimeout(tm); if (srazu) konec(); else tm = setTimeout(konec, 200);
     },
     // a row is chosen: the words of the search fade, another page stands under the empty field, then it shows and the light moves
     vybor(a) {
-      if (!on) return; on = false; a.classList.add("zhmu"); i.blur(); d.classList.add("uhod");
+      if (!on) return; on = false; a.classList.add("zhmu"); clearTimeout(tm); i.blur();
       const u = new URL(a.href), same = REF && u.pathname === location.pathname;
+      // the page itself fades into the other one (view transition): fading the search before it gave a blink, Safari keeps the picture of the moment of the tap
       if (!same) { // another page: this entry of the history (the search) is replaced, so "back" leads to the verb we left, not into the open search
         store("vk", {...stored("vk"), go: Date.now()});
         if (history.state && history.state.find && !zhdu) location.replace(a.href); else location.assign(a.href); return;
       }
-      const t = KOF[u.searchParams.get("t")] || Ref.sel(); ph = true;
+      d.classList.add("uhod"); const t = KOF[u.searchParams.get("t")] || Ref.sel(); ph = true;
       Ref.vyb(t, {luz: 0, skaz: 1});
       tm = setTimeout(() => { ph = false; inert(false); d.classList.remove("est"); after = () => history.replaceState(history.state, "", location.pathname + "?t=" + ID[t]); if (!(history.state && history.state.find)) { after(); after = null; } else { zhdu = false; istoriya(); }
         Ref.svetTo(t, 160); tm = setTimeout(() => { d.classList.remove("uhod"); a.classList.remove("zhmu"); kb = 0; d.style.removeProperty("--kb"); d.sbros(); }, 260); }, 140);
@@ -195,9 +199,12 @@ function list() {
   // nothing moves under the search; pulling the list takes the keyboard away so more rows show
   for (const n of ["touchmove", "wheel"]) d.addEventListener(n, e => { if (!pan.contains(e.target)) e.preventDefault(); }, {passive: false});
   pan.addEventListener("touchmove", () => { if (document.activeElement === i) i.blur(); }, {passive: true});
-  addEventListener("pageshow", e => { if (e.persisted && on) api.zakr(true); });
+  addEventListener("pageshow", e => { if (e.persisted && d.classList.contains("est")) { on = true; api.zakr(true); } });
+  if (NAITI) o.ryad(); else waiting.push(o.ryad);
   return api;
 }
+// the sheet is made and filled when the finger comes down, so that the tap has nothing left to lay out
+$$(".lupa").forEach(a => a.addEventListener("pointerdown", () => { if (!LIST) { LIST = list(); cargar(); } }));
 $$(".lupa").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); (LIST ??= list()).otkr(a); }));
 if (BAR) { poisk(BAR); }
 

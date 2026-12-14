@@ -210,7 +210,7 @@ form.poisk .zakr{display:none}
 .fld{display:inline-grid;grid-template-columns:minmax(0,1fr);width:3.95em;vertical-align:baseline;align-items:baseline;border-bottom:3px solid var(--ink);min-width:3.95em;margin:0 .2em;position:relative}
 .fld.lev{margin-left:0;width:6.2em}
 .fld::after{content:"\200b";grid-area:1/1;width:0;pointer-events:none}
-.zerk{justify-self:start;pointer-events:none;min-height:1.12em}
+.zerk{justify-self:start;pointer-events:none;min-height:1.12em;position:relative}
 .zerk:empty::before{content:"\200b"}
 .zerk,.fld input{grid-area:1/1;font-size:var(--fz,1em);white-space:pre;min-width:0}
 .fld input{font-family:inherit;line-height:inherit;letter-spacing:inherit;width:100%;border:0;padding:0;margin:0;background:none;color:transparent;caret-color:var(--navy);outline:0;border-radius:0}
@@ -235,7 +235,6 @@ form.poisk .zakr{display:none}
 .keys button{width:58px;height:58px;border-radius:50%;background:var(--key);box-shadow:0 0 0 1px var(--edge);font:400 25px/1 var(--serif);padding:0 0 4px;text-align:center;transition:transform 140ms var(--out),background-color 140ms}
 .keys .go{width:170px;border-radius:99px;background:var(--navy);color:var(--onnavy);font:700 18px Manrope;padding:0;box-shadow:none}
 .kz{flex:none}
-.sh{text-align:right;margin-top:16px;font-size:15px}
 .konec h1{font-size:92px;line-height:1}
 .konec p{font-size:19px;margin:10px 0 18px}
 .konec .es{font-size:38px;line-height:1.25;margin:0 0 6px}
@@ -248,7 +247,6 @@ html:not(.js) #prk{min-height:0}
 .rest h1{font-size:70px;line-height:1}
 .rest .dek{max-width:620px}
 .rest .all{margin-top:14px}
-.prizrak{pointer-events:none}
 
 @media(min-width:1100px){.line .pre{display:inline}}
 
@@ -356,11 +354,10 @@ html:not(.js) #prk{min-height:0}
  .niz{flex:1;display:flex;flex-direction:column;align-items:stretch;margin-top:9px}
  .kz{display:contents}
  .keys{margin-top:auto;padding:10px 0;position:relative}
- .sh{position:absolute;right:0;top:-10px;margin:0;font-size:14px}
- .sh button{height:44px}
- .say,.niz .tr{margin:0}.say b,.niz .tr{padding-right:112px}
+ .sh{position:absolute;right:0}
+ .say,.niz .tr{margin:0}
  .bf .phr{display:none}
- .ts .pbar{height:44px}.ts .ask{font-size:14.5px;line-height:20px}.ts .line{font-size:54px}.ts .niz{margin-top:5px}.ts #out{min-height:62px}.ts .say{font-size:14.5px;line-height:1.36}.ts .say b{font-size:16.5px;line-height:22px;margin:0}.ts .keys{padding:6px 0}.ts .sh{top:-11px}
+ .ts .pbar{height:44px}.ts .ask{font-size:14.5px;line-height:20px}.ts .line{font-size:54px}.ts .niz{margin-top:5px}.ts #out{min-height:62px}.ts .say{font-size:14.5px;line-height:1.36}.ts .say b{font-size:16.5px;line-height:22px;margin:0}.ts .keys{padding:6px 0}
  .poisk .zag{padding:8px 14px}
  .zag .lnk{padding:12px 0}
 }
@@ -420,32 +417,29 @@ html:not(.js) #prk{min-height:0}
 .bok .ts .ask{position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .bok .ts .ask em,.bok .ts .prizrak .ask{display:none}
 .bok .ts .line{font-size:46px}.bok .ts #out{min-height:26px}.bok .ts .say{font-size:13px}.bok .ts .say b{font-size:15px;display:inline;margin-right:.5em;padding:0}
-.bok .ts .sh{top:auto;bottom:3px;right:222px}.bok .ts .keys{padding:3px 0}
+.bok .ts .keys{padding:3px 0}
 .konec .lnk{justify-content:center}
 @media(max-width:760px){.bok .six .lf{font-size:19px}.bok .six small{width:96px;font-size:12px}}
 @media(max-width:599px){.nizko .names a{height:44px}}
 
-/* ---- the search sheet below 1100: the magnifier goes left, the field follows, a cross stays in its place ---- */
+/* ---- the search sheet below 1100: one layer, it comes up and goes out whole ---- */
 @media(min-width:1100px){.list{display:none}}
 @media(max-width:1099px){
- .list{position:fixed;z-index:30;left:0;right:0;top:var(--y,56px);bottom:0;visibility:hidden;pointer-events:none;transition:visibility 0s 240ms;touch-action:none}
- .list.est{visibility:visible;pointer-events:auto;transition:none}
- .list .fon{position:absolute;inset:-6px 0 -80px;background:var(--bg);opacity:0;transition:opacity 160ms linear 60ms}
- .list.est .fon{opacity:1;transition:opacity 120ms linear}
+ /* the sheet with the field and the circle comes up first, the words on it a little later: two texts do not lie one on the other */
+ .list{position:fixed;z-index:30;left:0;right:0;top:var(--y,56px);bottom:0;opacity:0;visibility:hidden;pointer-events:none;touch-action:none;will-change:opacity;transition:opacity 160ms linear 40ms,visibility 0s 200ms}
+ .list.est{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 120ms linear,visibility 0s}
+ .list input,.list .str>svg,.list .zakr svg,.list .pan{opacity:0;will-change:opacity;transition:opacity 80ms linear}
+ .list.est input,.list.est .str>svg,.list.est .zakr svg,.list.est .pan{opacity:1;transition:opacity 160ms linear 80ms}
+ .list .fon{position:absolute;inset:-6px 0 -80px;background:var(--bg)}
  .list form.poisk{position:absolute;inset:0;display:flex;flex-direction:column}
  .list .str{padding:0 66px 0 16px;flex:none;height:46px}
- .list .str::before{content:"";position:absolute;top:0;height:44px;right:66px;left:calc(100% - 57px);border-radius:22px;background:var(--key);box-shadow:inset 0 0 0 1px var(--edge);transition:left 220ms var(--out)}
- .list.est .str::before{left:16px;transition:left 280ms var(--out)}
+ .list .str::before{content:"";position:absolute;top:0;height:44px;right:66px;left:16px;border-radius:22px;background:var(--key);box-shadow:inset 0 0 0 1px var(--edge)}
  .list .str:has(input:focus)::before{box-shadow:inset 0 0 0 2px var(--navy)!important}
- .list input{position:relative;font-size:17px;height:44px;min-width:0;padding-left:44px;background:none;box-shadow:none!important;opacity:0;transition:opacity 50ms linear}
- .list.est input{opacity:1;transition:opacity 160ms linear 180ms}
- .list .str>svg{left:29px;width:20px;z-index:2;color:var(--ink);transform:translateX(calc(100vw - 73px));transition:transform 220ms var(--out),color 220ms linear}
- .list.est .str>svg{transform:none;color:var(--q);transition:transform 280ms var(--out),color 280ms linear}
+ .list input{position:relative;font-size:17px;height:44px;min-width:0;padding-left:44px;background:none;box-shadow:none!important}
+ .list .str>svg{left:29px;width:20px;z-index:2;color:var(--q)}
  .list form.poisk .zakr{display:grid;place-items:center;position:absolute;right:12px;top:0;width:44px;height:44px;border-radius:50%;background:var(--key);box-shadow:0 0 0 1px var(--edge);color:var(--ink);touch-action:manipulation}
- .list .zakr svg{position:static;width:20px;color:inherit;opacity:0;transition:opacity 80ms linear}
- .list.est .zakr svg{opacity:1;transition:opacity 160ms linear 120ms}
- .list .pan{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:6px 4px 0;opacity:0;transition:opacity 80ms linear}
- .list.est .pan{opacity:1;transition:opacity 160ms linear 100ms}
+ .list .zakr svg{position:static;width:20px;color:inherit}
+ .list .pan{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:6px 4px 0}
  .list .pan ul{min-height:calc(100% - 30px);padding-bottom:calc(var(--kb,0px) + 12px)}
  .list li a{padding:8px 12px;min-height:48px;-webkit-tap-highlight-color:transparent}
  .list .zag{padding:6px 12px!important;font-size:15px!important;line-height:24px!important;min-height:36px}
@@ -455,20 +449,86 @@ html:not(.js) #prk{min-height:0}
  .list .po>span,.list .po small{display:inline-block;white-space:nowrap}
  .list li a:active,.list li a.zhmu{background:color-mix(in srgb,var(--navy) 14%,transparent)!important}
  .list.uhod .perv li:first-child a:not(.zhmu){background:none}
+ /* a row is chosen: the words go out, the empty page stands, then the sheet goes out over the other verb or tense */
  .list.uhod{pointer-events:none}
- .list.uhod .str,.list.uhod .pan{opacity:0;transition:opacity 140ms linear}
- .list.uhod .fon{transition:opacity 240ms linear}
- .list.uhod:not(.est){transition:visibility 0s 250ms}
- .list.uhod .str::before,.list.uhod .str>svg,.list.uhod .zakr svg,.list.uhod input{transition:none}
- .list.uhod .str::before{left:16px}.list.uhod .str>svg{transform:none}.list.uhod input{opacity:1}
- .list.srazu,.list.srazu *,.list.srazu .str::before{transition:none!important}
+ .list.uhod form.poisk{opacity:0;transition:opacity 140ms linear}
+ .list.uhod:not(.est){transition:opacity 240ms linear,visibility 0s 240ms}
+ .list.uhod:not(.est) *{transition:none}
+ .list.srazu,.list.srazu *{transition:none!important}
 }
-@media(min-width:600px) and (max-width:1099px){.list .str,.list .pan{width:100%;max-width:672px;margin-left:auto;margin-right:auto}.list .str>svg{transform:translateX(calc(min(100vw,672px) - 73px))}}
+@media(min-width:600px) and (max-width:1099px){.list .str,.list .pan{width:100%;max-width:672px;margin-left:auto;margin-right:auto}}
 @media(max-width:340px){.list input{font-size:16px}}
+
+/* ---- the change of the tense on the phone: yo, tú, él… stand. Only the form, the title and the meaning go out and come up ---- */
+@media(max-width:1099px){
+ .js .verh{opacity:1!important;transition:visibility 0s 160ms!important}
+ .js .verh>h2,.js .verh>.mean,.js .verh .lf>:not(small){opacity:0;transition:opacity 160ms linear}
+ html[data-t=pres] [data-t=pres] .verh>h2,html[data-t=pres] [data-t=pres] .verh>.mean,html[data-t=pres] [data-t=pres] .verh .lf>:not(small),html[data-t=pret] [data-t=pret] .verh>h2,html[data-t=pret] [data-t=pret] .verh>.mean,html[data-t=pret] [data-t=pret] .verh .lf>:not(small),html[data-t=impf] [data-t=impf] .verh>h2,html[data-t=impf] [data-t=impf] .verh>.mean,html[data-t=impf] [data-t=impf] .verh .lf>:not(small),html[data-t=perf] [data-t=perf] .verh>h2,html[data-t=perf] [data-t=perf] .verh>.mean,html[data-t=perf] [data-t=perf] .verh .lf>:not(small),html[data-t=past] [data-t=past] .verh>h2,html[data-t=past] [data-t=past] .verh>.mean,html[data-t=past] [data-t=past] .verh .lf>:not(small),html[data-t=fut] [data-t=fut] .verh>h2,html[data-t=fut] [data-t=fut] .verh>.mean,html[data-t=fut] [data-t=fut] .verh .lf>:not(small){opacity:1;transition:opacity 240ms linear 120ms}
+ html[data-t=pres] [data-t=pres] .verh,html[data-t=pret] [data-t=pret] .verh,html[data-t=impf] [data-t=impf] .verh,html[data-t=perf] [data-t=perf] .verh,html[data-t=past] [data-t=past] .verh,html[data-t=fut] [data-t=fut] .verh{transition:visibility 0s!important}
+}
 
 @media(prefers-reduced-motion:reduce){
  .pill:active,.keys button:active{transform:none}
  @view-transition{navigation:none}
  body{animation:proya 160ms linear}
 }
-@media(prefers-reduced-motion:reduce){.list .str::before{left:16px!important;transition:none!important}.list .str>svg{transform:none!important;transition:none!important}.list:not(.est) .str{opacity:0}.list .str{transition:opacity 160ms linear}}
+
+/* ---- the practice: a leaving copy lies over the original and never moves the page; the button, the help button, the phone upright ---- */
+.prizrak{position:absolute;pointer-events:none}
+.prizrak .stoit{visibility:hidden}
+.zerk{position:relative}
+.zerk>.prizrak{z-index:-1;left:0;top:0;white-space:pre}
+.zerk .hv,.zerk .nov{display:inline-block}
+.zerk .nov:empty,.zerk .hv:empty{display:none}
+.nov b{animation:none!important}
+.tih .off,.tih.off,.tih .off::before,.tih.off::before{animation:none}
+.prizrak.off{position:absolute;top:0}
+.fld.gotov input{caret-color:transparent}
+.say.dva b{color:var(--ink)}
+.say b i{font-size:1.12em;line-height:0}
+.sr i{font:inherit}
+.keys .go{display:grid;place-items:center;position:relative}
+.go span{grid-area:1/1}
+.sh{display:flex;justify-content:flex-end;margin-top:12px;transition:opacity 240ms linear 120ms}
+.sh button{width:170px;height:46px;border-radius:99px;background:var(--key);box-shadow:0 0 0 1px var(--edge);font-weight:600;font-size:15px;text-align:center;white-space:nowrap;transition:transform 140ms var(--out),background-color 140ms}
+.sh button:active{transform:scale(.97)}
+.sh button:focus-visible{border-radius:99px}
+.sh.net{opacity:0;visibility:hidden;transition:opacity 160ms linear,visibility 0s 160ms}
+@media(hover:hover) and (pointer:fine){.sh button:hover{background:color-mix(in srgb,var(--navy) 8%,var(--key))}}
+@media(max-width:1099px){
+ .sh{top:-3px;margin:0}
+ .sh button{width:auto;height:44px;padding:0 15px;font-size:14px;background:none;box-shadow:none;position:relative;isolation:isolate}
+ .sh button::before{content:"";position:absolute;z-index:-1;inset:4px 0;border-radius:99px;background:var(--key);box-shadow:0 0 0 1px var(--edge);transition:background-color 140ms}
+ .say b,.niz .tr{padding-right:0}
+ /* the text flows round the button: shorter beside it, full width below it */
+ .say:not(.da)::before,.niz .tr::before{content:"";float:right;width:142px;height:42px}
+ .ts .sh{top:-4px}
+ .bok .ts .sh{top:auto;bottom:3px;right:222px}
+ .bok .ts .say::before,.bok .ts .niz .tr::before{display:none}
+}
+@media(hover:hover) and (pointer:fine) and (max-width:1099px){.sh button:hover{background:none}.sh button:hover::before{background:color-mix(in srgb,var(--navy) 8%,var(--key))}}
+@media(max-width:340px){.sh button{font-size:13px;padding:0 11px}.say:not(.da)::before,.niz .tr::before{width:122px}}
+@media(prefers-reduced-motion:reduce){.sh button:active{transform:none}.sh{transition-duration:180ms}.sh.net{transition-duration:120ms,0s;transition-delay:0s,120ms}}
+
+/* ---- the phone upright: one layout, with the keyboard and without it ---- */
+@media(max-width:599px){
+ .prk{min-height:0}
+ .tel .pbar,.tel .pbar a{height:44px}
+ .tel .ask{line-height:22px}
+ .tel .phr{font-size:24px;line-height:28px;margin:0;white-space:nowrap}
+ .tel .line{font-size:60px}
+ .tel #zad{display:flex;flex-direction:column;justify-content:flex-end}
+ .tel .niz{margin-top:6px}
+ .tel #out{height:62px;min-height:62px;flex:none}
+ .tel .say{font-size:14.5px;line-height:20px}
+ .tel .say b{font-size:17px;line-height:22px;margin:0}
+ .tel .niz .tr{font-size:14.5px;line-height:20px}
+ .tel #out.tes .say .nw{display:none}
+ .tel .keys{margin-top:0;padding:6px 0}
+ .tel .sh{top:-2px}
+ .tel.ts .line{font-size:50px}
+ .rest .w{padding-top:26px}
+}
+.bok .bf .tr{display:none} /* no phrase, no translation */
+.say .ge{display:none}
+.bf .say .en{display:none}.bf .say .ge{display:inline} /* the phrase has no room: its translation goes with it, the usual line stands in its place */
