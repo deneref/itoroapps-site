@@ -4,6 +4,7 @@
 "use strict";
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const H = document.documentElement, B = document.body;
+H.classList.remove("bn-mesto"); // app-banner.js has run before this file: its strip stands there, or it is not needed
 const KEYS = ["pres", "pret", "impf", "perf", "past", "fut"];
 const ID = {pres: "presente", pret: "indefinido", impf: "imperfecto", perf: "perfecto", past: "pluscuamperfecto", fut: "futuro"};
 const KOF = Object.fromEntries(Object.entries(ID).map(([k, v]) => [v, k]));
@@ -212,20 +213,8 @@ if (BAR) { poisk(BAR); }
 const Ref = {sel: () => H.dataset.t, vyb() {}, menyat() {}, svetTo() {}};
 if (REF) (() => {
   let SEL = H.dataset.t, S = null, anchor = null;
-  const NIGHT = () => DARK();
-  const mkSvet = () => {
-    if (S) S.destroy(); const host = $("#svet1"), dpr = devicePixelRatio || 1;
-    const K = M ? Math.min(CW / 370, LOW ? 1.06 : 9) : 800 / 370 * SH, R0 = LOW ? 26 : Math.min(48 * K, 62), HS = LOW ? 74 : Math.round(R0 * 2.41);
-    host.style.height = M ? HS + "px" : "";
-    S = Svet(host, M ? {r: R0, y0: LOW ? 35 : HS * .49, h: HS, px: x => W / 2 + (x - 185) * K, S: Math.min(2, dpr), night: NIGHT(), rezk: 0}
-      : {r: 48 * K * .77, y0: 176, h: 400, px: x => (x - 185) * .84 * K + 705 * SH, S: Math.min(2, devicePixelRatio || 1.5), night: NIGHT(), rezk: 1});
-  };
-  // the other tenses are drawn one by one when the page is free
-  const warm = () => {
-    const R = S, q = KEYS.filter(t => t !== SEL), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
-    const next = () => { const t = q.shift(); if (!t || S !== R) return; idle(() => R.build(t).then(next)); };
-    R.build(SEL).then(next);
-  };
+  // the first light is placed by the page itself (SvetStart, svet.js), here it is taken over
+  const mkSvet = () => { if (S) S.destroy(); S = SvetRef(); };
   const caption = t => { const p = $(`.imena [data-t=${t}]`); return p ? $("b", p).textContent + ". " + p.lastChild.textContent : ""; };
   const vyb = (t, q = {}) => {
     SEL = t; H.dataset.t = t;
@@ -239,23 +228,14 @@ if (REF) (() => {
   Object.assign(Ref, {sel: () => SEL, vyb, menyat, svetTo: (t, wait) => setTimeout(() => { if (S.t !== t) S.set(t); }, wait)});
   // sections: the height follows the words, the pictures are drawn when they are within two screens
   const bandH = () => $$(".band").forEach(b => { b.style.height = ""; if (M) return; const x = $(".tx", b); b.style.height = Math.max(b.offsetHeight, x.offsetTop + x.offsetHeight + 44) + "px"; });
+  // the light of a section: the same circles, larger. The dark band is in the styles (.next .cv)
   const BAND = {pret: [470, 3.6, 225], pres: [760, 3.89, 205], fut: [450, 3.6, 215], past: [380, 2.5, 170], impf: [400, 2.5, 170], perf: [530, 2.5, 200]};
-  const cvDraw = sec => {
-    const ph = $("i.cv", sec); if (!ph) return; const night = DARK(); let o;
-    if (sec.classList.contains("next")) {
-      const kt = sec.dataset.t, n = M ? Math.min(W / 370, 1.25) : 3.89 * SH, K = M ? CW / 370 : W / 370, h = M ? 430 : 520;
-      o = {w: W, h, k: n, x0: 0, y0: M ? 84 : 215, S: M ? 2 : 1.5, night: true, card: "#0D1A24", f0: 70, f1: 126, sh: [{id: kt, t: "krug", x: ((M ? (W - CW) / 2 : 0) + (M && kt === "pres" ? 185 : 64) * K) / n, o: 1, b: .3}]};
-    } else {
-      const t = sec.dataset.t, [bh, k0, y0] = BAND[t], K = W / 370, k = k0 * SH;
-      o = {w: W, h: Math.min(bh, 450), k, x0: 0, y0, S: 1.5, night, card: night ? "#0D1A24" : "#FCFDFE", f0: 70, f1: 126, ft: 1, sh: SVET_SH[t].map(s => ({...s, id: t, x: s.x * K / k, ...(s.x2 ? {x2: s.x2 * K / k} : {})}))};
-    }
-    const c = document.createElement("canvas"); c.className = "cv"; c.setAttribute("aria-hidden", "true"); c.style.height = o.h + "px"; ph.replaceWith(c); SvetFull(c, o);
-  };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); cvDraw(e.target); } }), {rootMargin: "200% 0px"});
-  const cvReset = () => $$(".band,.next").forEach(sec => {
-    const c = $("canvas.cv", sec); if (c) { const i = document.createElement("i"); i.className = "cv"; i.setAttribute("aria-hidden", "true"); c.replaceWith(i); }
-    io.unobserve(sec); if (!(M && sec.classList.contains("band"))) io.observe(sec);
-  });
+  const svetBand = () => { if (M) return; $$(".band").forEach(sec => {
+    const c = $(".cv", sec), t = sec.dataset.t, [h, k, y0] = BAND[t]; if (c._s) c._s.destroy(); c.style.height = Math.min(h, 450) + "px";
+    c._s = Svet(c, {r: 48 * k * SH, y0, px: x => x * W / 370, night: DARK()}); c._s.set(t, {srazu: 1});
+  }); };
+  // the rest is loaded when the first light stands
+  const warm = () => { S.warm(); S.build(SEL).then(svetBand); };
   // a click on a column: copying is more important than choosing, so a double click, a drag, a click with a key or over a selection change nothing
   const stolbec = tab => {
     let dn, tm; const tolko = t => $$("[data-t],tbody th", tab).forEach(c => c.classList.toggle("nevyd", !!t && c.dataset.t !== t));
@@ -283,18 +263,14 @@ if (REF) (() => {
   // ---- start ----
   const hist = nav === "back_forward" || nav === "reload", fromQuiz = /\/verbisto\/quiz\//.test(document.referrer), vk = stored("vk");
   const hash = KOF[location.hash.slice(1)];
-  mkSvet();
-  const open = !TIHO() && !M && !hist && !fromQuiz;
-  // coming from another verb's page: the light starts where it stood there and travels to this tense
-  const was = !hist && !fromQuiz && vk && vk.t && vk.v !== VERB && vk.go && Date.now() - vk.go < 20000 && /\/verbisto\/conjugation\//.test(document.referrer) ? vk.t : null;
-  if (was && was !== SEL && !TIHO()) { S.set(was, {srazu: 1}); S.build(SEL).then(() => setTimeout(() => { if (S.t === was) S.set(SEL); }, 160)); vyb(SEL, {srazu: 1, luz: 0}); }
-  else { vyb(SEL, {srazu: 1, focus: open ? 0 : 1}); if (open) S.build(SEL, true).then(() => setTimeout(() => { if (S.t === SEL) S.set(SEL, {}); }, 120)); }
+  S = window.vkS; if (!S || S.W !== W) { mkSvet(); S.set(SEL, {srazu: 1}); }
+  vyb(SEL, {luz: 0});
   warm();
   const tab = $(".t1"); if (tab) { stolbec(tab); $$("th[data-t] button", tab).forEach(b => b.addEventListener("click", () => menyat(b.closest("th").dataset.t))); }
   $$(".names a").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); menyat(KOF[a.hash.slice(1)]); }));
   $$(".t1 tfoot a").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || M) return; e.preventDefault(); toRule(KOF[a.hash.slice(1)]); }));
   $$(".pr .up").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); toTop(KOF[new URL(a.href).searchParams.get("t")]); }));
-  bandH(); cvReset();
+  bandH();
   if (hist && history.state && history.state.y) scrollTo(0, history.state.y);
   else if (hash && location.hash && !M) { const b = $(`.band[data-t=${hash}]`); scrollTo(0, b.getBoundingClientRect().top + scrollY - 24); const h = $("h2", b); h.tabIndex = -1; h.focus({preventScroll: true}); }
   document.fonts && document.fonts.ready.then(() => { bandH(); });
@@ -312,10 +288,10 @@ if (REF) (() => {
     const a = anchor; razmer(); if (!M && LIST && LIST.on) LIST.zakr(true);
     if (BAR) $("input", BAR).placeholder = holder();
     if (a) { const m = /band\[data-t=(\w+)\]/.exec(a.z); if (m) SEL = m[1]; }
-    mkSvet(); vyb(SEL, {srazu: 1, luz: 1}); window.vkF(); bandH(); cvReset(); warm();
+    mkSvet(); vyb(SEL, {srazu: 1, luz: 1}); window.vkF(); bandH(); warm();
     if (a) { let z = a.z; if (/^\.band/.test(z) && M) z = ".nizh"; else if (z === ".nizh" && !M) z = `.band[data-t=${SEL}]`; const e = $(z); if (e) scrollTo(0, scrollY + e.getBoundingClientRect().top - a.dy); } else scrollTo(0, 0);
     markAnchor();
   }, 120); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { mkSvet(); vyb(SEL, {srazu: 1}); warm(); cvReset(); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { mkSvet(); vyb(SEL, {srazu: 1}); warm(); });
 })();
 })();

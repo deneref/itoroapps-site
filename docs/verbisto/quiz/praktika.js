@@ -154,13 +154,13 @@ const mera = () => {
   } else { prk.className = "prk"; w.style.minHeight = ""; sp = Math.max(60, Math.min(420, h - 480)); }
   vr.style.height = sp + "px"; prk.style.setProperty("--s", SH < 1 ? CW / 1200 : 1); fit();
   const kl = [W, sp, prk.className].join(); if (kl === sh0) return; sh0 = kl; SP = sp;
-  const s2 = $("#svet2"), TB = W < 600 ? 44 : 54, hh = M ? TB + SP + 46 : 64 + SP + 106, k = M ? Math.min(CW / 370, 1.25) * 1.3 * (.45 + .55 * SP / 150) : 4.1 * SH * (.45 + .55 * SP / 420), t = S && S.t, fo = st === "right" || st === "shown" ? 1 : 0;
+  const s2 = $("#svet2"), TB = W < 600 ? 44 : 54, hh = M ? TB + SP + 46 : 64 + SP + 106, r = M ? Math.min(48 * Math.min(CW / 370, 1.25), Math.max(20, SP * .5 + 8)) : 48 * 4.1 * SH * (.45 + .55 * SP / 420), t = S && S.t;
   if (S) S.destroy(); s2.replaceChildren(); s2.hidden = /bs/.test(prk.className); s2.style.height = hh + "px";
-  S = Svet(s2, {r: 48 * k, y0: M ? SP * .5 + TB + 1 : SP * .5 + 62, h: hh, px: x => M ? W / 2 + (x - 185) * CW / 370 : x * W / 370, S: M ? Math.min(2, devicePixelRatio) : 1, night: DARK(), rezk: 1});
-  if (t) S.set(t, {focus: fo, srazu: 1});
+  S = Svet(s2, {r, y0: M ? SP * .5 + TB + 1 : SP * .5 + 62, px: x => M ? W / 2 + (x - 185) * CW / 370 : x * W / 370, night: DARK()});
+  if (t) S.set(t, {srazu: 1});
 };
 const fit = () => { const o = $("#zerk"); if (!o) return; const L = $(".fld", prk); L.style.setProperty("--fz", "1em"); const w = o.scrollWidth, m = L.clientWidth; if (w > m) L.style.setProperty("--fz", Math.floor(100 * m / w) / 100 + "em"); };
-const svet = (fo, q) => S.set(z().t.k, {focus: fo, tiho: TIHO(), ...q});
+const svet = () => S.set(z().t.k, {tiho: TIHO()});
 
 const kto = q => `<b lang="es">${PERSONS[q.i]}</b> &nbsp;·&nbsp; <b>${q.t.name.toLowerCase()}</b>`;
 const pole = () => {
@@ -207,12 +207,11 @@ const sprosi = (first1, zanovo) => {
   // a touch screen: the page must not take the focus itself, Safari gives no keyboard for it and then the first tap is lost
   if (!first1 && !zanovo || !matchMedia("(pointer:coarse)").matches) $("#in").focus({preventScroll: true});
   if (first1) { // the light comes from where it stood in the reference
-    const t = TIHO() || !otk || !D.tenses.some(x => x.k === otk) ? z().t.k : otk; S.set(t, {focus: 0, srazu: 1});
-    // the page shows when the first circle is drawn (or after 0.9 s): the words and the light come together
-    Promise.race([S.build(t, true), new Promise(r => setTimeout(r, 900))]).then(() => requestAnimationFrame(() => H.classList.add("rdy")));
-    if (t !== z().t.k) { S.build(z().t.k); setTimeout(() => S.t === t && svet(0), 160); }
-  } else svet(0);
-  const sl = ZAD[n + 1]; if (sl) setTimeout(() => S.build(sl.t.k), 700);
+    const t = TIHO() || !otk || !D.tenses.some(x => x.k === otk) ? z().t.k : otk; S.set(t, {srazu: 1});
+    // the words wait for the light a moment, not longer: usually they come together, on a slow line the light comes up after them, softly
+    Promise.race([S.build(t), new Promise(r => setTimeout(r, 250))]).then(() => { H.classList.add("rdy"); S.warm(); });
+    if (t !== z().t.k) { S.build(z().t.k).then(() => setTimeout(() => S.t === t && svet(), 160)); }
+  } else svet();
 };
 // the form stands in the field: delay — how long the mistake is still seen before it
 const verno = (delay = 0, tih = true) => {
@@ -228,7 +227,7 @@ const pokaz = (delay, tih) => { // the form is shown: asked for, or after the th
 const check = () => {
   const i = $("#in"), g = norm(i.value).replace(ZERO, ""), r = z().f; if (performance.now() < when) return;
   if (!g) { st = "pusto"; swap(O, '<p class="tr">Type the form first, or press <span class="nw">Show the form.</span></p>'); i.focus({preventScroll: true}); return; }
-  if (g === r) { st = "right"; verno(); swap(O, `<p class="say da"><b>Right.</b>${z().ph ? `<span class="en">${z().ph.en}</span>` : ""}</p>`); svet(1); return; }
+  if (g === r) { st = "right"; verno(); swap(O, `<p class="say da"><b>Right.</b>${z().ph ? `<span class="en">${z().ph.en}</span>` : ""}</p>`); const e = $(".say .en", O); if (e) proya(e, TIHO() ? 180 : 320); return; } // the translation comes to the place that "Show the form" has left
   if (!bylo) { oshib.push(z()); bylo = 1; } raz++; when = performance.now() + 400;
   const [a, b, h, p, h2, p2] = razbor(g, r, z().t, z().i, V), bylo1 = st === "wrong" && slovo === g;
   if (raz > 2 || raz > 1 && !h2) { // the third time the form comes by itself: the mistake is marked, half a second later the form takes its place

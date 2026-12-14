@@ -162,6 +162,14 @@ document.querySelector(".h1 .l").style.width=TT+"px";v.style.fontSize=Math.min(7
 """
 
 
+# The head of a reference page: the place of the app strip is kept from the first frame (it used to push the page down by 65 px),
+# the pictures of the first light are asked for at once with the styles, svet.js has no defer: the first light stands with the words.
+ZARAN = r'''<script>(function(){var u=navigator.userAgent;try{if((/iPhone|iPod|iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)&&!localStorage.getItem("appbanner-6836263523"))document.documentElement.classList.add("bn-mesto")}catch(_){}})()</script>
+<script>(function(t,n){["-a",""].concat({pres:["1","2"],impf:["1","2","3"],past:["1"]}[t]||[]).forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="/verbisto/conjugation/svet/"+t+x+n+".avif";l.type="image/avif";document.head.appendChild(l)})})(document.documentElement.dataset.t,matchMedia("(prefers-color-scheme:dark)").matches?"-n":"")</script>
+<script src="{SVETJS}"></script>
+'''
+
+
 def page_head(title, desc, url, crumbs, node, scripts="", banner=True):
     """The <head> every page of the section shares: titles, canonical, social tags, the stylesheet, JSON-LD."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
@@ -385,17 +393,17 @@ def conj_page(vid, v, made):
     tnames = ", ".join(n.lower() for _, n, _ in tl)
     top = ", ".join(n.lower() for tid, n, _ in tl if tid in ("presente", "indefinido", "imperfecto"))
     crumb = f'<a href="/verbisto/">verbisto</a> / <a href="/verbisto/conjugation/">conjugation</a> / <span lang="es">{e(inf)}</span>'
-    body = ('<div class="pg">' + bar() + f'<main>\n{h1}<nav class="names" aria-label="Tenses">{names}</nav>\n<div class="svet" id="svet1" aria-hidden="true"></div>\n'
+    body = ('<div class="pg">' + bar() + f'<main>\n{h1}<nav class="names" aria-label="Tenses">{names}</nav>\n<div class="svet" id="svet1" aria-hidden="true"></div><script>window.SvetStart&&SvetStart()</script>\n'
             f'<p class="sr" id="skaz" role="status"></p>\n{table}{go1}{FIT_JS}<div class="stek">\n{"".join(bands)}{cta}</div>\n</main></div>\n'
             f'{nxt}{app_box(vid, v, "conj")}{reads(vid, v)}{sources(vid, v, crumb)}'
-            f'<script src="{asset("/verbisto/conjugation/svet.js")}" defer></script>\n<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
+            f'<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
     return (page_head(f"{inf.capitalize()} conjugation: {top}, vosotros included",
                       f"All forms of {inf} ({v['en']}) in the {tnames}, the way Spain uses it. The irregular parts are marked.",
                       url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
                       {"@type": "LearningResource", "name": f"{inf.capitalize()} conjugation", "description": short,
                        "learningResourceType": "conjugation table", "educationalUse": "reference",
                        "teaches": f"All forms of the Spanish verb {inf} ({v['en']}) in the {tnames}, as used in Spain, vosotros included",
-                       "about": verb_term(vid, v)}) + f'<body class="ref">\n{body}</body>\n</html>\n')
+                       "about": verb_term(vid, v)}, ZARAN.replace("{SVETJS}", asset("/verbisto/conjugation/svet.js"))) + f'<body class="ref">\n{body}</body>\n</html>\n')
 
 
 def next_band(vid, v, tl, quiz):
