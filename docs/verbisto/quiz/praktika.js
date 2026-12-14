@@ -133,6 +133,8 @@ const sprosi = first1 => {
   go.textContent = "Check"; $("#show").style.visibility = ""; sluh(); fit(); $("#in").focus({preventScroll: true});
   if (first1) { // the light comes from where it stood in the reference
     const t = TIHO() || !otk || !D.tenses.some(x => x.k === otk) ? z().t.k : otk; S.set(t, {focus: 0, srazu: 1});
+    // the page shows when the first circle is drawn (or after 0.9 s): the words and the light come together
+    Promise.race([S.build(t, true), new Promise(r => setTimeout(r, 900))]).then(() => requestAnimationFrame(() => H.classList.add("rdy")));
     if (t !== z().t.k) { S.build(z().t.k); setTimeout(() => S.t === t && svet(0), 160); }
   } else svet(0);
   const sl = ZAD[n + 1]; if (sl) setTimeout(() => S.build(sl.t.k), 700);
@@ -156,7 +158,7 @@ const dalshe = () => {
   st = "end"; n = ZAD.length - 1; const ok = ZAD.length - oshib.length; $("#n").textContent = "";
   const h = `<div class="konec"><h1 tabindex="-1">${ok} of ${ZAD.length}</h1><p>${oshib.length ? "right the first time. To look at again:" : "right the first time. Nothing to look at again."}</p>`
     + oshib.map(q => `<p class="es" lang="es" style="--c:var(--${q.t.k})">${q.html}<small lang="en">${PERSONS[q.i]}, ${q.t.name.toLowerCase()}</small></p>`).join("")
-    + `<div class="kn"><button class="pill" type="button" id="esch">${oshib.length ? `Practise ${oshib.length > 1 ? "these " + oshib.length : "this one"} again` : "New round"}</button><a class="lnk" id="vse" href="${refUrl}">All forms of <span lang="es">${V}</span></a><a class="lnk" href="${$(".app a").href}">Get the Verbisto app</a></div></div>`;
+    + `<div class="kn"><button class="pill" type="button" id="esch">${oshib.length ? `Practise ${oshib.length > 1 ? "these " + oshib.length : "this one"} again` : "New round"}</button><a class="lnk" id="vse" href="${refUrl}"><span>All forms of <span lang="es">${V}</span></span></a><a class="lnk" href="${$(".app a").href}">Get the Verbisto app</a></div></div>`;
   $(".niz", prk).style.display = "none"; swap(zad, h, 140); $(".konec h1").focus({preventScroll: true}); mera();
   $("#esch").onclick = () => {
     if (oshib.length) ZAD = oshib.slice(); else ZAD = raund(D.tenses, only ? only.id : "").map(q => { const t = D.tenses[q.t]; return {t, i: q.i, f: t.forms[q.i], html: t.h[q.i], ph: D.phrase[t.id + ":" + q.i]}; });

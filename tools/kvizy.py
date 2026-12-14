@@ -142,7 +142,7 @@ def asset(path):
 # the classes the stylesheet waits for. window.vkR runs again when the window is resized (verbs.js).
 HEAD_JS = """<script>(function(){var K={presente:"pres",indefinido:"pret",imperfecto:"impf",perfecto:"perf",pluscuamperfecto:"past",futuro:"fut"},h=document.documentElement;
 window.vkR=function(){var w=h.clientWidth,H=innerHeight,m=matchMedia("(max-width:1099px)").matches,b=m&&w>=600&&H<500,l=m&&(b||w<600&&H<620);
-h.classList.toggle("nizko",l);h.classList.toggle("bok",b);[["--W",w+"px"],["--cw",(m?Math.min(w,672):Math.min(1200,w-80))+"px"],["--s",Math.min(1,w/1440)],["--q",Math.min(1.35,w/1440)]].forEach(function(x){h.style.setProperty(x[0],x[1])})};
+h.classList.toggle("nizko",l);h.classList.toggle("bok",b);[["--W",w+"px"],["--cw",(m?Math.min(w,672):Math.min(1200,w-80))+"px"],["--s",Math.min(1,w/1440)],["--qx",Math.min(1.35,w/1440)]].forEach(function(x){h.style.setProperty(x[0],x[1])})};
 h.classList.add("js");vkR();h.dataset.t=K[location.hash.slice(1)]||K[new URLSearchParams(location.search).get("t")]||"pres"})()</script>
 """
 # right under the table (desktop): the size of the forms and the columns are measured here, so the first frame is already right
@@ -366,14 +366,14 @@ def conj_page(vid, v, made):
         t, k, reg = v["t"][tid], KEY[tid], regs[tid]
         six = "\n".join(f'<p class="lf"><small>{PR[p]}</small> <span class="es" lang="es">{cell(tid, p)}</span></p>' for p in range(6))
         mates = [m for m in t["mates"] if m != vid and m in made][:6]
-        same = (f'<p class="same"><span>Built the same way:</span> ' + " ".join(
+        same = (f'<p class="same"><span>Built the same way:</span>' + " ".join(
             f'<a href="/verbisto/conjugation/{quote(m)}/?t={tid}" lang="es">{e(m)}</a>' for m in mates) + "</p>\n") if mates else ""
         bands.append(
             f'<section class="band {k}" id="{tid}" data-t="{k}" aria-labelledby="h-{tid}">\n<i class="cv" data-c="{k}" aria-hidden="true"></i>\n'
             f'<div class="tx"><div class="verh"><h2 id="h-{tid}">{n}<em lang="es">{ES[tid]}</em></h2>\n<p class="mean">{MEAN[tid]}</p>\n'
             f'<div class="six">{six}</div></div>\n<div class="nizh">\n{pravilo(inf, tid, t["group"], t["rule"], t["forms"], reg)}\n{same}'
             f'<p class="pr"><a class="lnk" href="{quiz}?t={tid}">Practise the {n.lower()}</a><a class="lnk up" href="{here}?t={tid}">All forms ↑</a></p>\n</div></div>\n</section>\n')
-    pill = f'<a class="pill" href="{quiz}">Practise <span lang="es">{e(inf)}</span></a>'
+    pill = f'<a class="pill" href="{quiz}"><span>Practise <span lang="es">{e(inf)}</span></span></a>'
     getapp = f'<a class="lnk" href="{store(vid, "conj")}">Get the Verbisto app</a>'
     go1 = (f'<div class="go1 w"><p>{"In colour: the part that breaks the regular -" + cls + " pattern." if odd_any else ""}</p><div>{getapp}{pill}</div></div>\n')
     cta = f'<div class="cta">{pill}<p>{getapp}</p></div>\n'
@@ -404,9 +404,9 @@ def next_band(vid, v, tl, quiz):
     ph = PHRASE.get((vid, kt, 4))
     task = "" if ph else f'<p class="zadn"><b lang="es">{e(v["inf"])}</b> {e(v["en"])} &nbsp;·&nbsp; {dict((t, n) for t, n, _ in tl)[kt].lower()}</p>'
     big = f'Ayer <u></u> <br class="m">calor.' if ph else "vosotros <u></u>"
-    return (f'<section class="next" data-t="{KEY[kt]}"><i class="cv" data-c="konec" aria-hidden="true"></i><div class="tx">{task}'
+    return (f'<section class="next" data-t="{KEY[kt]}"><i class="cv" data-c="konec" aria-hidden="true"></i><div class="tx{" t0" if ph else ""}">{task}'
             f'<div class="big" lang="es">{big}</div>\n<p>Now without the table. 12 questions: you type each form,<br class="d"> and a mistake shows which part is off.</p>'
-            f'<a class="pill" href="{quiz}">Practise <span lang="es">{e(v["inf"])}</span></a></div></section>\n')
+            f'<a class="pill" href="{quiz}"><span>Practise <span lang="es">{e(v["inf"])}</span></span></a></div></section>\n')
 
 
 def quiz_tense(inf, tid, name, t):
@@ -427,7 +427,7 @@ def page(vid, v, made):
             "tenses": [quiz_tense(inf, tid, n, v["t"][tid]) for tid, n, _ in tl],
             "phrase": {f"{tid}:{p}": x for (w, tid, p), x in PHRASE.items() if w == vid}}
     first = (f'<div class="prk" id="prk"><div class="svet" id="svet2" aria-hidden="true"></div><main class="w">'
-             f'<div class="pbar"><a id="back" href="{ref}">‹ All forms of <span lang="es">{e(inf)}</span></a><span id="n"></span></div>'
+             f'<div class="pbar"><a id="back" href="{ref}"><span>‹ All forms of <span lang="es">{e(inf)}</span></span></a><span id="n"></span></div>'
              f'<div id="verh"></div>\n<form id="f" autocomplete="off"></form>\n'
              f'<script type="application/json" id="quiz-data">{json.dumps(data, ensure_ascii=False)}</script>\n'
              f'<noscript><p class="nojs">The quiz needs JavaScript. <a href="{ref}">All forms of {e(inf)}</a> are on their own page.</p></noscript>\n'
