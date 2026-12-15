@@ -1,5 +1,6 @@
 ---
 data: 2026-12-10
+izmeneno: 2026-12-15
 ploshchadka: blog
 zhanr: справочная статья (грамматика)
 status: опубликовано
@@ -77,6 +78,8 @@ Verbisto, my iPhone app for Spain Spanish, has the preterite in its free part. Y
 ## The imperfect is the easy one
 
 If the preterite has worn you out, the imperfect is the rest you need. In my app's verb list it has 92 verbs, and only 3 of them are irregular: ser, ir and ver, which give era, iba and veía. That is not a quirk of my list, because those three are the only irregular imperfects in the language.
+
+Which of the two tenses to use is a separate question, and I wrote about it in [Preterite vs imperfect: why trigger words fail](/blog/preterite-vs-imperfect/).
 
 ## Sources
 
