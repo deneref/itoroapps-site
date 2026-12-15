@@ -138,12 +138,4 @@
     again.onclick = function () { at = 0; show(true); };
     show();
   });
-
-  // while the exercise is on screen the contents list must not give the answer away
-  var toc = document.querySelector(".toc"), vps = document.querySelectorAll(".vp");
-  if (toc && vps.length && "IntersectionObserver" in window) {
-    var seen = new Set();
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); toc.classList.toggle("hush", seen.size > 0); });
-    vps.forEach(function (v) { io.observe(v); });
-  }
 })();
