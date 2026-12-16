@@ -53,6 +53,7 @@ Articles on Spain Spanish with sources listed at the end of each. Feed: https://
 - [Is the Castilian lisp real?](https://itoroapps.com/blog/castilian-lisp/): No. In central and northern Spain, z and c before e or i spell a sound of their own, like the th in think, while s stays s. A lisp would change the s. Where seseo and ceceo come in.
 - [Siesta in Spain: what the word means](https://itoroapps.com/blog/siesta-meaning-spain/): A siesta is the sleep you take after lunch. The word comes from the Latin for the sixth hour, which fell at midday. Its other meanings, and how many Spaniards actually nap.
 - [Preterite vs imperfect: why trigger words fail](https://itoroapps.com/blog/preterite-vs-imperfect/): The preterite presents a past event as finished; the imperfect shows it in progress and leans on another moment in the past. Why the same word, ayer, works with both.
+- [Hablo vs habló: the accent mark that changes the tense](https://itoroapps.com/blog/hablo-vs-hablo/): Hablo is I speak, stressed on the first syllable. Habló is he or she spoke, stressed on the last. Why one has the mark, and the other pairs where dropping it gives a different tense.
 
 ## Optional
 
