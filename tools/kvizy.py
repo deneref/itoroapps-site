@@ -449,14 +449,16 @@ def page(vid, v, made):
     rest = (f'<div class="rest"><div class="w"><h1><span lang="es">{e(inf.capitalize())}</span> quiz</h1>\n'
             f'<p class="dek"><span lang="es">{e(inf)}</span> — {e(v["en"])}. Type each form yourself, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark.</p>\n'
             f'<p class="all"><a class="lnk" href="{ref}">All forms of <span lang="es">{e(inf)}</span></a></p></div></div>\n')
-    body = (first + rest + app_box(vid, v, "quiz") + sources(vid, v, crumb, True)
-            + f'<script src="{asset("/verbisto/conjugation/svet.js")}" defer></script>\n<script src="{asset("/verbisto/quiz/praktika.js")}" defer></script>\n')
+    body = (first + rest + app_box(vid, v, "quiz") + sources(vid, v, crumb, True))
+    # in the head and before the first frame: the light of the page before must be taken over in that frame
+    scripts = (f'<script src="{asset("/verbisto/conjugation/svet.js")}"></script>\n'
+               f'<script src="{asset("/verbisto/quiz/praktika.js")}" defer blocking="render"></script>\n')
     return (page_head(f"{inf.capitalize()} conjugation quiz: type every form, vosotros included",
                       f"Practise {inf} ({v['en']}) in the {names}, the way Spain uses it. Type each form; a mistake shows which part went wrong.",
                       url, [("Verb quizzes", f"{SITE}/verbisto/quiz/"), (inf, url)],
                       {"@type": "Quiz", "name": f"{inf.capitalize()} conjugation quiz", "educationalUse": "practice",
                        "description": f"Type every form of {inf} ({v['en']}) in the {names}; a mistake shows which part went wrong.",
-                       "about": verb_term(vid, v)}, banner=False) + f'<body class="pk">\n{body}</body>\n</html>\n')
+                       "about": verb_term(vid, v)}, scripts, banner=False) + f'<body class="pk">\n{body}</body>\n</html>\n')
 
 
 def index(verbs, made, kind):

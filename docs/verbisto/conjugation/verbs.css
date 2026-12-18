@@ -38,10 +38,42 @@ h1:focus,h2:focus{outline:0}
 ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
 ::view-transition-old(root){animation:140ms linear both ugas}
 ::view-transition-new(root){animation:240ms linear 120ms both proya}
-/* list ↔ verb: the light crosses to the next page (the name is given in svet.js). One picture on both: no fade inside, it only travels */
-::view-transition-group(svet){animation-duration:520ms;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+/* One light for two pages (svet.js): it is live in the new page and moves there by itself, so its frame does not travel and the old picture is not shown.
+   multiply, at night screen: on its way the light passes under the words, not over them */
+@keyframes stoit{to{opacity:1}}
+::view-transition-group(svet){animation:stoit var(--sd,520ms);mix-blend-mode:multiply}
+@media(prefers-color-scheme:dark){::view-transition-group(svet){mix-blend-mode:screen}}
 ::view-transition-old(svet){animation:none;opacity:0}
 ::view-transition-new(svet){animation:none}
+/* the words: the new page opens from the light outwards. In front of it the old words go out, behind it the new ones come up: they never lie on each other */
+@property --otkr{syntax:"<length>";inherits:true;initial-value:0px}
+@keyframes otkr{from{--otkr:0px}to{--otkr:calc(var(--sr) + 150px)}}
+/* Safari draws the first frame before the mask and the animations are ready: in that frame the new page and the light from under the sheet are not there yet, hence opacity:0 in the rules themselves */
+@keyframes posle{0%,4%{opacity:0}8%,to{opacity:1}}
+@keyframes iz{from{opacity:0}to{opacity:1}}
+.perehod::view-transition{background:var(--bg)}
+.perehod::view-transition-old(root){animation:420ms cubic-bezier(.3,0,.3,1) both otkr;-webkit-mask:radial-gradient(circle at var(--sx) var(--sy),transparent var(--otkr),#000 calc(var(--otkr) + 150px));mask:radial-gradient(circle at var(--sx) var(--sy),transparent var(--otkr),#000 calc(var(--otkr) + 150px))}
+.perehod::view-transition-new(root){opacity:0;animation:420ms cubic-bezier(.3,0,.3,1) both otkr,420ms linear both posle;-webkit-mask:radial-gradient(circle at var(--sx) var(--sy),#000 calc(var(--otkr) - 150px),transparent var(--otkr));mask:radial-gradient(circle at var(--sx) var(--sy),#000 calc(var(--otkr) - 150px),transparent var(--otkr))}
+/* the bar and the strip of the app stand; only what is new in them comes up */
+::view-transition-group(shapka),::view-transition-group(polosa),::view-transition-new(polosa){animation:none}
+::view-transition-old(polosa){animation:none;opacity:0}
+::view-transition-old(polosa):only-child{opacity:1}
+::view-transition-old(shapka),::view-transition-new(shapka){mix-blend-mode:plus-lighter}
+::view-transition-old(shapka){animation:240ms linear both ugas}
+::view-transition-new(shapka){animation:240ms linear both proya}
+.bylo .appbn{animation:none}
+.perehod form.poisk .pan{transition:none!important}
+/* the light lay under the sheet of the search: it comes out from under it already moving */
+.izlista::view-transition-new(svet){opacity:0;animation:iz 160ms linear both}
+/* on its way the light may be above or below its frame. Not to the sides: a page that becomes wider cancels the transition on a phone */
+.puti .svet{overflow:visible;overflow-x:clip}
+/* from the practice, from 1100: the light stood to the left of its frame. For the way the frame is as wide as the window, and its soft left edge comes back at the end */
+@property --ma{syntax:"<number>";inherits:false;initial-value:0}
+.shire #svet1{width:100%!important;height:640px;-webkit-mask:linear-gradient(rgb(0 0 0/var(--ma)),rgb(0 0 0/var(--ma))),linear-gradient(90deg,transparent var(--sl),#000 calc(var(--sl) + var(--sw)*.3));mask:linear-gradient(rgb(0 0 0/var(--ma)),rgb(0 0 0/var(--ma))),linear-gradient(90deg,transparent var(--sl),#000 calc(var(--sl) + var(--sw)*.3));transition:--ma calc(var(--sd)*.5) linear calc(var(--sd)*.4)}
+.nachalo #svet1{--ma:1;transition:none}
+/* the column and the name of the tense light up when the light goes there, by their own transitions */
+.zhdet .t1 thead th::before,.zhdet .imena p,.zhdet .names span::after{opacity:0!important;transition:none!important}
+.zhdet .t1 thead button,.zhdet .names a{color:var(--q)!important;transition:none!important}
 /* the new page has no light for it: it goes as the words do */
 ::view-transition-old(svet):only-child{animation:140ms linear both ugas;opacity:1}
 @keyframes ugas{to{opacity:0}}

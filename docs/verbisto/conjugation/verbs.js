@@ -99,7 +99,7 @@ const BAR = $("form.poisk"), BASE = BAR ? BAR.dataset.base : "/verbisto/conjugat
 const holder = () => { const f = $("form.poisk"), d = f ? f.dataset : {}; return W < 341 ? d.phShort || "Verb or form" : d.ph || "Verb or form: ir, tuve, to go"; }; // the lists give their own hint (data-ph)
 let NAITI = null, loading = null; const waiting = [];
 // the index is fetched on the first touch of the field, not before
-const cargar = () => loading || (loading = fetch(BAR.dataset.s).then(r => r.json()).then(j => { NAITI = Poisk(j); waiting.splice(0).forEach(f => f()); }).catch(() => { loading = null; }));
+const cargar = () => loading || (!REF && window.vkS && vkS.warm(), loading = fetch(BAR.dataset.s).then(r => r.json()).then(j => { NAITI = Poisk(j); waiting.splice(0).forEach(f => f()); }).catch(() => { loading = null; }));
 const hrefOf = r => BASE + encodeURIComponent(r.v) + "/" + (r.t ? "?t=" + ID[r.t] : "");
 const POLE = l => `<form class="poisk" role="search" action="${BASE}" method="get" autocomplete="off"><div class="str">${LUPA}<input type="search" name="q" aria-label="Find a verb or any of its forms" placeholder="${holder()}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">${l ? `<button type="button" class="zakr" aria-label="Close search">${CLOSE}</button>` : ""}</div><div class="pan"><p class="zag"></p><ul></ul><p class="sr" role="status"></p></div></form>`;
 function poisk(k) {
@@ -147,6 +147,7 @@ function poisk(k) {
     if (dlg) { e.preventDefault(); LIST.vybor(a); return; }
     const u = new URL(a.href);
     if (REF && u.pathname === location.pathname) { e.preventDefault(); const t = KOF[u.searchParams.get("t")]; if (t) Ref.menyat(t); }
+    else if ("onpageswap" in window) { addEventListener("pagehide", () => { i.value = ""; zakr(); }, {once: true}); return; }
     i.value = ""; zakr();
   });
   return {ryad, i};

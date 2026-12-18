@@ -15,8 +15,8 @@ const tiho = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* host: the frame, it stands still. o: r the radius, y0 the height of the centre, px(x) a place in the frame of 370 → points, night */
 window.Svet = (host, o) => {
   const L = {}, ready = {}, r = o.r, head = document.createElement("div");
-  head.style.cssText = "position:absolute;left:0;top:0;will-change:transform"; host.append(head);
-  let cur, want, x = 0, tm, alive = true;
+  head.style.cssText = `position:absolute;left:0;top:0;will-change:transform;transform-origin:0 ${o.y0}px`; host.append(head);
+  let cur, want, x = 0, y = 0, k0 = 1, tm, alive = true;
   const add = (t, name, l, w, h, q) => {
     const c = new Image(); c.alt = ""; c.decoding = "sync"; c.src = BASE + name + ".avif";
     c.style.cssText = `position:absolute;max-width:none;width:${w}px;height:${h}px;left:${l}px;top:${o.y0 - h / 2}px;opacity:0`;
@@ -32,9 +32,9 @@ window.Svet = (host, o) => {
     return Promise.all(jobs);
   })();
   const go = (t, q) => {
-    const k = q.k ?? 1, nx = o.px(HEAD[t]), same = cur === t, d = (same || q.srazu ? 0 : Math.min(720, 460 + .45 * Math.abs(nx - x))) * k, z = q.srazu ? 0 : 1;
+    const k = q.k ?? 1, nx = q.ot ? q.ot.x : o.px(HEAD[t]), ny = q.ot ? q.ot.y : 0, nk = q.ot ? q.ot.k : 1, same = cur === t && !y && k0 === 1, d = (same || q.srazu ? 0 : Math.min(720, 460 + .45 * Math.hypot(nx - x, y))) * k, z = q.srazu ? 0 : 1;
     head.getBoundingClientRect(); // so the new circles come out of the main one instead of appearing in place
-    head.style.transition = `transform ${d}ms ${MOVE}`; head.style.transform = `translate3d(${nx}px,0,0)`;
+    head.style.transition = `transform ${d}ms ${MOVE}`; head.style.transform = `translate3d(${nx}px,${ny}px,0) scale(${nk})`;
     for (const id in L) for (const l of L[id]) {
       const on = id === t, s = l.c.style; let tr;
       if (l.air) tr = on ? `opacity ${d * .45}ms linear ${d * .3}ms` : `opacity ${d * .35}ms linear`; // the glow: the old one goes first, or the colours blend into grey
@@ -44,9 +44,14 @@ window.Svet = (host, o) => {
       if (l.dx) s.transform = `translate3d(${on ? l.dx : 0}px,0,0)${l.z ? " scaleX(-1)" : ""}`;
       if (l.len) s.transform = `scaleX(${on ? 1 : .6})`;
     }
-    cur = t; x = nx;
+    cur = t; x = nx; y = ny; k0 = nk; return d;
   };
   const api = {build, get t() { return want; }, get shown() { return cur; }, destroy() { alive = false; clearTimeout(tm); head.remove(); },
+    // where the light is now, on the screen; and: stand where the light of the page before stood, with its tense and its size
+    mesto() { const a = host.getBoundingClientRect(), b = head.getBoundingClientRect(); return {t: want, x: b.left, y: a.top + o.y0 + y, r: r * k0, niz: a.bottom}; },
+    ot(m) { const a = host.getBoundingClientRect(); api.set(m.t, {srazu: 1, ot: {x: m.x - a.left - head.offsetLeft, y: m.y - a.top - o.y0, k: m.r / r}}); },
+    shire(on) { const a = host.getBoundingClientRect(); if (on) { host.style.setProperty("--sl", a.left + "px"); host.style.setProperty("--sw", a.width + "px"); } head.style.left = (on ? a.left : 0) + "px"; H.classList.toggle("shire", on); },
+    dlina: t => Math.min(720, 460 + .45 * Math.hypot(o.px(HEAD[t]) - x, y)),
     // the other tenses, when the first light stands
     warm: () => build(want).then(() => { if (alive) Object.keys(FORM).forEach(build); }),
     /* q: srazu (no move), k (slower), tiho (reduced motion: the frame fades, the light changes place, the frame comes back) */
@@ -70,36 +75,45 @@ window.SvetRef = () => {
   const S = Svet(host, {r, y0: M ? (LOW ? 35 : h * .49) : 176, px: M ? x => W / 2 + (x - 185) * K : x => (x - 185) * .84 * K + 705 * SH, night: matchMedia("(prefers-color-scheme: dark)").matches});
   S.W = W; return window.vkS = S;
 };
+/* One light for two pages. The old page leaves the place, the size and the tense of its light (pageswap); the new page puts its own light exactly there,
+   and from the first frame of the change the light goes to its tense, by the same S.set as a press on a tense. The words change around it: the new page
+   opens from the light outwards (smena in verbs.css). Safari does not tell the new page where one came from, hence sessionStorage */
+const otkuda = () => { try { const m = JSON.parse(sessionStorage.getItem("svet") || "null"); return m && FORM[m.t] && m.at > performance.timeOrigin && Date.now() - m.at < 4000 && !tiho() ? m : null; } catch (_) { return null; } };
 window.SvetStart = () => {
-  const S = SvetRef(), t = H.dataset.t, nav = (performance.getEntriesByType("navigation")[0] || {}).type; let vk, was;
-  try { vk = JSON.parse(sessionStorage.getItem("vk")); } catch (_) {}
-  // coming from another verb's page (not from the list, which has a light of its own): the light starts where it stood there and travels to this tense
-  if (vk && FORM[vk.t] && vk.t !== t && vk.v !== decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "") && vk.go && Date.now() - vk.go < 20000 && !/back_forward|reload/.test(nav) && /\/verbisto\/conjugation\/[^/?#]+\//.test(document.referrer) && !tiho()) was = vk.t;
-  S.set(was || t, {srazu: 1});
-  if (was) S.build(t).then(() => setTimeout(() => { if (S.t === was) S.set(t); }, 160));
+  const S = SvetRef(), t = H.dataset.t, m = "onpagereveal" in window ? otkuda() : null;
+  if (m) { S.ot(m); S.build(t); } else S.set(t, {srazu: 1});
   return S;
 };
-
-/* list ↔ verb: the light crosses to the next page (::view-transition-*(svet) in verbs.css). It gets the name only for that one change of pages and only if
-   it is on screen on both, with the same picture and not under the sheet of the search; otherwise it goes and comes with the words, as everywhere else.
-   The old page leaves its tense in sessionStorage: Safari has the transition, but does not tell the new page where one came from */
-const LST = /^\/verbisto\/(conjugation|quiz)\/$/, GL = /^\/verbisto\/conjugation\/[^/]+\/$/;
-const imya = (e, ok) => {
-  const s = document.getElementById("svet1"), S = window.vkS; if (!s) return;
-  s.style.viewTransitionName = "";
-  const t = e.viewTransition && S && S.shown === S.t && s.getBoundingClientRect().bottom > 0 && !document.querySelector(".list.est") && ok(S.t) ? S.t : "";
-  if (t) s.style.viewTransitionName = "svet";
-  return t;
-};
+const ramka = () => document.getElementById("svet1") || document.getElementById("svet2");
+// the bar and the strip of the app are the same on both pages: they stand, the opening goes under them
+const imena = on => [[".bar", "shapka"], [".appbn", "polosa"]].forEach(([q, n]) => { const x = document.querySelector(q); if (x) x.style.viewTransitionName = on && x.getBoundingClientRect().bottom > 0 ? n : ""; });
 addEventListener("pageswap", e => {
-  const a = e.activation && e.activation.entry, to = a && a.url && new URL(a.url).pathname, lst = LST.test(location.pathname);
-  const t = imya(e, () => !to || LST.test(to) || lst && GL.test(to));
-  try { sessionStorage.setItem("svet", t ? JSON.stringify({t, lst}) : ""); } catch (_) {}
+  const s = ramka(), S = window.vkS; let m = null;
+  if (s) s.style.viewTransitionName = "";
+  imena(e.viewTransition);
+  if (s && !s.hidden && S && S.shown && e.viewTransition) {
+    m = S.mesto(); m.at = Date.now(); if (m.niz <= 0 || m.y < -m.r) m = null;
+    else if (document.querySelector(".list.est")) m.list = 1; // the light lies under the sheet of the search: the picture of the sheet stays whole
+    else s.style.viewTransitionName = "svet";
+  }
+  try { sessionStorage.setItem("svet", m ? JSON.stringify(m) : ""); } catch (_) {}
 });
 addEventListener("pagereveal", e => {
-  let o; try { o = JSON.parse(sessionStorage.getItem("svet") || "null"); sessionStorage.removeItem("svet"); } catch (_) {}
-  // the name goes when the light has arrived: the changes inside the page (to a rule and back) must not carry it
-  if (imya(e, t => o && o.t === t && (o.lst || LST.test(location.pathname)))) { const s = document.getElementById("svet1"), net = () => { s.style.viewTransitionName = ""; }; e.viewTransition.finished.then(net, net); }
+  const m = e.viewTransition && otkuda(), s = ramka(), S = window.vkS, C = H.classList, t = document.getElementById("svet1") ? H.dataset.t : window.vkT;
+  try { sessionStorage.removeItem("svet"); } catch (_) {}
+  C.remove("zhdet", "puti", "izlista");
+  if (!e.viewTransition) { if (S && t) S.set(t, {srazu: 1}); return; }
+  const vt = e.viewTransition, est = m && s && S && s.getBoundingClientRect().bottom > 0, c = est ? m : S ? S.mesto() : {x: innerWidth / 2, y: 0};
+  H.style.setProperty("--sx", c.x + "px"); H.style.setProperty("--sy", c.y + "px");
+  H.style.setProperty("--sr", Math.hypot(Math.max(c.x, innerWidth - c.x), Math.max(c.y, innerHeight - c.y)) + "px");
+  C.add("perehod", "bylo"); imena(1); const konec = () => { if (C.contains("shire")) S.shire(false); C.remove("perehod", "izlista", "puti"); imena(0); if (s) s.style.viewTransitionName = ""; };
+  vt.finished.then(konec, konec);
+  if (!est) { if (S && t) S.set(t, {srazu: 1}); return; }
+  if (s.id === "svet1" && m.x - m.r < s.getBoundingClientRect().left && innerWidth > 1099) S.shire(true);
+  S.ot(m); s.style.viewTransitionName = "svet"; C.add("puti", "nachalo"); C.toggle("zhdet", m.t !== t); C.toggle("izlista", !!m.list);
+  H.style.setProperty("--sd", S.dlina(t) + "ms"); // the pictures of the two pages are kept until the light has arrived
+  const poshel = () => { C.remove("zhdet", "nachalo"); S.set(t); };
+  vt.ready.then(poshel, poshel);
 });
 // a pressed row of a list stays dark until the new page is there; a return clears it before the first frame (pageshow: a browser without pagereveal)
 for (const n of ["pagereveal", "pageshow"]) addEventListener(n, () => document.querySelectorAll(".vl .zhmu,.try .zhmu").forEach(a => a.classList.remove("zhmu")));

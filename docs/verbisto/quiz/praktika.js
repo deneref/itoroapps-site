@@ -157,10 +157,10 @@ const mera = () => {
   const s2 = $("#svet2"), TB = W < 600 ? 44 : 54, hh = M ? TB + SP + 46 : 64 + SP + 106, r = M ? Math.min(48 * Math.min(CW / 370, 1.25), Math.max(20, SP * .5 + 8)) : 48 * 4.1 * SH * (.45 + .55 * SP / 420), t = S && S.t;
   if (S) S.destroy(); s2.replaceChildren(); s2.hidden = /bs/.test(prk.className); s2.style.height = hh + "px";
   S = Svet(s2, {r, y0: M ? SP * .5 + TB + 1 : SP * .5 + 62, px: x => M ? W / 2 + (x - 185) * CW / 370 : x * W / 370, night: DARK()});
-  if (t) S.set(t, {srazu: 1});
+  window.vkS = S; if (t) S.set(t, {srazu: 1});
 };
 const fit = () => { const o = $("#zerk"); if (!o) return; const L = $(".fld", prk); L.style.setProperty("--fz", "1em"); const w = o.scrollWidth, m = L.clientWidth; if (w > m) L.style.setProperty("--fz", Math.floor(100 * m / w) / 100 + "em"); };
-const svet = () => S.set(z().t.k, {tiho: TIHO()});
+const svet = () => S.set(window.vkT = z().t.k, {tiho: TIHO()});
 
 const kto = q => `<b lang="es">${PERSONS[q.i]}</b> &nbsp;·&nbsp; <b>${q.t.name.toLowerCase()}</b>`;
 const pole = () => {
@@ -207,10 +207,9 @@ const sprosi = (first1, zanovo) => {
   // a touch screen: the page must not take the focus itself, Safari gives no keyboard for it and then the first tap is lost
   if (!first1 && !zanovo || !matchMedia("(pointer:coarse)").matches) $("#in").focus({preventScroll: true});
   if (first1) { // the light comes from where it stood in the reference
-    const t = TIHO() || !otk || !D.tenses.some(x => x.k === otk) ? z().t.k : otk; S.set(t, {srazu: 1});
+    const t = window.vkT = z().t.k; S.set(t, {srazu: 1});
     // the words wait for the light a moment, not longer: usually they come together, on a slow line the light comes up after them, softly
     Promise.race([S.build(t), new Promise(r => setTimeout(r, 250))]).then(() => { H.classList.add("rdy"); S.warm(); });
-    if (t !== z().t.k) { S.build(z().t.k).then(() => setTimeout(() => S.t === t && svet(), 160)); }
   } else svet();
 };
 // the form stands in the field: delay — how long the mistake is still seen before it
