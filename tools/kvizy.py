@@ -205,12 +205,17 @@ def page_head(title, desc, url, crumbs, node, scripts="", banner=True):
 LUPA = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.9"/><path d="M13 13l4.6 4.6"/></svg>'
 
 
-def bar(search="/verbisto/conjugation/"):
-    """Site name, the search field (a plain GET form until the script takes it over) and the menu."""
+def poisk(search, cls="poisk", ph="Verb or form: ir, tuve, to go", data=""):
+    """The search field: a plain GET form until the script takes it over."""
+    return (f'<form class="{cls}"{data} role="search" action="{search}" method="get" autocomplete="off" data-s="{asset("/verbisto/conjugation/search.json")}" data-base="{search}">'
+            f'<div class="str">{LUPA}<input type="search" name="q" aria-label="Find a verb or any of its forms" placeholder="{ph}" '
+            f'autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div></form>')
+
+
+def bar(search="/verbisto/conjugation/", pole=True):
+    """Site name, the search field and the menu. The lists (pole=False) keep their field big under the title."""
     return (f'<header class="bar"><div class="w"><a class="wm" href="/" translate="no">itoro<i>·</i>apps</a>'
-            f'<form class="poisk" role="search" action="{search}" method="get" autocomplete="off" data-s="{asset("/verbisto/conjugation/search.json")}" data-base="{search}">'
-            f'<div class="str">{LUPA}<input type="search" name="q" aria-label="Find a verb or any of its forms" placeholder="Verb or form: ir, tuve, to go" '
-            f'autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></div></form>'
+            + (poisk(search) if pole else '') +
             '<nav aria-label="Site"><a class="app" href="/lexito/"><img src="/img/lexito-icon.webp" alt="" width="20" height="20"><span>léxito</span></a>'
             '<a class="app" href="/verbisto/"><img src="/img/verbisto-icon.webp" alt="" width="20" height="20"><span>verbisto</span></a><u></u>'
             '<a href="/blog/">blog</a><a href="/verbisto/conjugation/" aria-current="page">verbs</a></nav></div></header>\n')
@@ -457,18 +462,32 @@ def page(vid, v, made):
 def index(verbs, made, kind):
     quiz = kind == "quiz"
     base = "/verbisto/quiz/" if quiz else "/verbisto/conjugation/"
-    items = "".join(f'<li><a href="{base}{quote(m)}/"><b lang="es">{e(m)}</b> <span>{e(verbs[m]["en"])}</span></a></li>' for m in made)
+    letters = {}  # by the first letter, in the order of made
+    for m in made:
+        letters.setdefault(m[0].upper(), []).append(f'<li><a href="{base}{quote(m)}/"><b lang="es">{e(m)}</b> <span>{e(verbs[m]["en"])}</span></a></li>')
+    groups = "".join(f'<section><h2>{k}</h2><ul>{"".join(x)}</ul></section>' for k, x in letters.items())
     title = "Spanish verb quizzes" if quiz else "Spanish verb conjugation"
     dek = (f"Pick one of {len(made)} common verbs and type its forms, vosotros included. A mistake shows which part went wrong: the stem, the ending or the accent mark." if quiz else
            f"Every form of {len(made)} of the most used verbs, the way Spain speaks, vosotros included. The irregular parts are marked.")
     url = f"{SITE}{base}"
     crumb = f'<a href="/verbisto/">verbisto</a> / {"verb quizzes" if quiz else "conjugation"}'
-    body = (bar(base) + f'<main><div class="lh w"><h1>{title}</h1><a class="lupa" href="{base}" aria-label="Find a verb or form">{LUPA}</a>\n<p class="dek">{dek}</p></div>\n'
-            f'<ul class="vl w">{items}</ul></main>\n<footer class="w"><nav class="trail" aria-label="Breadcrumb">{crumb}</nav>{site_foot()}</footer>\n'
+    ph = "Verb: ir, tener, to go" if quiz else "Verb or form: ir, tuve, to go"
+    tryl = "".join(f'<a href="{base}{x}/" lang="es">{x}</a>' for x in ("ser", "estar", "tener", "ir", "hacer"))
+    tail = ('<p class="nazad w">First the forms? <a href="/verbisto/conjugation/">Spanish verb conjugation</a></p>' if quiz else
+            '\n<section class="next"><i class="cv" aria-hidden="true"></i><div class="tx"><div class="big">Type it yourself.</div>\n'
+            '<p>Every verb has its own practice: 12 questions, you type each form,<br class="d"> and a mistake shows which part is off.</p>'
+            '<a class="pill" href="/verbisto/quiz/">Pick a verb to practise</a></div></section>')
+    # the frame of the light stands as on a verb's page: a child of <main>, before the column
+    body = (bar(base, pole=False) + '<main><div class="svet" id="svet1" aria-hidden="true"></div><script>window.SvetStart&&SvetStart()</script>'
+            f'<div class="lh w"><h1>{title}</h1>\n<p class="dek">{dek}</p>\n'
+            + poisk(base, "poisk big", ph, ' data-ph="Verb: ir, tener, to go" data-ph-short="Verb"' if quiz else "")
+            + f'<a class="lupa pole" href="{base}" aria-label="Find a verb or form">{LUPA}<span>{ph}</span></a>\n<p class="try">Try:{tryl}</p></div>\n'
+            f'<div class="vl w">{groups}</div>{tail}</main>\n<footer class="w"><nav class="trail" aria-label="Breadcrumb">{crumb}</nav>{site_foot()}</footer>\n'
             f'<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
     return (page_head(f"{title}, vosotros included", dek, url, [(title, url)],
                       {"@type": "CollectionPage", "name": title, "description": dek, "mainEntity": {"@type": "ItemList", "numberOfItems": len(made),
-                       "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": m, "url": f"{SITE}{base}{quote(m)}/"} for k, m in enumerate(made)]}})
+                       "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": m, "url": f"{SITE}{base}{quote(m)}/"} for k, m in enumerate(made)]}},
+                      ('<script>document.documentElement.dataset.t="pret"</script>\n' if quiz else "") + ZARAN.replace("{SVETJS}", asset("/verbisto/conjugation/svet.js")))
             + f'<body class="lst">\n{body}</body>\n</html>\n')
 
 

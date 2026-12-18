@@ -92,8 +92,8 @@ return Poisk;
 /* ---------- the search: the field in the bar (from 1100) and the sheet (below) ---------- */
 const LUPA = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.9"/><path d="M13 13l4.6 4.6"/></svg>';
 const CLOSE = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>';
-const BAR = $(".bar form.poisk"), BASE = BAR ? BAR.dataset.base : "/verbisto/conjugation/";
-const holder = () => W < 341 ? "Verb or form" : "Verb or form: ir, tuve, to go";
+const BAR = $("form.poisk"), BASE = BAR ? BAR.dataset.base : "/verbisto/conjugation/";
+const holder = () => { const f = $("form.poisk"), d = f ? f.dataset : {}; return W < 341 ? d.phShort || "Verb or form" : d.ph || "Verb or form: ir, tuve, to go"; }; // the lists give their own hint (data-ph)
 let NAITI = null, loading = null; const waiting = [];
 // the index is fetched on the first touch of the field, not before
 const cargar = () => loading || (loading = fetch(BAR.dataset.s).then(r => r.json()).then(j => { NAITI = Poisk(j); waiting.splice(0).forEach(f => f()); }).catch(() => { loading = null; }));
@@ -165,7 +165,7 @@ function list() {
   const api = {get on() { return on; },
     otkr(b) {
       if (on) return; lupa = b; clearTimeout(tm); cargar(); if (!NAITI) waiting.push(o.ryad);
-      d.style.setProperty("--y", Math.max(6, b.getBoundingClientRect().top) + "px"); d.classList.remove("uhod", "srazu"); if (!d.classList.contains("zh")) d.sbros();
+      d.style.setProperty("--y", Math.max(6, (b.classList.contains("pole") ? $(".bar") : b).getBoundingClientRect()[b.classList.contains("pole") ? "bottom" : "top"]) + "px"); /* the field of a list is low on the page: the sheet opens under the bar, so the answers stay above the keyboard */ d.classList.remove("uhod", "srazu"); if (!d.classList.contains("zh")) d.sbros();
       on = true; d.classList.add("est"); i.focus({preventScroll: true}); // the focus goes in the tap itself: otherwise iOS shows no keyboard
       tm = setTimeout(() => { inert(true); istoriya(); mera(); }, 220);
     },
