@@ -73,8 +73,8 @@ window.SvetRef = () => {
 window.SvetStart = () => {
   const S = SvetRef(), t = H.dataset.t, nav = (performance.getEntriesByType("navigation")[0] || {}).type; let vk, was;
   try { vk = JSON.parse(sessionStorage.getItem("vk")); } catch (_) {}
-  // coming from another verb's page: the light starts where it stood there and travels to this tense
-  if (vk && FORM[vk.t] && vk.t !== t && vk.v !== decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "") && vk.go && Date.now() - vk.go < 20000 && !/back_forward|reload/.test(nav) && /\/verbisto\/conjugation\//.test(document.referrer) && !tiho()) was = vk.t;
+  // coming from another verb's page (not from the list, which has a light of its own): the light starts where it stood there and travels to this tense
+  if (vk && FORM[vk.t] && vk.t !== t && vk.v !== decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "") && vk.go && Date.now() - vk.go < 20000 && !/back_forward|reload/.test(nav) && /\/verbisto\/conjugation\/[^/?#]+\//.test(document.referrer) && !tiho()) was = vk.t;
   S.set(was || t, {srazu: 1});
   if (was) S.build(t).then(() => setTimeout(() => { if (S.t === was) S.set(t); }, 160));
   return S;
