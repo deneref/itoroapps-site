@@ -98,16 +98,23 @@ addEventListener("pageswap", e => {
   }
   try { sessionStorage.setItem("svet", m ? JSON.stringify(m) : ""); } catch (_) {}
 });
+const zan = document.createElement("i"); zan.className = "zanaves"; zan.setAttribute("aria-hidden", "true"); // the ring between the words of the two pages (verbs.css)
 addEventListener("pagereveal", e => {
+  // "back": Safari puts the place in the page back only after this moment, and here one must already know whether the light is on the screen
+  if (history.state && history.state.y && !scrollY) scrollTo(0, history.state.y);
   const m = e.viewTransition && otkuda(), s = ramka(), S = window.vkS, C = H.classList, t = document.getElementById("svet1") ? H.dataset.t : window.vkT;
   try { sessionStorage.removeItem("svet"); } catch (_) {}
   C.remove("zhdet", "puti", "izlista");
-  if (!e.viewTransition) { if (S && t) S.set(t, {srazu: 1}); return; }
-  const vt = e.viewTransition, est = m && s && S && s.getBoundingClientRect().bottom > 0, c = est ? m : S ? S.mesto() : {x: innerWidth / 2, y: 0};
+  // no change of pages (the browser skipped it): a page from the memory still has the names that pageswap gave it
+  if (!e.viewTransition) { imena(0); if (s) s.style.viewTransitionName = ""; if (S && t) S.set(t, {srazu: 1}); return; }
+  const vt = e.viewTransition, est = m && s && S && s.getBoundingClientRect().bottom > 0, c = {...(m || (S ? S.mesto() : {x: innerWidth / 2, y: 0}))};
+  // the new page opens from a light that is seen: the one of the page before, else its own. A list scrolled down has its light far above the screen:
+  // a circle from there would reach the screen late and cross it in a jump
+  c.y = Math.max(0, Math.min(innerHeight, c.y));
   H.style.setProperty("--sx", c.x + "px"); H.style.setProperty("--sy", c.y + "px");
   H.style.setProperty("--sr", Math.hypot(Math.max(c.x, innerWidth - c.x), Math.max(c.y, innerHeight - c.y)) + "px");
-  C.add("perehod", "bylo"); imena(1); const konec = () => { if (C.contains("shire")) S.shire(false); C.remove("perehod", "izlista", "puti"); imena(0); if (s) s.style.viewTransitionName = ""; };
-  vt.finished.then(konec, konec);
+  C.add("perehod", "bylo"); document.body.prepend(zan); imena(1); const konec = () => { if (C.contains("shire")) S.shire(false); C.remove("perehod", "idet", "izlista", "puti"); zan.remove(); imena(0); if (s) s.style.viewTransitionName = ""; };
+  vt.finished.then(konec, konec); vt.ready.then(() => C.add("idet"), () => {});
   if (!est) { if (S && t) S.set(t, {srazu: 1}); return; }
   if (s.id === "svet1" && m.x - m.r < s.getBoundingClientRect().left && innerWidth > 1099) S.shire(true);
   S.ot(m); s.style.viewTransitionName = "svet"; C.add("puti", "nachalo"); C.toggle("zhdet", m.t !== t); C.toggle("izlista", !!m.list);

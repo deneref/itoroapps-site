@@ -45,26 +45,35 @@ h1:focus,h2:focus{outline:0}
 @media(prefers-color-scheme:dark){::view-transition-group(svet){mix-blend-mode:screen}}
 ::view-transition-old(svet){animation:none;opacity:0}
 ::view-transition-new(svet){animation:none}
-/* the words: the new page opens from the light outwards. In front of it the old words go out, behind it the new ones come up: they never lie on each other */
+/* the words: the new page opens from the light outwards. In front of the edge the old words go out, behind it the new ones come up: they never lie on each other.
+   The old page stands whole, the new one lies over it in a circle, the soft edge is a ring of the paper's colour on a layer of its own between the words and the light (zanaves, svet.js).
+   No mask and no fade of the two pages: Safari draws a masked picture one frame late (the old page dropped out) and shows the end of a fade before its start (the new page flashed).
+   Nothing moves until the browser is ready: class idet */
 @property --otkr{syntax:"<length>";inherits:true;initial-value:0px}
 @keyframes otkr{from{--otkr:0px}to{--otkr:calc(var(--sr) + 150px)}}
-/* Safari draws the first frame before the mask and the animations are ready: in that frame the new page and the light from under the sheet are not there yet, hence opacity:0 in the rules themselves */
-@keyframes posle{0%,4%{opacity:0}8%,to{opacity:1}}
 @keyframes iz{from{opacity:0}to{opacity:1}}
+.zanaves{position:fixed;inset:0;pointer-events:none;view-transition-name:zanaves}
 .perehod::view-transition{background:var(--bg)}
-.perehod::view-transition-old(root){animation:420ms cubic-bezier(.3,0,.3,1) both otkr;-webkit-mask:radial-gradient(circle at var(--sx) var(--sy),transparent var(--otkr),#000 calc(var(--otkr) + 150px));mask:radial-gradient(circle at var(--sx) var(--sy),transparent var(--otkr),#000 calc(var(--otkr) + 150px))}
-.perehod::view-transition-new(root){opacity:0;animation:420ms cubic-bezier(.3,0,.3,1) both otkr,420ms linear both posle;-webkit-mask:radial-gradient(circle at var(--sx) var(--sy),#000 calc(var(--otkr) - 150px),transparent var(--otkr));mask:radial-gradient(circle at var(--sx) var(--sy),#000 calc(var(--otkr) - 150px),transparent var(--otkr))}
+.perehod::view-transition-old(root){animation:none}
+.perehod::view-transition-new(root){animation:none;opacity:0;clip-path:circle(var(--otkr) at var(--sx) var(--sy))}
+.perehod.idet::view-transition-new(root){opacity:1;animation:420ms cubic-bezier(.3,0,.3,1) both otkr}
+.perehod::view-transition-group(zanaves){animation:none;background:radial-gradient(circle at var(--sx) var(--sy),transparent calc(var(--otkr) - 150px),var(--bg) var(--otkr),transparent calc(var(--otkr) + 150px))}
+.perehod.idet::view-transition-group(zanaves){animation:420ms cubic-bezier(.3,0,.3,1) both otkr}
+::view-transition-group(svet),::view-transition-group(shapka),::view-transition-group(polosa){z-index:1} /* a light that only goes out lies below the new layers: the ring would whiten it */
+.perehod::view-transition-old(shapka),.perehod::view-transition-new(shapka){animation:none}
+.perehod::view-transition-new(shapka){opacity:0}
+.perehod.idet::view-transition-old(shapka){animation:240ms linear both ugas}
+.perehod.idet::view-transition-new(shapka){animation:240ms linear both proya}
 /* the bar and the strip of the app stand; only what is new in them comes up */
 ::view-transition-group(shapka),::view-transition-group(polosa),::view-transition-new(polosa){animation:none}
 ::view-transition-old(polosa){animation:none;opacity:0}
 ::view-transition-old(polosa):only-child{opacity:1}
 ::view-transition-old(shapka),::view-transition-new(shapka){mix-blend-mode:plus-lighter}
-::view-transition-old(shapka){animation:240ms linear both ugas}
-::view-transition-new(shapka){animation:240ms linear both proya}
 .bylo .appbn{animation:none}
 .perehod form.poisk .pan{transition:none!important}
 /* the light lay under the sheet of the search: it comes out from under it already moving */
-.izlista::view-transition-new(svet){opacity:0;animation:iz 160ms linear both}
+.izlista::view-transition-new(svet){opacity:0}
+.izlista.idet::view-transition-new(svet){animation:iz 160ms linear both}
 /* on its way the light may be above or below its frame. Not to the sides: a page that becomes wider cancels the transition on a phone */
 .puti .svet{overflow:visible;overflow-x:clip}
 /* from the practice, from 1100: the light stood to the left of its frame. For the way the frame is as wide as the window, and its soft left edge comes back at the end */

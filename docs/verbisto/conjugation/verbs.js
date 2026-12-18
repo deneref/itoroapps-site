@@ -23,7 +23,7 @@ const vt = f => {
   if (document.startViewTransition && !TIHO() && !document.hidden) { const v = document.startViewTransition(f); v.finished.catch(() => {}); v.ready.catch(() => {}); return v; }
   f(); B.animate([{opacity: 0}, {opacity: 1}], {duration: 160});
 };
-history.scrollRestoration = "manual";
+if (B.classList.contains("ref")) history.scrollRestoration = "manual"; // a list leaves it to the browser: with "manual" Safari brings a page from its memory back to the top
 const nav = (performance.getEntriesByType("navigation")[0] || {}).type;
 const VERB = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "");
 
@@ -156,6 +156,7 @@ function poisk(k) {
    of the cross lie one on the other. In the tap itself only the class and the focus change; what makes Safari think (inert, the history)
    waits for the end of the fade. */
 let LIST = null;
+if (!REF) addEventListener("pagehide", () => history.replaceState({...history.state, y: scrollY}, "")); // the place in a list, for "back" (pagereveal in svet.js)
 function list() {
   const d = document.createElement("div"); d.className = "poisk list"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Find a verb or form");
   d.innerHTML = '<div class="fon"></div>' + POLE(1); document.body.append(d);
