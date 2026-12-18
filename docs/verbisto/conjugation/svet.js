@@ -68,7 +68,7 @@ window.SvetRef = () => {
   const K = M ? Math.min(CW / 370, LOW ? 1.06 : 9) : 800 / 370 * SH, r = M ? (LOW ? 26 : Math.min(48 * K, 62)) : 48 * K * .77, h = LOW ? 74 : Math.round(r * 2.41), host = document.getElementById("svet1");
   host.style.height = M ? h + "px" : "";
   const S = Svet(host, {r, y0: M ? (LOW ? 35 : h * .49) : 176, px: M ? x => W / 2 + (x - 185) * K : x => (x - 185) * .84 * K + 705 * SH, night: matchMedia("(prefers-color-scheme: dark)").matches});
-  S.W = W; return S;
+  S.W = W; return window.vkS = S;
 };
 window.SvetStart = () => {
   const S = SvetRef(), t = H.dataset.t, nav = (performance.getEntriesByType("navigation")[0] || {}).type; let vk, was;
@@ -77,6 +77,30 @@ window.SvetStart = () => {
   if (vk && FORM[vk.t] && vk.t !== t && vk.v !== decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "") && vk.go && Date.now() - vk.go < 20000 && !/back_forward|reload/.test(nav) && /\/verbisto\/conjugation\//.test(document.referrer) && !tiho()) was = vk.t;
   S.set(was || t, {srazu: 1});
   if (was) S.build(t).then(() => setTimeout(() => { if (S.t === was) S.set(t); }, 160));
-  return window.vkS = S;
+  return S;
 };
+
+/* list ↔ verb: the light crosses to the next page (::view-transition-*(svet) in verbs.css). It gets the name only for that one change of pages and only if
+   it is on screen on both, with the same picture and not under the sheet of the search; otherwise it goes and comes with the words, as everywhere else.
+   The old page leaves its tense in sessionStorage: Safari has the transition, but does not tell the new page where one came from */
+const LST = /^\/verbisto\/(conjugation|quiz)\/$/, GL = /^\/verbisto\/conjugation\/[^/]+\/$/;
+const imya = (e, ok) => {
+  const s = document.getElementById("svet1"), S = window.vkS; if (!s) return;
+  s.style.viewTransitionName = "";
+  const t = e.viewTransition && S && S.shown === S.t && s.getBoundingClientRect().bottom > 0 && !document.querySelector(".list.est") && ok(S.t) ? S.t : "";
+  if (t) s.style.viewTransitionName = "svet";
+  return t;
+};
+addEventListener("pageswap", e => {
+  const a = e.activation && e.activation.entry, to = a && a.url && new URL(a.url).pathname, lst = LST.test(location.pathname);
+  const t = imya(e, () => !to || LST.test(to) || lst && GL.test(to));
+  try { sessionStorage.setItem("svet", t ? JSON.stringify({t, lst}) : ""); } catch (_) {}
+});
+addEventListener("pagereveal", e => {
+  let o; try { o = JSON.parse(sessionStorage.getItem("svet") || "null"); sessionStorage.removeItem("svet"); } catch (_) {}
+  // the name goes when the light has arrived: the changes inside the page (to a rule and back) must not carry it
+  if (imya(e, t => o && o.t === t && (o.lst || LST.test(location.pathname)))) { const s = document.getElementById("svet1"), net = () => { s.style.viewTransitionName = ""; }; e.viewTransition.finished.then(net, net); }
+});
+// a pressed row of a list stays dark until the new page is there; a return clears it before the first frame (pageshow: a browser without pagereveal)
+for (const n of ["pagereveal", "pageshow"]) addEventListener(n, () => document.querySelectorAll(".vl .zhmu,.try .zhmu").forEach(a => a.classList.remove("zhmu")));
 })();

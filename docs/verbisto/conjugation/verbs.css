@@ -38,6 +38,12 @@ h1:focus,h2:focus{outline:0}
 ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
 ::view-transition-old(root){animation:140ms linear both ugas}
 ::view-transition-new(root){animation:240ms linear 120ms both proya}
+/* list ↔ verb: the light crosses to the next page (the name is given in svet.js). One picture on both: no fade inside, it only travels */
+::view-transition-group(svet){animation-duration:520ms;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+::view-transition-old(svet){animation:none;opacity:0}
+::view-transition-new(svet){animation:none}
+/* the new page has no light for it: it goes as the words do */
+::view-transition-old(svet):only-child{animation:140ms linear both ugas;opacity:1}
 @keyframes ugas{to{opacity:0}}
 @keyframes proya{from{opacity:0}}
 @media(hover:hover) and (pointer:fine){.keys button:hover{background:color-mix(in srgb,var(--navy) 8%,var(--key))}.keys .go:hover,.pill:hover{background:color-mix(in srgb,var(--navy) 88%,#fff)}.next .pill:hover{background:#fff}}
@@ -553,13 +559,18 @@ html:not(.js) #prk{min-height:0}
 .vl a{display:flex;align-items:baseline;gap:10px;min-height:46px;padding:9px 0}
 .vl b{font:400 23px/1.2 var(--serif)}
 .vl span{font-size:14.5px;color:var(--q)}
-@media(hover:hover) and (pointer:fine){.vl a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+/* the plate under a row: nothing moves, only its opacity. The press shows at once and stays until the new page is there */
+.vl a,.try a{position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.vl a::before,.try a::before{content:"";position:absolute;inset:2px -12px;z-index:-1;border-radius:12px;background:var(--navy);opacity:0;transition:opacity 200ms linear}
+.try a::before{inset:4px 0;border-radius:10px}
+@media(hover:hover) and (pointer:fine){.vl a:hover::before,.try a:hover::before{opacity:.07;transition-duration:120ms}}
+.vl a:active::before,.try a:active::before,.vl a.zhmu::before,.try a.zhmu::before{opacity:.14;transition:none}
 .nazad{padding:10px 0 20px;font-size:16px}
 .nazad a{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media(max-width:1099px){
  .lh{padding-top:2px;padding-right:16px;min-height:0}
  .lh h1{font-size:48px;line-height:1.1;max-width:none}
- .lh .dek{font-size:15px;margin-top:14px}
+ .lh .dek{display:block;max-width:none;font-size:15px;margin-top:14px}
  .js .lh .poisk.big{display:none}
  .lh .poisk.big{width:100%;margin-top:18px}
  .lh .poisk.big input{height:54px;font-size:17px}

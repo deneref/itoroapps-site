@@ -89,6 +89,9 @@ const Poisk=D=>{
 return Poisk;
 })();
 
+// the lists: the pressed row stays dark until the new page is there (svet.js clears it on a return)
+document.addEventListener("click", e => { const a = e.target.closest(".vl a,.try a"); if (a && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) a.classList.add("zhmu"); });
+
 /* ---------- the search: the field in the bar (from 1100) and the sheet (below) ---------- */
 const LUPA = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.9"/><path d="M13 13l4.6 4.6"/></svg>';
 const CLOSE = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></svg>';
