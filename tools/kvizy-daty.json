@@ -41,7 +41,7 @@
 },
 "verbisto/conjugation/componer/": {
 "d": "2026-12-18",
-"h": "731c2e3473b94691"
+"h": "6e686eee7a6ae18e"
 },
 "verbisto/conjugation/comprar/": {
 "d": "2026-12-18",
@@ -69,11 +69,11 @@
 },
 "verbisto/conjugation/contener/": {
 "d": "2026-12-18",
-"h": "e4590836cac8f281"
+"h": "b00a612aa47c1cb6"
 },
 "verbisto/conjugation/convenir/": {
 "d": "2026-12-18",
-"h": "adf088d5b96f09c9"
+"h": "4dc840fe4531e930"
 },
 "verbisto/conjugation/crear/": {
 "d": "2026-12-18",
@@ -97,7 +97,7 @@
 },
 "verbisto/conjugation/decir/": {
 "d": "2026-12-18",
-"h": "10004fcb1d8baa86"
+"h": "f0b1f1d54b1edac6"
 },
 "verbisto/conjugation/dejar/": {
 "d": "2026-12-18",
@@ -113,11 +113,11 @@
 },
 "verbisto/conjugation/deshacer/": {
 "d": "2026-12-18",
-"h": "c126252d2138eee7"
+"h": "ff890766867829d2"
 },
 "verbisto/conjugation/detener/": {
 "d": "2026-12-18",
-"h": "1389bc1a7af4d376"
+"h": "b1d0c9d36cc7d809"
 },
 "verbisto/conjugation/devolver/": {
 "d": "2026-12-18",
@@ -173,11 +173,11 @@
 },
 "verbisto/conjugation/hacer/": {
 "d": "2026-12-18",
-"h": "f7499efde31424d7"
+"h": "0a0a3e2e4175ae99"
 },
 "verbisto/conjugation/imponer/": {
 "d": "2026-12-18",
-"h": "69d749f10a3f0ebc"
+"h": "69721ebdb259b73a"
 },
 "verbisto/conjugation/intentar/": {
 "d": "2026-12-18",
@@ -185,7 +185,7 @@
 },
 "verbisto/conjugation/intervenir/": {
 "d": "2026-12-18",
-"h": "21917adb4e1ee30a"
+"h": "722fe5a9fdd9b56b"
 },
 "verbisto/conjugation/introducir/": {
 "d": "2026-12-18",
@@ -217,7 +217,7 @@
 },
 "verbisto/conjugation/mantener/": {
 "d": "2026-12-18",
-"h": "1371847cf59a5d44"
+"h": "4d1ce48f5b0a25a9"
 },
 "verbisto/conjugation/mirar/": {
 "d": "2026-12-18",
@@ -229,7 +229,7 @@
 },
 "verbisto/conjugation/obtener/": {
 "d": "2026-12-18",
-"h": "6be37aa71505ea77"
+"h": "e4271dfbf0eaab0f"
 },
 "verbisto/conjugation/olvidar/": {
 "d": "2026-12-18",
@@ -269,11 +269,11 @@
 },
 "verbisto/conjugation/poder/": {
 "d": "2026-12-18",
-"h": "b648e9b445396529"
+"h": "b19110a76103efbc"
 },
 "verbisto/conjugation/poner/": {
 "d": "2026-12-18",
-"h": "9eea304e36f9db08"
+"h": "7a42298d0624f578"
 },
 "verbisto/conjugation/predecir/": {
 "d": "2026-12-18",
@@ -289,7 +289,7 @@
 },
 "verbisto/conjugation/prevenir/": {
 "d": "2026-12-18",
-"h": "5c8ed1e1b616c8b1"
+"h": "d044af2471471d35"
 },
 "verbisto/conjugation/producir/": {
 "d": "2026-12-18",
@@ -297,11 +297,11 @@
 },
 "verbisto/conjugation/proponer/": {
 "d": "2026-12-18",
-"h": "455bfda8b989ac8b"
+"h": "fd3cda367d961aae"
 },
 "verbisto/conjugation/querer/": {
 "d": "2026-12-18",
-"h": "bc8c526b1a38a152"
+"h": "f9ff4fd6dd5d3b40"
 },
 "verbisto/conjugation/realizar/": {
 "d": "2026-12-18",
@@ -337,7 +337,7 @@
 },
 "verbisto/conjugation/saber/": {
 "d": "2026-12-18",
-"h": "4203b99580ab641c"
+"h": "e9b06f1b1d6b07ce"
 },
 "verbisto/conjugation/sacar/": {
 "d": "2026-12-18",
@@ -345,11 +345,11 @@
 },
 "verbisto/conjugation/salir/": {
 "d": "2026-12-18",
-"h": "3c2981b6d06016df"
+"h": "319ab45f6872d6c8"
 },
 "verbisto/conjugation/satisfacer/": {
 "d": "2026-12-18",
-"h": "51e8f79d6556316a"
+"h": "93fd51fc16870415"
 },
 "verbisto/conjugation/seguir/": {
 "d": "2026-12-18",
@@ -373,15 +373,15 @@
 },
 "verbisto/conjugation/sostener/": {
 "d": "2026-12-18",
-"h": "74b9d78e7014454b"
+"h": "2e08eaf1b3e72ecb"
 },
 "verbisto/conjugation/suponer/": {
 "d": "2026-12-18",
-"h": "f1b105f71848f612"
+"h": "ada21e7a98040159"
 },
 "verbisto/conjugation/tener/": {
 "d": "2026-12-18",
-"h": "9b0e8f83e5b0f38f"
+"h": "128c9ae47616c495"
 },
 "verbisto/conjugation/terminar/": {
 "d": "2026-12-18",
@@ -421,7 +421,7 @@
 },
 "verbisto/conjugation/venir/": {
 "d": "2026-12-18",
-"h": "4355b93120902ad1"
+"h": "b61017cd6cb7fb38"
 },
 "verbisto/conjugation/ver/": {
 "d": "2026-12-18",
