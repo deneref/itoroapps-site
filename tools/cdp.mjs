@@ -21,10 +21,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let ws, id = 0, traceEv = [], traceDone; const wait = new Map();
 async function connect() {
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 300 && !ws; i++) {  // up to a minute: right after the Mac wakes or under load Chrome starts slowly (the article of 18.12 did not go out)
     try { const l = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); const p = l.find(t => t.type === 'page'); if (p) { ws = new WebSocket(p.webSocketDebuggerUrl); break } } catch { }
     await sleep(200);
   }
+  if (!ws) throw new Error('Chrome did not start in a minute');
   await new Promise(r => ws.onopen = r);
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id) }
     else if (m.method === 'Tracing.dataCollected') traceEv.push(...m.params.value); else if (m.method === 'Tracing.tracingComplete') traceDone && traceDone() };
