@@ -273,7 +273,7 @@ if (REF) (() => {
   const tab = $(".t1"); if (tab) { stolbec(tab); $$("th[data-t] button", tab).forEach(b => b.addEventListener("click", () => menyat(b.closest("th").dataset.t))); }
   $$(".names a").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); menyat(KOF[a.hash.slice(1)]); }));
   $$(".t1 tfoot a").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || M) return; e.preventDefault(); toRule(KOF[a.hash.slice(1)]); }));
-  $$(".pr .up").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); toTop(KOF[new URL(a.href).searchParams.get("t")]); }));
+  $$(".pr .up").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); toTop(a.closest(".band").dataset.t); }));
   bandH();
   if (hist && history.state && history.state.y) scrollTo(0, history.state.y);
   else if (hash && location.hash && !M) { const b = $(`.band[data-t=${hash}]`); scrollTo(0, b.getBoundingClientRect().top + scrollY - 24); const h = $("h2", b); h.tabIndex = -1; h.focus({preventScroll: true}); }

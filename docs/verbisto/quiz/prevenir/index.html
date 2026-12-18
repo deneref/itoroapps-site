@@ -19,9 +19,10 @@
 <script>(function(){var K={presente:"pres",indefinido:"pret",imperfecto:"impf",perfecto:"perf",pluscuamperfecto:"past",futuro:"fut"},h=document.documentElement;
 window.vkR=function(){var w=h.clientWidth,H=innerHeight,m=matchMedia("(max-width:1099px)").matches,b=m&&w>=600&&H<500,l=m&&(b||w<600&&H<620);
 h.classList.toggle("nizko",l);h.classList.toggle("bok",b);[["--W",w+"px"],["--cw",(m?Math.min(w,672):Math.min(1200,w-80))+"px"],["--s",Math.min(1,w/1440)],["--qx",Math.min(1.35,w/1440)]].forEach(function(x){h.style.setProperty(x[0],x[1])})};
+if(/^#t=/.test(location.hash))history.replaceState(history.state,"",location.pathname+"?"+location.hash.slice(1));
 h.classList.add("js");vkR();h.dataset.t=K[location.hash.slice(1)]||K[new URLSearchParams(location.search).get("t")]||"pres"})()</script>
 <script src="/verbisto/conjugation/svet.js?v=a988a23c"></script>
-<script src="/verbisto/quiz/praktika.js?v=dbf4cab7" defer blocking="render"></script>
+<script src="/verbisto/quiz/praktika.js?v=69a31554" defer blocking="render"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Verbisto", "item": "https://itoroapps.com/verbisto/"}, {"@type": "ListItem", "position": 2, "name": "Verb quizzes", "item": "https://itoroapps.com/verbisto/quiz/"}, {"@type": "ListItem", "position": 3, "name": "prevenir", "item": "https://itoroapps.com/verbisto/quiz/prevenir/"}]}, {"url": "https://itoroapps.com/verbisto/quiz/prevenir/", "inLanguage": "en", "isAccessibleForFree": true, "dateModified": "2026-12-18", "publisher": {"@type": "Organization", "name": "itoroapps", "url": "https://itoroapps.com/"}, "@type": "Quiz", "name": "Prevenir conjugation quiz", "educationalUse": "practice", "description": "Type every form of prevenir (to prevent) in the present, preterite, imperfect, present perfect, past perfect, future; a mistake shows which part went wrong.", "about": {"@type": "DefinedTerm", "name": "prevenir", "description": "to prevent", "inLanguage": "es", "url": "https://itoroapps.com/verbisto/conjugation/prevenir/", "inDefinedTermSet": "https://itoroapps.com/verbisto/conjugation/"}}]}</script>
 </head>
 <body class="pk">

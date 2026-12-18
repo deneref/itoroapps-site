@@ -138,11 +138,13 @@ def asset(path):
     return f"{path}?v={hashlib.sha256(p.read_bytes()).hexdigest()[:8]}"
 
 
+# Links in the HTML carry the tense as #t=: for a search engine ?t= is one more page to crawl (1300 of them), #t= is the same page. The page itself turns it into ?t=.
 # one line in <head>, before the first frame: what the page needs to start in the right place. Sizes, the tense (?t= and #),
 # the classes the stylesheet waits for. window.vkR runs again when the window is resized (verbs.js).
 HEAD_JS = """<script>(function(){var K={presente:"pres",indefinido:"pret",imperfecto:"impf",perfecto:"perf",pluscuamperfecto:"past",futuro:"fut"},h=document.documentElement;
 window.vkR=function(){var w=h.clientWidth,H=innerHeight,m=matchMedia("(max-width:1099px)").matches,b=m&&w>=600&&H<500,l=m&&(b||w<600&&H<620);
 h.classList.toggle("nizko",l);h.classList.toggle("bok",b);[["--W",w+"px"],["--cw",(m?Math.min(w,672):Math.min(1200,w-80))+"px"],["--s",Math.min(1,w/1440)],["--qx",Math.min(1.35,w/1440)]].forEach(function(x){h.style.setProperty(x[0],x[1])})};
+if(/^#t=/.test(location.hash))history.replaceState(history.state,"",location.pathname+"?"+location.hash.slice(1));
 h.classList.add("js");vkR();h.dataset.t=K[location.hash.slice(1)]||K[new URLSearchParams(location.search).get("t")]||"pres"})()</script>
 """
 # right under the table (desktop): the size of the forms and the columns are measured here, so the first frame is already right
@@ -380,12 +382,12 @@ def conj_page(vid, v, made):
         six = "\n".join(f'<p class="lf"><small>{PR[p]}</small> <span class="es" lang="es">{cell(tid, p)}</span></p>' for p in range(6))
         mates = [m for m in t["mates"] if m != vid and m in made][:6]
         same = (f'<p class="same"><span>Built the same way:</span>' + " ".join(
-            f'<a href="/verbisto/conjugation/{quote(m)}/?t={tid}" lang="es">{e(m)}</a>' for m in mates) + "</p>\n") if mates else ""
+            f'<a href="/verbisto/conjugation/{quote(m)}/#t={tid}" lang="es">{e(m)}</a>' for m in mates) + "</p>\n") if mates else ""
         bands.append(
             f'<section class="band {k}" id="{tid}" data-t="{k}" aria-labelledby="h-{tid}">\n<i class="cv" data-c="{k}" aria-hidden="true"></i>\n'
             f'<div class="tx"><div class="verh"><h2 id="h-{tid}">{n}<em lang="es">{ES[tid]}</em></h2>\n<p class="mean">{MEAN[tid]}</p>\n'
             f'<div class="six">{six}</div></div>\n<div class="nizh">\n{pravilo(inf, tid, t["group"], t["rule"], t["forms"], reg)}\n{same}'
-            f'<p class="pr"><a class="lnk" href="{quiz}?t={tid}">Practise the {n.lower()}</a><a class="lnk up" href="{here}?t={tid}">All forms ↑</a></p>\n</div></div>\n</section>\n')
+            f'<p class="pr"><a class="lnk" href="{quiz}#t={tid}">Practise the {n.lower()}</a><a class="lnk up" href="{here}#t={tid}">All forms ↑</a></p>\n</div></div>\n</section>\n')
     pill = f'<a class="pill" href="{quiz}"><span>Practise <span lang="es">{e(inf)}</span></span></a>'
     getapp = f'<a class="lnk" href="{store(vid, "conj")}">Get the Verbisto app</a>'
     go1 = (f'<div class="go1 w"><p>{"In colour: the part that breaks the regular -" + cls + " pattern." if odd_any else ""}</p><div>{getapp}{pill}</div></div>\n')

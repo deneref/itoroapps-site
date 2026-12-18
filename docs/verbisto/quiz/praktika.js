@@ -74,6 +74,7 @@ const prk = $("#prk"), f = $("#f");
 let W, M, LOW, BOK, SH, CW;
 const razmer = () => { window.vkR(); W = H.clientWidth; M = matchMedia("(max-width:1099px)").matches; BOK = M && W >= 600 && innerHeight < 500; LOW = M && (BOK || W < 600 && innerHeight < 620); SH = Math.min(1, W / 1440); CW = M ? Math.min(W, 672) : Math.min(1200, W - 80); };
 razmer();
+if (/^#t=/.test(location.hash)) history.replaceState(history.state, "", location.pathname + "?" + location.hash.slice(1)); // the links carry #t= (see kvizy.py)
 const only = D.tenses.find(t => t.id === new URLSearchParams(location.search).get("t"));
 let ZAD = raund(D.tenses, only ? only.id : "").map(q => { const t = D.tenses[q.t]; return {t, i: q.i, f: t.forms[q.i], html: t.h[q.i], ph: D.phrase[t.id + ":" + q.i]}; });
 const ALL = ZAD.slice();

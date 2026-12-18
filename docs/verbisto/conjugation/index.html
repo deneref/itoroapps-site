@@ -20,6 +20,7 @@
 <script>(function(){var K={presente:"pres",indefinido:"pret",imperfecto:"impf",perfecto:"perf",pluscuamperfecto:"past",futuro:"fut"},h=document.documentElement;
 window.vkR=function(){var w=h.clientWidth,H=innerHeight,m=matchMedia("(max-width:1099px)").matches,b=m&&w>=600&&H<500,l=m&&(b||w<600&&H<620);
 h.classList.toggle("nizko",l);h.classList.toggle("bok",b);[["--W",w+"px"],["--cw",(m?Math.min(w,672):Math.min(1200,w-80))+"px"],["--s",Math.min(1,w/1440)],["--qx",Math.min(1.35,w/1440)]].forEach(function(x){h.style.setProperty(x[0],x[1])})};
+if(/^#t=/.test(location.hash))history.replaceState(history.state,"",location.pathname+"?"+location.hash.slice(1));
 h.classList.add("js");vkR();h.dataset.t=K[location.hash.slice(1)]||K[new URLSearchParams(location.search).get("t")]||"pres"})()</script>
 <script>(function(){var u=navigator.userAgent;try{if((/iPhone|iPod|iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1)&&!localStorage.getItem("appbanner-6836263523"))document.documentElement.classList.add("bn-mesto")}catch(_){}})()</script>
 <script>(function(t,n){["-a",""].concat({pres:["1","2"],impf:["1","2","3"],past:["1"]}[t]||[]).forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="/verbisto/conjugation/svet/"+t+x+n+".avif";l.type="image/avif";document.head.appendChild(l)})})(document.documentElement.dataset.t,matchMedia("(prefers-color-scheme:dark)").matches?"-n":"")</script>
@@ -36,6 +37,6 @@ h.classList.add("js");vkR();h.dataset.t=K[location.hash.slice(1)]||K[new URLSear
 <section class="next"><i class="cv" aria-hidden="true"></i><div class="tx"><div class="big">Type it yourself.</div>
 <p>Every verb has its own practice: 12 questions, you type each form,<br class="d"> and a mistake shows which part is off.</p><a class="pill" href="/verbisto/quiz/">Pick a verb to practise</a></div></section></main>
 <footer class="w"><nav class="trail" aria-label="Breadcrumb"><a href="/verbisto/">verbisto</a> / conjugation</nav><p class="site"><span>itoro·apps — independent iPhone apps for Spain Spanish · <a href="/about/">About</a> · <a href="/legal/">Legal notice</a></span> <span>No cookies, no analytics on this site.</span></p></footer>
-<script src="/verbisto/conjugation/verbs.js?v=3ad2f3f3" defer></script>
+<script src="/verbisto/conjugation/verbs.js?v=26c723ef" defer></script>
 </body>
 </html>
