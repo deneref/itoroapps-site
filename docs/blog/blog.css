@@ -1,6 +1,7 @@
 /* itoroapps blog — tools/blog.py. System fonts only, no external requests. */
 :root{
-  --bg:#fbfaf7; --text:#1c1b19; --muted:#6b6862; --line:#e4e1da; --accent:#8a3b12; --panel:#f3f1ec;
+  --bg:#f8f7f5; /* with the grain of the paper over it (lamina.css) the eye sees #F6F5F2, the ground of the verb pages and of the app */
+  --text:#1c1b19; --muted:#6b6862; --line:#e4e1da; --accent:#8a3b12; --panel:#f3f1ec;
   --field:#1b1916; --field-2:#24211d; --f-text:#ecebe8; --f-muted:#aaa69e;
   --lx:#A61E22; --vb:#12354E; --vb-mark:#19709A; --hl:#1F7FAE1f;
   --sans:-apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", sans-serif;
