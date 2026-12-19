@@ -2,9 +2,11 @@
    Nothing else is touched: a trackpad and a Magic Mouse scroll by themselves, Windows, Linux and Firefox have their own smoothing. */
 (() => {
 if (!/^Mac/.test(navigator.platform) || navigator.maxTouchPoints > 1 || /Firefox/.test(navigator.userAgent)) return;
-const tiho = matchMedia("(prefers-reduced-motion: reduce)"), H = document.documentElement, W = 16; // W: how firm the glide is, 1/s
-// macOS counts the notches of a wheel in steps of 4.000244140625 px (0.1 of a line, 40 px); a trackpad sends whole pixels
-const mysh = e => { const k = Math.abs(e.deltaY) / 4.000244140625; return e.deltaMode === 0 && k > .5 && e.deltaY % 1 !== 0 && Math.abs(k - Math.round(k)) < 1e-4; };
+const tiho = matchMedia("(prefers-reduced-motion: reduce)"), H = document.documentElement, W = 12; // W: how firm the glide is, 1/s
+// macOS speeds a wheel up by itself: 4.0002, 34.423, 94.406… px. A movement of a wheel always begins with a broken number, a trackpad sends whole pixels (or halves).
+// The first event of a movement decides for all of it: later ones may be whole by chance
+let mysh = false, bylo = -1e9;
+const kto = e => { const t = e.timeStamp; if (t - bylo > 250) mysh = e.deltaMode === 0 && !e.deltaX && e.deltaY * 2 % 1 !== 0; bylo = t; return mysh; };
 // a list inside the page that can still scroll that way takes the wheel itself
 const vnutri = (n, d) => { for (; n && n !== document.body && n !== H; n = n.parentElement) if (n.scrollHeight > n.clientHeight && /auto|scroll/.test(getComputedStyle(n).overflowY)
   && (getComputedStyle(n).overscrollBehaviorY !== "auto" || (d < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1))) return true; return false; };
@@ -19,7 +21,8 @@ const shag = t => {
   id = konec ? 0 : requestAnimationFrame(shag);
 };
 addEventListener("wheel", e => {
-  if (e.defaultPrevented || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || tiho.matches || !mysh(e)) return stop();
+  const m = kto(e);
+  if (e.defaultPrevented || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || tiho.matches || !m) return stop();
   if (vnutri(e.target, e.deltaY)) return;
   e.preventDefault();
   if (!id) { x = cel = stoit = scrollY; v = 0; t0 = performance.now(); id = requestAnimationFrame(shag); }
