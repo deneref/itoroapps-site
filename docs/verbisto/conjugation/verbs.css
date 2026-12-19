@@ -642,3 +642,17 @@ html:not(.js) #prk{min-height:0}
 .bok .lh h1{font-size:34px}
 .bok .lh .dek{display:none}
 .lh .lupa.pole span{overflow:hidden;text-overflow:ellipsis}
+/* ---- the picture of the verb: after the tenses, before the dark band ---- */
+.kart{display:grid;grid-template-columns:320px minmax(0,1fr);gap:64px;align-items:center;padding:70px 0 40px}
+.kart img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--edge),0 18px 50px rgba(18,53,78,.1)}
+.kart h2{font-size:46px;line-height:1.08;text-wrap:balance}
+.kart p{font-size:17px;margin:12px 0 20px;max-width:30em}
+@media(max-width:1099px){
+ .kart{grid-template-columns:260px minmax(0,1fr);gap:36px;padding:30px 16px 24px}
+ .kart h2{font-size:34px}
+ .kart p{font-size:16px;margin:8px 0 6px}
+ .kart .lnk{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:599px){.kart{grid-template-columns:minmax(0,1fr);gap:12px}.kart div{order:-1}}
+@media(max-width:340px){.kart h2{font-size:29px}}
+@media(prefers-color-scheme:dark){.kart img{filter:brightness(.94);box-shadow:none}}

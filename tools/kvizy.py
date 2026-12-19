@@ -172,7 +172,7 @@ ZARAN = r'''<script>(function(){var u=navigator.userAgent;try{if((/iPhone|iPod|i
 '''
 
 
-def page_head(title, desc, url, crumbs, node, scripts="", banner=True):
+def page_head(title, desc, url, crumbs, node, scripts="", banner=True, og=None):
     """The <head> every page of the section shares: titles, canonical, social tags, the stylesheet, JSON-LD."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
     banner = '<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>\n' if banner else ""  # the practice pages have no banner: it takes 65 px from the exercise
@@ -199,7 +199,8 @@ def page_head(title, desc, url, crumbs, node, scripts="", banner=True):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/verbisto/img/og-en.jpg">
+<meta property="og:image" content="{og or SITE + '/verbisto/img/og-en.jpg'}">
+<meta name="robots" content="max-image-preview:large">
 {banner}{HEAD_JS}{scripts}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 """
@@ -396,22 +397,33 @@ def conj_page(vid, v, made):
     h1 = (f'<div class="h1 w"><div class="l"><h1><span lang="es">{e(inf.capitalize())}</span><span class="chit"> conjugation</span></h1>\n'
           f'<p class="dek">{intro(v, short)}</p></div>\n<a class="lupa" href="/verbisto/conjugation/" aria-label="Find a verb or form">{LUPA}</a>\n'
           f'<div class="imena" aria-live="polite">{captions}</div></div>\n')
-    nxt = next_band(vid, v, tl, quiz)
+    nxt, card = next_band(vid, v, tl, quiz), kart(vid, v)
+    pics = f"{SITE}/verbisto/conjugation/img/{quote(vid)}"
     url = f"{SITE}/verbisto/conjugation/{vid}/"
     tnames = ", ".join(n.lower() for _, n, _ in tl)
     top = ", ".join(n.lower() for tid, n, _ in tl if tid in ("presente", "indefinido", "imperfecto"))
     crumb = f'<a href="/verbisto/">verbisto</a> / <a href="/verbisto/conjugation/">conjugation</a> / <span lang="es">{e(inf)}</span>'
     body = ('<div class="pg">' + bar() + f'<main>\n{h1}<nav class="names" aria-label="Tenses">{names}</nav>\n<div class="svet" id="svet1" aria-hidden="true"></div><script>window.SvetStart&&SvetStart()</script>\n'
             f'<p class="sr" id="skaz" role="status"></p>\n{table}{go1}{FIT_JS}<div class="stek">\n{"".join(bands)}{cta}</div>\n</main></div>\n'
-            f'{nxt}{app_box(vid, v, "conj")}{reads(vid, v)}{sources(vid, v, crumb)}'
+            f'{card}{nxt}{app_box(vid, v, "conj")}{reads(vid, v)}{sources(vid, v, crumb)}'
             f'<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
     return (page_head(f"{inf.capitalize()} conjugation: {top}, vosotros included",
                       f"All forms of {inf} ({v['en']}) in the {tnames}, the way Spain uses it. The irregular parts are marked.",
                       url, [("Conjugation", f"{SITE}/verbisto/conjugation/"), (inf, url)],
                       {"@type": "LearningResource", "name": f"{inf.capitalize()} conjugation", "description": short,
-                       "learningResourceType": "conjugation table", "educationalUse": "reference",
+                       "learningResourceType": "conjugation table", "educationalUse": "reference", **({"image": f"{pics}-conjugation.webp"} if card else {}),
                        "teaches": f"All forms of the Spanish verb {inf} ({v['en']}) in the {tnames}, as used in Spain, vosotros included",
-                       "about": verb_term(vid, v)}, ZARAN.replace("{SVETJS}", asset("/verbisto/conjugation/svet.js"))) + f'<body class="ref">\n{body}</body>\n</html>\n')
+                       "about": verb_term(vid, v)}, ZARAN.replace("{SVETJS}", asset("/verbisto/conjugation/svet.js")), og=f"{pics}-og.jpg" if card else None) + f'<body class="ref">\n{body}</body>\n</html>\n')
+
+
+def kart(vid, v):
+    """The card: one picture with all the forms, to save and for image search (drawn by tools/karty/sborka.py)."""
+    if not (REF / "img" / f"{vid}-conjugation.webp").exists():
+        return ""
+    f, inf = f"/verbisto/conjugation/img/{quote(vid)}-conjugation", e(v["inf"].capitalize())
+    return (f'<section class="kart w" aria-labelledby="h-kart"><img src="{f}.webp" alt="{inf} ({e(v["en"])}) conjugation chart: present, preterite, imperfect, future, '
+            f'present perfect and past perfect, vosotros included" width="1000" height="1500" loading="lazy" decoding="async"><div><h2 id="h-kart"><span lang="es">{inf}</span> conjugation chart</h2>'
+            f'<p>All six tenses in one picture, vosotros included.</p><a class="lnk" href="{f}.jpg" download>Save the picture</a></div></section>\n')
 
 
 def next_band(vid, v, tl, quiz):
@@ -547,7 +559,10 @@ def main(args):
     sm = OUT.parent / "sitemap.xml"  # quiz/conjugation lines rebuilt, the rest kept
     keep = [l for l in sm.read_text(encoding="utf-8").splitlines()
             if "/verbisto/quiz/" not in l and "/verbisto/conjugation/" not in l and l.strip() != "</urlset>"]
-    lines = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc><lastmod>{dates[f'verbisto/{k}/{m}']['d']}</lastmod></url>"  # oír → o%C3%ADr: sitemaps want escaped URLs
+    pic = lambda k, m: (f"<image:image><image:loc>{SITE}/verbisto/conjugation/img/{quote(m[:-1])}-conjugation.webp</image:loc></image:image>"
+                        if k == "conjugation" and m and (REF / "img" / f"{m[:-1]}-conjugation.webp").exists() else "")
+    keep = [l.replace("<urlset ", '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ') if l.startswith("<urlset ") and "xmlns:image" not in l else l for l in keep]
+    lines = [f"  <url><loc>{SITE}/verbisto/{k}/{quote(m)}</loc><lastmod>{dates[f'verbisto/{k}/{m}']['d']}</lastmod>{pic(k, m)}</url>"  # oír → o%C3%ADr: sitemaps want escaped URLs
              for k in ("conjugation", "quiz") for m in ["", *(f"{x}/" for x in made)]]
     text = "\n".join(keep + lines + ["</urlset>"]) + "\n"
     if sm.read_text(encoding="utf-8") != text:
@@ -571,6 +586,10 @@ def main(args):
         ll.write_text(text, encoding="utf-8")
     print(f"{len(made)} verbs, {2 * len(made) + 2} pages; addition: {load.report['forms_checked']} forms checked, "
           f"{len(load.report['in_both_kept_from_app'])} tenses in both (app kept)")
+    sys.path.insert(0, str(Path(__file__).parent / "karty"))
+    import sborka
+    if old := sborka.starye({m: (REF / m / "index.html").read_text(encoding="utf-8") for m in made}):
+        print("cards to redraw (tools/karty/sborka.py, then this again):", " ".join(old))
 
 
 if __name__ == "__main__":

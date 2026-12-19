@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Карточка спряжения</title>
+<!-- Открывать через sborka.py: формы берутся со страницы глагола, /conjugation/<v>/index.html. Адрес: karta.html?v=tener -->
+<style>
+@font-face{font-family:Manrope;src:url(/fonts/Manrope.woff2);font-weight:200 800}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#1C1C1C;--q:#555B60;--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif}
+[data-t=pres]{--c:#9C2FA6;--tint:#FAEAFA}[data-t=pret]{--c:#A15E00;--tint:#FFF0DF}[data-t=impf]{--c:#5428E1;--tint:#EFEAFF}
+[data-t=perf]{--c:#007B75;--tint:#E0F5EE}[data-t=past]{--c:#BE1C68;--tint:#FFE9EE}[data-t=fut]{--c:#1636D8;--tint:#E6F0FF}
+body{width:1000px;height:1500px;overflow:hidden;background:#F6F5F2}
+#k{position:relative;width:1000px;height:1500px;overflow:hidden;background:#F6F5F2;color:var(--ink);font-family:Manrope;-webkit-font-smoothing:antialiased}
+#svet{position:absolute;inset:0}#svet img{position:absolute;max-width:none}
+h1{position:absolute;left:56px;top:0;font:400 100px/1 var(--serif);letter-spacing:-.02em}
+h1 span{position:absolute;left:0;white-space:nowrap;line-height:1}
+.en{position:absolute;white-space:nowrap;font:600 36px/1 Manrope}
+.b{position:absolute;left:60px;width:884px;display:grid;grid-template-columns:174px auto auto;justify-content:start}
+.l p{height:42px;font:500 24px/42px Manrope;color:var(--q);white-space:nowrap}
+.l{padding-top:48px}
+.v{position:relative;padding:0 22px;white-space:nowrap}
+.v.on::before{content:"";position:absolute;inset:-12px 0 -14px;border-radius:30px;background:var(--tint)}
+.v>*{position:relative}
+/* имя каждого времени в капсуле его цвета, у выделенного времени капсула залита цветом круга (--s, средний цвет круга из risuy.mjs) */
+[data-t=pres]{--s:#EE93EC}[data-t=pret]{--s:#FFB84C}[data-t=impf]{--s:#A183FF}[data-t=perf]{--s:#4FD0A0}[data-t=past]{--s:#FF86A8}[data-t=fut]{--s:#6DB2FF}
+.v h2{height:48px;font:800 25px/40px Manrope;color:var(--c);letter-spacing:-.01em}
+.v h2 span{display:inline-block;height:40px;margin-left:-13px;padding:0 13px;border-radius:20px;background:color-mix(in srgb,var(--s) 38%,#F6F5F2)}
+.v.on h2 span{background:var(--s);color:var(--ink)}
+.v h2 i{font:500 18px Manrope;color:var(--q);margin-left:8px;letter-spacing:0}
+.v p{height:42px;font:400 var(--ff)/42px var(--serif);letter-spacing:-.005em}
+.v b{font-weight:600;color:var(--c)}
+p.g{margin-top:10px}
+.niz{position:absolute;left:60px;right:56px;bottom:32px;display:flex;justify-content:space-between;align-items:baseline;font:500 20px/1 Manrope;color:var(--q)}
+.niz b{font:700 25px/1 Manrope;color:var(--ink)}
+/* ?og=1: картинка для ссылок, 1200x630. Верх тот же, внизу одно выделенное время, по три формы в ряд */
+#k.og{width:1200px;height:630px}body:has(.og){width:1200px;height:630px}
+.og .v{position:absolute;left:34px;top:370px;width:1132px;height:236px;padding:0 26px;--ff:38px}
+.og .v.on::before{inset:0}
+.og .v h2{height:66px;padding-top:16px}
+.og .v div{display:grid;grid-template-columns:repeat(3,1fr)}
+.og .v p{margin:0;height:78px;line-height:44px}
+.og .v p small{display:block;font:500 21px/26px Manrope;color:var(--q);letter-spacing:0}
+.og .niz{left:auto;right:60px;top:394px;bottom:auto}.og .niz span{display:none}
+</style>
+<div id="k"></div>
+<script>
+const $=(q,r=document)=>r.querySelector(q), RYAD=[["pres","pret"],["impf","fut"],["perf","past"]], Y=[430,770,1110];
+// круги приложения: картинка, сдвиг в радиусах, сила, отражение (svet.js сайта); MESTO — место главного круга в кадре, доли ширины
+const FORM={pres:[["",0,1],["1",-.75,.46],["1",.75,.46,1],["2",-1.5,.26],["2",1.5,.26,1]],pret:[["",0,1]],impf:[["",0,.79],["1",-25/48,.64],["2",-50/48,.49],["3",-75/48,.34]],perf:[["",0,1]],past:[["",0,1],["1",88/48,.32]],fut:[["",0,1]]};
+const MESTO={pres:.6,pret:.6,impf:.7,perf:.45,past:.5,fut:.75};
+const OG=new URLSearchParams(location.search).has("og"), W=OG?1200:1000, PR=W-56; $("#k").className=OG?"og":""; // PR: правый край текста
+window.karta=async v=>{
+  const d=new DOMParser().parseFromString(await(await fetch(`/conjugation/${encodeURIComponent(v)}/index.html`)).text(),"text/html"), T=$(".t1",d), cols={};
+  T.querySelectorAll("thead th[data-t]").forEach(h=>{const t=h.dataset.t;cols[t]={en:$("span",h).textContent,es:$("small",h).textContent,f:[...T.querySelectorAll(`tbody td[data-t=${t}]`)].map(c=>c.innerHTML)}});
+  // свет стоит в том времени, где глагол ломается сильнее всего: сначала число форм, потом число букв (в составных временах ломается одно причастие, буквы не считаем). Правильный глагол: Present
+  const sila=t=>{const b=[...T.querySelectorAll(`tbody td[data-t=${t}]`)].map(c=>[...c.querySelectorAll("b")].map(x=>x.textContent).join("").length);return b.filter(Boolean).length*100+(t=="perf"||t=="past"?0:b.reduce((a,c)=>a+c,0))};
+  const on=["pres","pret","impf","fut","perf","past"].reduce((a,t)=>sila(t)>sila(a)?t:a), lica=[...T.querySelectorAll("tbody th")].map(x=>x.textContent);
+  const R=195,cx=W*MESTO[on],cy=OG?204:222,E=1.4,im=(n,l,t,w,h,o,z)=>`<img src="svet/${n}.webp" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;opacity:${o}${z?";transform:scaleX(-1)":""}">`;
+  const len=on=="perf"?121/48*R:0;
+  const svet=im(on+"-a",cx-5.5*R,cy-1.8*R,10*R,3.6*R,1)+FORM[on].slice().reverse().map(([n,dx,o,z])=>im(on+n,cx+dx*R-E*R,cy-E*R,2*E*R+len,2*E*R,o,z)).join("");
+  const word=$("h1 [lang]",d).textContent;
+  const kol=t=>`<div class="v${t==on?" on":""}" data-t="${t}"><h2><span>${cols[t].en}</span><i lang="es">${cols[t].es}</i></h2>${cols[t].f.map((f,i)=>`<p lang="es"${i==3?' class="g"':""}>${f}</p>`).join("")}</div>`;
+  $("#k").innerHTML=`<div id="svet">${svet}</div><h1><span id="slovo" lang="es">${word}</span><span id="conj">conjugation</span></h1><p class="en">${$(".dek .en",d).textContent}</p>`
+   +(OG?`<div class="v on" data-t="${on}"><h2><span>${cols[on].en}</span><i lang="es">${cols[on].es}</i></h2><div>${cols[on].f.map((f,i)=>`<p lang="es"><small>${lica[i]}</small>${f}</p>`).join("")}</div></div>`:RYAD.map((r,j)=>`<div class="b" style="top:${Y[j]}px"><div class="l">${lica.map((l,i)=>`<p${i==3?' class="g"':""}>${l}</p>`).join("")}</div>${r.map(kol).join("")}</div>`).join(""))
+   +`<div class="niz"><span>${$(".go1 p",d).textContent.trim().replace("In colour: the part that breaks","Coloured letters break")}</span><b>itoroapps.com</b></div>`;
+  // слово во всю ширину, если длинное; перевод стоит на строке «conjugation», длинный мельче
+  await Promise.all([document.fonts.load("600 36px Manrope"),document.fonts.ready]);
+  const Y2=OG?324:346,S=$("#slovo"),C=$("#conj"),P=$(".en"),niz=(e,fs,y)=>{e.style.fontSize=fs+"px";e.style.top="0";const r=document.createElement("i");r.style.cssText="display:inline-block;width:0;height:0";e.append(r);const b=r.getBoundingClientRect().bottom;r.remove();e.style.top=y-b+"px"};
+  let fs=232;niz(S,fs,OG?216:236);while(S.getBoundingClientRect().right>PR)niz(S,--fs,OG?216:236);
+  niz(C,88,Y2);const L=C.getBoundingClientRect().right+26;P.style.left=L+"px";let f=38;niz(P,f,Y2);while(P.getBoundingClientRect().right>PR)niz(P,--f,Y2);
+  if(OG){await Promise.all([...document.images].map(i=>i.decode()));return {v,on,fs,f,ff:38}}
+  // вторые столбцы трёх рядов стоят на одной линии
+  const V=[...document.querySelectorAll(".v")], m=k=>Math.max(...V.filter((_,i)=>i%2==k).map(x=>x.scrollWidth)); let ff=36,a,b;
+  do{$("#k").style.setProperty("--ff",ff+"px");document.querySelectorAll(".b").forEach(e=>e.style.gridTemplateColumns="174px max-content max-content");a=m(0);b=m(1);ff-=.5}while(a+b>731&&ff>30); // самые длинные глаголы чуть мельче
+  const x=Math.max(0,Math.min(46,(732-a-b)/2));
+  document.querySelectorAll(".b").forEach(e=>e.style.gridTemplateColumns=`174px ${a+x}px ${b+x}px`);
+  await Promise.all([...document.images].map(i=>i.decode())); return {v,on,fs,f,a,b,ff:ff+.5};
+};
+const vse=new URLSearchParams(location.search).get("vse"); // ?vse=ir,ser: проверка, proverka.py
+const otchet=async()=>{for(const v of vse.split(",")){
+  const i=await karta(v), K=$("#k"), T=[...K.querySelectorAll("h1 span,.en,.l p,.v h2,.v p:not(:has(small)),.v small,.niz>*")].concat(OG?[...K.querySelectorAll(".v p")].map(p=>{const s=document.createElement("span");s.append(...[...p.childNodes].slice(1));p.append(s);return s}):[]).filter(e=>e.textContent&&e.offsetWidth).map(e=>{const g=document.createRange();g.selectNodeContents(e);const q=g.getBoundingClientRect();return {t:e.textContent,l:q.left,r:q.right,y:q.top+q.height*.28,n:q.bottom-q.height*.28,e}}), bad=[];
+  for(const a of T){if(a.l<40||a.r>W-40||a.n>(OG?610:1480)||a.y<40)bad.push(["за полем",a.t,a.l|0,a.r|0]);for(const b of T)if(a!==b&&a.t<=b.t&&a.l<b.r+6&&b.l<a.r+6&&a.y<b.n&&b.y<a.n)bad.push(["налезает",a.t,b.t])}
+  const on=$(".v.on");for(const p of on.querySelectorAll("p,h2")){const g=document.createRange();g.selectNodeContents(p);if(g.getBoundingClientRect().right>on.getBoundingClientRect().right-12)bad.push(["за плашкой",p.textContent])}
+  const formy={};K.querySelectorAll(".v").forEach(x=>formy[x.dataset.t]=[...x.querySelectorAll("p")].map(p=>(p.querySelector("span")||p).innerHTML));
+  await fetch("/otchet",{method:"POST",body:JSON.stringify({...i,bad,formy,en:$(".en").textContent,slovo:$("#slovo").textContent,imena:Object.fromEntries([...K.querySelectorAll(".v")].map(x=>[x.dataset.t,$("h2",x).firstChild.textContent])),lica:[...K.querySelectorAll(".b .l p,.v small")].map(p=>p.textContent)})});
+ }await fetch("/otchet",{method:"POST",body:'"konec"'})};
+window.gotovo=vse?otchet():karta(new URLSearchParams(location.search).get("v")||"tener");
+</script>
