@@ -52,24 +52,29 @@ h1:focus,h2:focus{outline:0}
 @property --otkr{syntax:"<length>";inherits:true;initial-value:0px}
 @keyframes otkr{from{--otkr:0px}to{--otkr:calc(var(--sr) + 150px)}}
 @keyframes iz{from{opacity:0}to{opacity:1}}
+:root{--vt:600ms} /* the edge goes over the screen at an even pace: a fast middle looked like a jerk */
 .zanaves{position:fixed;inset:0;pointer-events:none;view-transition-name:zanaves}
 .perehod::view-transition{background:var(--bg)}
 .perehod::view-transition-old(root){animation:none}
 .perehod::view-transition-new(root){animation:none;opacity:0;clip-path:circle(var(--otkr) at var(--sx) var(--sy))}
-.perehod.idet::view-transition-new(root){opacity:1;animation:420ms cubic-bezier(.3,0,.3,1) both otkr}
+.perehod.idet::view-transition-new(root){opacity:1;animation:var(--vt) cubic-bezier(.3,.1,.55,1) both otkr}
 .perehod::view-transition-group(zanaves){animation:none;background:radial-gradient(circle at var(--sx) var(--sy),transparent calc(var(--otkr) - 150px),var(--bg) var(--otkr),transparent calc(var(--otkr) + 150px))}
-.perehod.idet::view-transition-group(zanaves){animation:420ms cubic-bezier(.3,0,.3,1) both otkr}
+.perehod.idet::view-transition-group(zanaves){animation:var(--vt) cubic-bezier(.3,.1,.55,1) both otkr}
 ::view-transition-group(svet),::view-transition-group(shapka),::view-transition-group(polosa){z-index:1} /* a light that only goes out lies below the new layers: the ring would whiten it */
 .perehod::view-transition-old(shapka),.perehod::view-transition-new(shapka){animation:none}
 .perehod::view-transition-new(shapka){opacity:0}
 .perehod.idet::view-transition-old(shapka){animation:240ms linear both ugas}
-.perehod.idet::view-transition-new(shapka){animation:240ms linear both proya}
+.perehod.idet::view-transition-new(shapka){animation:240ms linear both iz} /* iz, not proya: proya ends at the opacity of the rule above, 0, and the bar jumped out at the end */
+.perehod.idet::view-transition-new(shapka):only-child{animation:200ms linear 300ms both iz} /* from a list scrolled down: after the old words are gone from its place */
 /* the bar and the strip of the app stand; only what is new in them comes up */
 ::view-transition-group(shapka),::view-transition-group(polosa),::view-transition-new(polosa){animation:none}
 ::view-transition-old(polosa){animation:none;opacity:0}
 ::view-transition-old(polosa):only-child{opacity:1}
 ::view-transition-old(shapka),::view-transition-new(shapka){mix-blend-mode:plus-lighter}
 .bylo .appbn{animation:none}
+/* Safari cuts the pictures of the pages at its lower panel; when the change is over, the page under the panel comes up instead of jumping out */
+.podpanel{position:absolute;left:0;right:0;background:var(--bg);pointer-events:none;z-index:50;animation:260ms linear both ugas}
+.perehod .podpanel{animation:none}
 .perehod form.poisk .pan{transition:none!important}
 /* the light lay under the sheet of the search: it comes out from under it already moving */
 .izlista::view-transition-new(svet){opacity:0}

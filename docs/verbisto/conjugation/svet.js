@@ -12,6 +12,7 @@ const FORM = {pres: [["", 0, 1], ["1", -.75, .46], ["1", .75, .46, 1], ["2", -1.
 const TRAIL = 121 / 48; // the present perfect: a circle with a trail
 const MOVE = "cubic-bezier(.45,0,.25,1)", OUT = "cubic-bezier(.2,0,.2,1)";
 const tiho = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let stoim; const pokoy = new Promise(ok => { stoim = ok; if (!("onpagereveal" in window)) ok(); });
 /* host: the frame, it stands still. o: r the radius, y0 the height of the centre, px(x) a place in the frame of 370 → points, night */
 window.Svet = (host, o) => {
   const L = {}, ready = {}, r = o.r, head = document.createElement("div");
@@ -52,8 +53,8 @@ window.Svet = (host, o) => {
     ot(m) { const a = host.getBoundingClientRect(); api.set(m.t, {srazu: 1, ot: {x: m.x - a.left - head.offsetLeft, y: m.y - a.top - o.y0, k: m.r / r}}); },
     shire(on) { const a = host.getBoundingClientRect(); if (on) { host.style.setProperty("--sl", a.left + "px"); host.style.setProperty("--sw", a.width + "px"); } head.style.left = (on ? a.left : 0) + "px"; H.classList.toggle("shire", on); },
     dlina: t => Math.min(720, 460 + .45 * Math.hypot(o.px(HEAD[t]) - x, y)),
-    // the other tenses, when the first light stands
-    warm: () => build(want).then(() => { if (alive) Object.keys(FORM).forEach(build); }),
+    // the other tenses, when the first light stands and the pages have changed: 25 pictures unpacked in the middle of the change stopped it for 130 ms
+    warm: () => Promise.all([build(want), pokoy]).then(() => { if (alive) Object.keys(FORM).forEach(build); }),
     /* q: srazu (no move), k (slower), tiho (reduced motion: the frame fades, the light changes place, the frame comes back) */
     set(t, q = {}) {
       want = t;
@@ -99,6 +100,7 @@ addEventListener("pageswap", e => {
   try { sessionStorage.setItem("svet", m ? JSON.stringify(m) : ""); } catch (_) {}
 });
 const zan = document.createElement("i"); zan.className = "zanaves"; zan.setAttribute("aria-hidden", "true"); // the ring between the words of the two pages (verbs.css)
+const pod = zan.cloneNode(); pod.className = "podpanel"; pod.onanimationend = () => pod.remove(); // verbs.css
 addEventListener("pagereveal", e => {
   // "back": Safari puts the place in the page back only after this moment, and here one must already know whether the light is on the screen
   if (history.state && history.state.y && !scrollY) scrollTo(0, history.state.y);
@@ -106,15 +108,18 @@ addEventListener("pagereveal", e => {
   try { sessionStorage.removeItem("svet"); } catch (_) {}
   C.remove("zhdet", "puti", "izlista");
   // no change of pages (the browser skipped it): a page from the memory still has the names that pageswap gave it
-  if (!e.viewTransition) { imena(0); if (s) s.style.viewTransitionName = ""; if (S && t) S.set(t, {srazu: 1}); return; }
+  if (!e.viewTransition) { imena(0); if (s) s.style.viewTransitionName = ""; if (S && t) S.set(t, {srazu: 1}); stoim(); return; }
   const vt = e.viewTransition, est = m && s && S && s.getBoundingClientRect().bottom > 0, c = {...(m || (S ? S.mesto() : {x: innerWidth / 2, y: 0}))};
   // the new page opens from a light that is seen: the one of the page before, else its own. A list scrolled down has its light far above the screen:
   // a circle from there would reach the screen late and cross it in a jump
   c.y = Math.max(0, Math.min(innerHeight, c.y));
   H.style.setProperty("--sx", c.x + "px"); H.style.setProperty("--sy", c.y + "px");
   H.style.setProperty("--sr", Math.hypot(Math.max(c.x, innerWidth - c.x), Math.max(c.y, innerHeight - c.y)) + "px");
-  C.add("perehod", "bylo"); document.body.prepend(zan); imena(1); const konec = () => { if (C.contains("shire")) S.shire(false); C.remove("perehod", "idet", "izlista", "puti"); zan.remove(); imena(0); if (s) s.style.viewTransitionName = ""; };
-  vt.finished.then(konec, konec); vt.ready.then(() => C.add("idet"), () => {});
+  C.add("perehod", "bylo"); document.body.prepend(zan);
+  // laid under the pictures in advance: put there at the end, it came one frame late. The page may not be read to its end yet: the height is cut to it at the end
+  if (innerWidth < 1100) { const y = scrollY + innerHeight; pod.style.top = y + "px"; pod.style.height = "160px"; document.body.append(pod); }
+  imena(1); const konec = () => { pod.style.height = "0"; pod.style.height = Math.max(0, Math.min(160, H.scrollHeight - parseFloat(pod.style.top))) + "px"; if (C.contains("shire")) S.shire(false); C.remove("perehod", "idet", "izlista", "puti"); zan.remove(); imena(0); if (s) s.style.viewTransitionName = ""; };
+  vt.finished.then(konec, konec).then(stoim); vt.ready.then(() => C.add("idet"), () => {});
   if (!est) { if (S && t) S.set(t, {srazu: 1}); return; }
   if (s.id === "svet1" && m.x - m.r < s.getBoundingClientRect().left && innerWidth > 1099) S.shire(true);
   S.ot(m); s.style.viewTransitionName = "svet"; C.add("puti", "nachalo"); C.toggle("zhdet", m.t !== t); C.toggle("izlista", !!m.list);
