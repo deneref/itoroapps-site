@@ -238,6 +238,10 @@ footer a{text-decoration:underline;text-decoration-thickness:1px;text-underline-
 .poisk .zag .lnk{font-size:14px;color:var(--ink);white-space:nowrap}
 form.poisk .zakr{display:none}
 .bar form.poisk{position:absolute;left:120px;top:11px;width:400px;font-family:Manrope}
+/* the scroll bar of the sheet stays inside its round corners (20px): Safari and Chrome draw their own one up to the edge, over the corner */
+@media(hover:hover) and (pointer:fine){.poisk .pan::-webkit-scrollbar{width:14px}.poisk .pan::-webkit-scrollbar-track{background:none;margin:14px 0}
+.poisk .pan::-webkit-scrollbar-thumb{border:4px solid transparent;border-radius:99px;background:color-mix(in srgb,var(--q) 55%,transparent) padding-box;min-height:44px}
+.poisk .pan::-webkit-scrollbar-thumb:hover{background-color:var(--q)}}
 .bar .pan{position:absolute;z-index:20;left:0;top:50px;width:600px;max-height:min(440px,calc(100vh - 90px));overflow:auto;overscroll-behavior:contain;background:var(--key);border-radius:20px;padding:8px;box-shadow:0 0 0 1px rgba(18,53,78,.12),0 18px 50px rgba(18,53,78,.16);opacity:0;visibility:hidden;transition:opacity 120ms linear,visibility 0s 120ms}
 .bar .pan.est{opacity:1;visibility:visible;transition:opacity 160ms linear}
 @media(prefers-color-scheme:dark){.bar .pan{box-shadow:0 0 0 1px rgba(165,200,209,.22),0 18px 50px rgba(0,0,0,.5)}}
