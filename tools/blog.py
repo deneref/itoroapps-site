@@ -451,7 +451,7 @@ if __name__ == "__main__":
             continue
         posts.append(dict(slug=path.stem, meta=meta, md=md, mins=max(1, round(words / 220))))
     live = {p["slug"] for p in posts}
-    bad = [(p["slug"], s) for p in posts for s in re.findall(r"(?:itoroapps\.com)?/blog/([a-z0-9-]+)/", p["md"]) if s not in live]
+    bad = [(p["slug"], s) for p in posts for s in re.findall(r"(?:itoroapps\.com|(?<![\w.-]))/blog/([a-z0-9-]+)/", p["md"]) if s not in live]
     if bad:
         raise SystemExit("links to articles that are not published: " + ", ".join(f"{a} → {b}" for a, b in bad))
     posts.sort(key=lambda p: p["meta"]["data"], reverse=True)
