@@ -254,6 +254,7 @@ def page(title, desc, url, kind, body, extra="", cls=""):
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/blog/lamina.css?v={css_hash()}">
+<script src="/koleso.js?v=1" defer></script>
 <link rel="alternate" type="application/rss+xml" title="itoroapps blog" href="/blog/feed.xml">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="itoroapps">
