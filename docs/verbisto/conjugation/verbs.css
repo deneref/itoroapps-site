@@ -2,7 +2,7 @@
    The numbers are the accepted design (sizes in CSS points, 1440 wide is the measure). Written by hand; kvizy.py writes only the pages. */
 @font-face{font-family:Manrope;src:url(/verbisto/fonts/Manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 *{box-sizing:border-box;margin:0}
-:root{--bg:#FCFDFE;--ink:#1C1C1C;--q:#555B60;--navy:#12354E;--onnavy:#fff;--bad:#A83D1B;--blot:#FFD9CD;--key:#fff;--edge:rgba(18,53,78,.16);
+:root{--bg:#F6F5F2;--ink:#1C1C1C;--q:#555B60;--navy:#12354E;--onnavy:#fff;--bad:#A83D1B;--blot:#FFD9CD;--key:#fff;--edge:rgba(18,53,78,.16);
  --pres:#9C2FA6;--pret:#A15E00;--impf:#5428E1;--perf:#007B75;--past:#BE1C68;--fut:#1636D8;
  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
  --out:cubic-bezier(.2,0,.2,1);--move:cubic-bezier(.45,0,.25,1);--W:100vw;--cw:1200px;--s:1;--qx:1}
