@@ -85,7 +85,7 @@ def inline(s):
     s = re.sub(r"~~(.+?)~~", r"<s>\1</s>", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<)]+[^\s<).,;])',
-               lambda m: f'<a href="{m[1]}">{html.escape(unquote(re.sub(r"^https?://(www[.])?", "", m[1])), quote=False)}</a>', s)
+               lambda m: f'<a href="{m[1]}">{html.escape(unquote(re.sub(r"^https?://(www[.])?", "", html.unescape(m[1]))), quote=False)}</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     return s
@@ -316,7 +316,7 @@ def article(p, posts):
                 out.append('<section class="notes"><h2>Sources</h2>')
                 continue
             hid = slugify(data)
-            toc.append((hid, data))
+            toc.append((hid, data.replace("*", "")))
             out.append(f'<h2 id="{hid}">{italics(inline(data))}</h2>')
         elif kind == "p" and first:
             answer, rest = short_answer(data)
