@@ -275,6 +275,12 @@ sup a{position:relative}sup a::after{content:"";position:absolute;inset:-16px -9
  .head > .lam + .rz{padding:10px 28px 12px 14px}
  .pl.lead .cap .w{--pad:36px;background:var(--bg);padding:8px 20px 18px 14px}
 }
+/* night on a wide screen: the newest word stands beside its picture, not on it, so it needs no plate */
+@media (min-width:861px) and (prefers-color-scheme:dark){
+ .pl.lead:not(.slovo) .no,.pl.lead:not(.slovo) .cap .w{--text:#ecebe8;background:none}
+ .pl.lead:not(.slovo) .cap .w{padding:0}
+ .pl.lead:not(.slovo){--ink:#C4474B}.pl.verb.lead:not(.slovo){--ink:#5EC3EA}
+}
 /* night on a phone: in a row the word stands on the dark page itself */
 @media (max-width:560px) and (prefers-color-scheme:dark){
  .head > .lam + .rz{padding-right:14px}
