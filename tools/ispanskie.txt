@@ -5,6 +5,13 @@
 
 # phrases
 =Diccionario de la lengua española|Diccionario panhispánico de dudas
+te quiero|te amo|y yo te quiero a ti|yo también|y yo a ti|quiero que vengas|me encanta la pizza|encantar|amar|=mucho|=tanto(?= or)
+no sabo|yo sabo|no sé|sabo|sepo|sabré|sepa|supiste|supo|yo sé a sal|teno|tengo|pono|pongo|hizo|=(?<=gives )(?:como|bebo)|=(?<=Only )yo
+vales de comida|un vale|vale vale|vales?|valer|=venga(?=, )|hasta luego|de acuerdo|=[Bb]ueno|=pues|=(?<=With )pero
+soy (?:muy )?friolero|la friolera|friolero|friolera|friolento|caluroso|frior|friorero|=(?<=noun )frío|=-ero
+supimos|supe|no quise(?: ir)?|quise|no quería(?: ir)?|no pude(?: ir)?|pude|tuve (?:un problema|una idea|que trabajar)|tuve|tenía (?:un perro|veinte años|frío|que trabajar)|tener que|no podía|conocer
+tío bueno|tía buena|buen tío|buena persona|=buen(?= in)|un tío|mi tío|tíos|tías|=colega|=hombre|vuestra merced|tutear|=(?<=say )su|=(?<=not )tu
+=Sabía|=Quería|=Podía|=Tenía|=Conocí|=Tía|=Sé|=Saber|=Querer|=Comer|=beber(?= gives)|=Oiga|=ella(?=\. The Academy)|quiero unos zapatos nuevos
 tomar el pelo(?: a alguien)?|por los pelos|promesas fingidas
 de sobremesa|en la sobremesa|calendario de sobremesa|sobre mesa|=sobre(?=, on)
 hacer (?:un )?puente|tomarse un puente|=(?<=the )un(?= out)

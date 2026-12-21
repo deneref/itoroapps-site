@@ -130,7 +130,7 @@ def cell(c):
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
-FN = r"\b(?:the|and|of|is|in|to|you|there|they|we|her?self|or|for|at|not|one|two|with|standard|accepted|man|woman|thing|person|unlike|[st]h)\b"   # English: not a Spanish quote or cell
+FN = r"\b(?:I|the|and|of|is|in|to|you|there|they|we|her?self|or|for|at|not|one|two|with|standard|accepted|man|woman|thing|person|unlike|[st]h)\b"   # English: not a Spanish quote or cell
 
 def _spanish():
     alts = []
