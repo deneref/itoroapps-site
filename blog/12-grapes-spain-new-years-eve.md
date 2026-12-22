@@ -1,5 +1,6 @@
 ---
 data: 2026-12-20
+izmeneno: 2026-12-22
 ploshchadka: blog
 zhanr: справочная статья (обычай и слова)
 status: опубликовано
@@ -38,13 +39,15 @@ In 1894 they did a lot more than bring luck. According to *El Imparcial*, which 
 
 *El Siglo Futuro* was not amused. Under the reprint it complains that people always need to believe in something, and that when they don't believe in God they believe in the devil.[^3]
 
+[exercise]
+
 ## *Campanadas* and *cuartos*: when do you start?
 
 The last night of the year is *Nochevieja*, literally old night, and the dictionary of the Real Academia Española (the DLE) also accepts it as two words, *Noche Vieja*.[^5] The strokes of the clock are *las campanadas*, and those are the ones you eat to.[^6]
 
 The trap is *los cuartos*. A *cuarto* is a quarter of an hour, and a clock that strikes the quarters sounds them before it strikes the hour.[^7] At the Puerta del Sol in Madrid, the clock shown on national television, that means four double strokes in a higher tone, and only then the twelve.[^8]
 
-If you start on the *cuartos*, you are in good company. In the broadcast that welcomed 1990, the presenter Marisa Naranjo mixed up the *cuartos* with the *campanadas*, and Spanish public television was still telling the story thirty years later.[^9]
+Even television has got it wrong. In the broadcast that welcomed 1990, the presenter Marisa Naranjo mixed up the *cuartos* with the *campanadas*, and some viewers started their grapes when the new year had already begun.[^9]
 
 ~ ¡Todavía no, que son los cuartos! | Not yet, those are the quarters!
 

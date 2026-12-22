@@ -294,3 +294,86 @@ html.og .rz .p{animation:none!important}
 html.og .head > .rz.solo{max-width:none;height:100vh;display:flex;flex-direction:column;justify-content:center}
 html.og .solo .w{font-size:min(360px,1000px/var(--em))}html.og .solo figcaption{position:absolute;left:56px;bottom:30px}
 html.og .head::after{content:"itoroapps.com/blog";position:absolute;right:28px;bottom:24px;background:#fbfaf7;color:#1c1b19;padding:8px 12px;font:16px/1 var(--mono)}
+
+/* Interactive sheets: a second print from the same press as the cover, one solid ink, everything on it in paper.
+   The sheet is the same by day and by night, so there is no light square on the dark page.
+   Goes to the end of lamina.css. */
+.vp.sh{--ink:#A61E22;--pa:#f1ece2;--dim:#edcbc7;padding-bottom:14px}
+.vp.sh.verb{--ink:#12354E;--dim:#a9bdc9}
+.vp.sh [hidden]{display:none!important}
+.body .sh .ask{font:400 27px/1.25 var(--serif);margin:14px 0 6px;text-wrap:balance}
+.body .sh .vp-h{margin:0 0 16px}
+.sh .sheet{position:relative;overflow:hidden;background:var(--ink);color:var(--pa);user-select:none;-webkit-user-select:none}
+.body .sh .msg{margin:0;color:var(--pa);min-height:92px;font:400 25px/1.2 var(--serif);text-wrap:balance}
+.sh .msg small{display:block;margin-top:8px;font:14px/1.4 var(--mono);color:var(--dim)}
+.sh .msg > *{animation:sh-in .45s ease both}
+@keyframes sh-in{from{opacity:0}}
+.body .sh .out{margin:16px 0 0;min-height:4.4em;font:400 18px/1.45 var(--serif);color:var(--muted)}
+.sh .out b{font-weight:400;color:var(--text)}
+.vp.sh .sheet button{color:var(--pa);text-decoration:none;box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vp.sh .sheet button:focus-visible{outline:2px solid var(--pa);outline-offset:1px}
+.vp.sh .go{display:inline-grid;place-items:center;box-sizing:border-box;min-height:44px;padding:0 18px;border:1px solid var(--text);color:var(--text);font-size:15px;text-decoration:none}
+.vp.sh .sheet .go{border-color:var(--pa);background:var(--ink)}
+.vp.sh{scroll-margin-top:12px}.vp.sh .out,.vp.sh .nxt{scroll-margin-bottom:24px}
+@media (hover:hover){.vp.sh .sheet .go:hover{background:var(--pa);color:var(--ink)}}
+
+/* the twelve grapes: a clock face whose hours are grapes */
+.uv .sheet{display:grid;grid-template-columns:400px 1fr;align-items:center}
+.uv .face{position:relative;aspect-ratio:1;touch-action:manipulation}
+.uv .face > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.uv .rip,.uv .min{transform-box:view-box;transform-origin:50% 50%}
+.uv .year circle{fill:none;stroke:var(--pa);stroke-width:1.3;opacity:0;transition:opacity 1.4s .5s}.uv .year .on{opacity:.55}
+.uv .rip{fill:none;stroke:var(--pa);opacity:0;vector-effect:non-scaling-stroke}
+.uv .min{transition:transform 14s linear}
+.vp.uv .g{position:absolute;width:16.4%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%}
+.uv .g svg{width:100%;height:100%;overflow:visible;display:block}
+.uv .g .b{transition:opacity .25s}
+.uv .g[disabled]{cursor:default}.uv .g[disabled] .b{opacity:0}
+@media (hover:hover){.uv.run .g:not([disabled]):hover .b{opacity:.86}}
+.uv .fly{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.uv .face .go{position:absolute;left:50%;top:57%;transform:translateX(-50%);min-width:92px}
+.uv .day,.vp.uv .snd{position:absolute;font:13px/1.3 var(--mono);color:var(--pa)}
+.uv .day{left:16px;top:14px;display:grid}.uv .day span{grid-area:1/1;white-space:nowrap;transition:opacity 1.6s}
+.uv .day span + span,.uv.new .day span{opacity:0}.uv.new .day span + span{opacity:1}
+.vp.uv .snd{right:4px;top:0;min-height:44px;padding:14px 12px;font-size:13px;text-decoration:underline}
+.uv .talk{padding:0 20px 0 6px;max-width:none;margin:0;grid-column:auto}
+/* the score of the night: every stroke is written down, and the grape you ate stands under it */
+.uv .score{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr) .9fr repeat(12,1fr);margin:0 20px;padding:0 0 14px;border-top:1px solid color-mix(in srgb,var(--pa) 45%,transparent);color:var(--pa)}
+.uv .c{position:relative;height:52px;grid-row:1}
+.uv .c::before{content:"";position:absolute;left:50%;top:-1px;height:25px;width:2px;margin-left:-1px;background:var(--pa);transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.uv .c.q::before{width:5px;margin-left:-2.5px;height:14px;background:none;border-inline:1.5px solid var(--pa)}
+.uv .c.on::before{transform:none}
+.uv .c svg{position:absolute;left:50%;top:31px;width:14px;height:14px;margin-left:-7px;opacity:0;overflow:visible}
+.uv .c.ate svg{opacity:1}
+.uv .lab{grid-row:2;font:italic 400 15px/1.3 var(--serif);white-space:nowrap;opacity:0;transition:opacity .9s}
+.uv .lab.on{opacity:1}
+@media (max-width:640px){
+ .body .sh .out{min-height:7.3em}
+ .uv .sheet{grid-template-columns:1fr}
+ .uv .talk{padding:0 16px}.uv .score{margin:0 14px}
+ .body .uv .msg{font-size:23px;min-height:96px}
+}
+@media (max-width:359px){.uv .day,.vp.uv .snd{font-size:11px}.vp.uv .snd{padding:9px 8px;top:-6px}.uv .day{left:8px;top:9px}.body .uv .msg{font-size:21px}.uv .msg small{font-size:12.5px;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){.uv .c::before,.uv .min{transition-duration:0s}.sh .msg > *{animation:none}}
+
+/* friolero: one room, five sweaters; the slider warms the room and lifts them off */
+.fr .sheet{display:grid;grid-template-columns:400px 1fr;align-items:center}
+.fr .room{position:relative;aspect-ratio:36/29}
+.fr .room > svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.vp.fr .who{position:absolute;top:44%;bottom:0;width:20%}
+.fr .who i{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:italic 400 17px/1.2 var(--serif);opacity:0;transition:opacity .8s}
+.fr .who.found i{opacity:1}
+.fr .talk{padding:0 20px 0 14px}
+.fr .heat{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:4px 20px 12px;font:14px/1 var(--mono);color:var(--pa)}
+.fr .heat input{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:0;padding:0;border:0;background:linear-gradient(var(--pa),var(--pa)) center/100% 1.5px no-repeat;cursor:grab;touch-action:pan-y}
+.fr .heat input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--pa);border:6px solid var(--ink);box-shadow:0 0 0 1.5px var(--pa)}
+.fr .heat input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--pa);border:6px solid var(--ink);box-shadow:0 0 0 1.5px var(--pa)}
+.fr .heat input:focus{border:0}.fr .heat input:focus-visible{outline:2px solid var(--pa);outline-offset:-2px}
+.vp.fr .nxt{margin:12px 0 6px}
+.vp.fr .nxt.wait{visibility:hidden}
+@media (max-width:640px){.fr .sheet{grid-template-columns:1fr}.fr .heat{grid-row:2;padding:6px 16px 8px}.fr .talk{padding:0 16px 8px}.body .fr .msg{font-size:23px;min-height:106px}.body .fr .out{min-height:6em}}
+@media (max-width:359px){.fr .who i{font-size:15px;bottom:-5px}}
+/* without JS */
+.vp.sh td,.vp.sh thead th{text-align:left;white-space:normal;padding-left:0;padding-right:12px;font-size:18px;line-height:1.35}
+.vp.sh tbody th{width:44%;white-space:normal;font:400 18px/1.35 var(--serif)}.vp.sh :is(td,th)[lang]{font-style:italic}.vp.sh thead th{font-size:11.5px}
+.vp.uv tbody th{width:38%}
