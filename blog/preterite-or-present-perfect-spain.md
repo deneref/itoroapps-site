@@ -15,6 +15,8 @@ kartinka: “Estación de Córdoba: llegada de un tren de viajeros”. Juan Comb
 kartinka_url: https://commons.wikimedia.org/wiki/File:1892-03-22,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_El_temporal_en_Andaluc%C3%ADa,_Juan_Comba_(cropped)_Estaci%C3%B3n_de_C%C3%B3rdoba,_Llegada_de_un_tren_de_viajeros,_procedente_de_Madrid.jpg
 kartinka_spisok: 30% 50%
 kartinka_oblozhka: shir 50% 60%
+posle_uprazhneniya: Once you know which one you need, Verbisto drills the forms of both.
+stroka: da
 ---
 # Preterite or present perfect in Spain?
 

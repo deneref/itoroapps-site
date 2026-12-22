@@ -15,6 +15,8 @@ kartinka: “Arrivée d’une diligence dans une hôtellerie de la Manche”. Gu
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22Arriv%C3%A9e_d%27une_diligence_dans_une_hotellerie_de_la_Manche_(Santa_Cruz_de_Mudela)%22_(19937120295).jpg
 kartinka_spisok: 50% 50%
 kartinka_oblozhka: vert 50% 60%
+blok: Some words you only ever hear. | When you catch a new one on the street in Spain, type it into léxito, my dictionary app, as best you can. It forgives misspellings and shows you what the word means.
+stroka: da
 ---
 # What does guiri mean?
 

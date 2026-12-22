@@ -15,6 +15,8 @@ kartinka: “Un barbier en plein air, a Madrid”. Gustave Doré, 1874 · Univ. 
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22Un_barbier_en_plein_air,_a_Madrid%22_(19929465212).jpg
 kartinka_spisok: 50% 45%
 kartinka_oblozhka: shir 50% 35%
+blok: Word for word, tomar el pelo is about hair. | You have to look up the whole phrase. léxito, my dictionary app, has set phrases as well as single words, and finds them in other forms: type *echo de menos* and you get *echar de menos*.
+stroka: da
 ---
 # What does tomar el pelo mean?
 

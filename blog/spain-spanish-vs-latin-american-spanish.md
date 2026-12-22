@@ -16,6 +16,7 @@ kartinka: Terraza, Madrid, 2013. Tamorlan · CC BY-SA 3.0 · adapted
 kartinka_url: https://commons.wikimedia.org/wiki/File:Gente_-_Terraza_-Madrid_-_2013.JPG
 kartinka_spisok: 45% 50%
 kartinka_oblozhka: shir 50% 60%
+stroka: da
 ---
 # Spain Spanish vs Latin American Spanish: the grammar
 

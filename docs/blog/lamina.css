@@ -90,6 +90,9 @@ h1 i,.body h2 i{font-style:italic}
 .body .answer{margin:0 0 22px}
 .body .answer p:not(:first-child){font-size:25px;line-height:1.38}
 .body .by{margin:0 0 34px;text-wrap:balance}
+/* the app: a line after the opening and one under the exercise */
+.body p.toapp{font-size:17px;line-height:1.5;color:var(--muted);margin:30px 0 24px}.toapp a{color:var(--text)}
+.vp .toapp{display:block;padding:10px 0;font:400 17px/1.45 var(--serif);color:var(--muted)}
 /* a big example: the phrase, its translation under it */
 .body .spec{margin:38px 0 42px;padding:28px 0 26px;gap:24px;border-block:0;border-top:2px solid var(--k)}
 .body .spec div{display:block}

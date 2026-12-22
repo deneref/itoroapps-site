@@ -16,6 +16,8 @@ kartinka: “Les élégants de Madrid il y a cinquante ans”. Gustave Doré, 18
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22Les_%C3%A9l%C3%A9gants_de_Madrid_il_y_a_cinquante_ans_(d%27apr%C3%A9s_une_ancienne_estampe)%22_(19937060565).jpg
 kartinka_spisok: 62% 40%
 kartinka_oblozhka: shir 50% 40%
+posle_uprazhneniya: Verbisto drills the verb forms for nosotros, vosotros and ustedes, and you type each one yourself.
+stroka: da
 ---
 # Vosotros, ustedes, nosotros, tú and vos: who is who
 

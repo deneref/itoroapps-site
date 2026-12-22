@@ -1,5 +1,6 @@
 ---
 data: 2026-12-12
+izmeneno: 2026-12-23
 ploshchadka: blog
 zhanr: справочная статья (грамматика)
 status: опубликовано
@@ -62,7 +63,7 @@ Today the DPD draws two zones. One is strongly leísta: the centre and northwest
 
 Even inside the leísta zone, le is not a fixed rule. The DPD notes that one speaker can switch between le and lo in the same kind of sentence, and that leísmo is uneven across the area where it lives.[^1] So when you hear le vi from someone, the next sentence from the same person may well have lo.
 
-Verbisto, my iPhone app for Spain Spanish, trains verbs rather than pronouns, so leísmo is not in it. What it does have is vosotros in every tense it teaches. You type each form, and it shows which part was wrong: the stem, the ending or the accent mark.
+You only need to recognise le vi, but the verb forms you will have to produce yourself, vosotros included if you are learning the Spanish of Spain. Verbisto, my iPhone app, drills them: you type each form, and it shows which part was wrong, the stem, the ending or the accent mark. It trains verbs rather than pronouns, so leísmo is not in it.
 
 [app]
 

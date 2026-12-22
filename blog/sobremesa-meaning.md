@@ -16,6 +16,8 @@ kartinka: “Banquete de la Real Sociedad”. Paco Marí, 1962 · Kutxa Fototeka
 kartinka_url: https://commons.wikimedia.org/wiki/File:Banquete_celebrado_con_motivo_de_la_entrega_de_un_trofeo_a_los_jugadores_de_la_Real_Sociedad_(17_de_21)_-_Fondo_Mar%C3%ADn-Kutxa_Fototeka.jpg
 kartinka_spisok: 50% 50%
 kartinka_oblozhka: shir 50% 100%
+blok: An old word looks like any other. | You can’t tell from the page that people have stopped saying it. léxito, my dictionary app, shows how often a word is actually used, so you know which ones are worth learning first.
+stroka: da
 ---
 # What does sobremesa mean?
 

@@ -15,6 +15,8 @@ kartinka: “La lectura”. Raimundo de Madrazo, c. 1880 · public domain
 kartinka_url: https://commons.wikimedia.org/wiki/File:Raimundo_Madrazo_-_La_lectura.jpg
 kartinka_spisok: 32% 50%
 kartinka_oblozhka: shir 50% 40%
+blok: Some people spend the *siesta* reading. | If yours goes on a Spanish novel, you can photograph the page with léxito, my dictionary app, and tap the word you don’t know instead of typing it out.
+stroka: da
 ---
 # Siesta in Spain: what the word means
 

@@ -15,6 +15,8 @@ kartinka: “Cádiz”. Gustave Doré, 1874 · Univ. de Sevilla · CC BY 2.0 · 
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22C%C3%A1diz%22_(19316336063).jpg
 kartinka_spisok: 48% 50%
 kartinka_oblozhka: shir 50% 60%
+posle_uprazhneniya: If your Spanish is for Spain, Verbisto gives you vosotros to practise along with every other person.
+stroka: da
 ---
 # Is vosotros used in Latin America?
 

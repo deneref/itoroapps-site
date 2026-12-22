@@ -15,6 +15,8 @@ kartinka: “Laitière basque (Saint-Sébastien)”. Gustave Doré, 1874 · Univ
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22Laiti%C3%A8re_basque_(Saint-S%C3%A9bastien)%22_(19929330332).jpg
 kartinka_spisok: 60% 50%
 kartinka_oblozhka: vert 50% 12%
+blok: That was a lot of *leche* for one day. | You don’t have to remember it all at once. léxito, my dictionary app, brings the words you look up back for review just before you would forget them.
+stroka: da
 ---
 # Ser la leche and mala leche: what they mean in Spain
 

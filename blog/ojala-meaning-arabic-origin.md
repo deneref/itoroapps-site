@@ -15,6 +15,8 @@ kartinka: “Patio de los Leones”. Gustave Doré, 1874 · Univ. de Sevilla · 
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22Patio_de_los_Leones_(Cour_des_Lions)%22_(19750025538).jpg
 kartinka_spisok: 50% 55%
 kartinka_oblozhka: vert 50% 78%
+blok: Ojalá it sticks. | If it doesn’t, léxito, my dictionary app, brings the words you look up back for review just before you would forget them.
+stroka: da
 ---
 # What does ojalá mean? The word and its Arabic origin
 

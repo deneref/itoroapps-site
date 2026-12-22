@@ -16,6 +16,7 @@ kartinka: “Grape and Melon Eaters”. Bartolomé Esteban Murillo, c. 1650 · p
 kartinka_url: https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_-_Grape_and_Melon_Eaters.jpg
 kartinka_spisok: 30% 30%
 kartinka_oblozhka: shir 50% 25%
+blok: You will hear more than the bells. | If someone at the party says a word you don’t know, type it into léxito, my dictionary app, the way you heard it. Misspellings are forgiven.
 ---
 # Why do people in Spain eat 12 grapes at midnight?
 

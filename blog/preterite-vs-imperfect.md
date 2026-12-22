@@ -15,6 +15,8 @@ kartinka: “Dama leyendo una carta”. José Camarón, c. 1790 · photo Jl Filp
 kartinka_url: https://commons.wikimedia.org/wiki/File:Dama_leyendo_una_carta,_Jos%C3%A9_Camar%C3%B3n.jpg
 kartinka_spisok: 88% 30%
 kartinka_oblozhka: shir 50% 15%
+posle_uprazhneniya: Getting the form right is the other half, and in Verbisto you type both tenses, letter by letter.
+stroka: da
 ---
 # Preterite vs imperfect: why trigger words fail
 

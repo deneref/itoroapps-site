@@ -15,6 +15,8 @@ kartinka: “Lotería nacional: primer sorteo público por el sistema de irradia
 kartinka_url: https://commons.wikimedia.org/wiki/File:1888-01-30,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_Loter%C3%ADa_nacional,_Madrid,_Primer_sorteo_p%C3%BAblico_por_el_sistema_de_irradiaci%C3%B3n,_celebrado_el_20_del_corriente_(cropped).jpg
 kartinka_spisok: 62% 50%
 kartinka_oblozhka: shir 50% 45%
+posle_uprazhneniya: You can type more of the future in Verbisto, irregular stems included, and the forms you get wrong come back a few tasks later.
+stroka: da
 ---
 # Spanish future tense irregular verbs
 

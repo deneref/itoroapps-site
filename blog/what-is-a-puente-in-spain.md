@@ -15,6 +15,8 @@ kartinka: “Pont Romain, a Ronda”. Gustave Doré, 1874 · Univ. de Sevilla ·
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22Pont_Romain,_a_Ronda%22_(19937326305).jpg
 kartinka_spisok: 50% 50%
 kartinka_oblozhka: vert 50% 22%
+blok: A word you know can still throw you. | *Puente* is a bridge until Monday turns out to be one. When another word does that to you in Safari, select it and share it to léxito, my dictionary app, without typing it out.
+stroka: da
 ---
 # What is a puente in Spain?
 

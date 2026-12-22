@@ -19,6 +19,9 @@ Frontmatter (between ---), Russian keys as in teksty/:
               no | = the whole word is coloured
   razbor      optional gloss under each part of the cover word: "on | table"
   oblozhka_podpis   small line under the cover word
+  posle_uprazhneniya  optional line about the app under the conclusion of the exercise
+  stroka            da = a line about the app with an App Store link before the first exercise or heading
+  blok              optional "heading | text" of the app block instead of the common one
   kartinka          optional picture, credit line: “Title”. Author, year · collection · licence
                     files: docs/blog/<slug>/lamina-640.webp (list) and lamina-1200.webp (cover); no files = the word alone
   kartinka_url      its page on Wikimedia Commons
@@ -51,12 +54,14 @@ APPS = {
                      shot="/verbisto/img/razbor-en-light.webp", shot_dark="/verbisto/img/razbor-en-dark.webp", raw=True,
                      alt="Verbisto marking the wrong part of a verb form",
                      head="Type the form yourself. See which part went wrong.",
-                     line="Verbisto, our iPhone app for Spain Spanish, drills every person, vosotros included, and marks the stem, the ending or the accent you missed."),
+                     line="Verbisto, my iPhone app for Spain Spanish, drills every person, vosotros included, and marks the stem, the ending or the accent you missed.",
+                     top="Verbisto, my iPhone app, has you type the verb forms people use in Spain, vosotros included, and shows which part you got wrong.", k="Practise it"),
     "léxito": dict(id="6820599112", pt="pt=129550662&amp;", icon="/lexito/img/icon.webp", key="lexito",
                    shot="/lexito/img/carro.webp", shot_dark=None, raw=False,
                    alt="léxito showing that carro is Latin American and coche is used in Spain",
                    head="See how a word lands in Spain.",
-                   line="léxito, our Spain Spanish–English dictionary for iPhone, marks slang, rude and Latin American meanings, often with the word used in Spain."),
+                   line="léxito, our Spain Spanish–English dictionary for iPhone, marks slang, rude and Latin American meanings, often with the word used in Spain.",
+                   top="léxito, my Spain Spanish dictionary for iPhone, tells you what a word means and whether it’s slang, rude or old-fashioned.", k="Look it up"),
 }
 
 def ct(slug):       # Apple takes a campaign token of 40 characters at most
@@ -230,15 +235,34 @@ def cover(meta, slug):
     return (f'<figure class="lam {form}"><img src="/blog/{slug}/lamina-1200.webp" alt="{alt}" style="object-position:{pos}"></figure>'
             f'{rz}<p class="lamcr">{credit(meta)}</p>')
 
-def app_block(name, slug):
+def app_block(name, slug, own=""):
+    """own (blok: heading | text) replaces the common heading and text of the block."""
     a = APPS[name]
+    head, _, line = own.partition(" | ") if own else (a["head"], "", a["line"])
     img = f'<img src="{a["shot"]}" alt="{html.escape(a["alt"])}" loading="lazy">'
     if a["shot_dark"]:
         img = f'<picture><source srcset="{a["shot_dark"]}" media="(prefers-color-scheme: dark)">{img}</picture>'
     return (f'<aside class="inapp" aria-label="{name}"><div class="phone{" raw" if a["raw"] else ""}">{img}</div><div>'
-            f'<p class="k">Practise it</p><h3>{a["head"]}</h3><p>{a["line"]}</p>'
+            f'<p class="k">{a["k"]}</p><h3>{italics(inline(head))}</h3><p>{italics(inline(line))}</p>'
             f'<a class="get" href="{store(name, slug)}"><img src="{a["icon"]}" alt="" width="28" height="28">Get {name} on the App Store&nbsp;→</a>'
             f'</div></aside>')
+
+def top_line(name, slug):
+    """After the opening, before the first exercise or heading: one line with a direct App Store link (only with "stroka: da")."""
+    return f'<p class="toapp">{italics(html.escape(APPS[name]["top"]))} <a href="{store(name, slug)}">Get&nbsp;it on the App&nbsp;Store&nbsp;→</a></p>'
+
+def exercise(h, meta, slug):
+    """posle_uprazhneniya: the line about the app under the conclusion of the exercise, linked to the app's page."""
+    if not meta.get("posle_uprazhneniya"):
+        return h
+    text = italics(inline(meta["posle_uprazhneniya"]))
+    name = meta["prilozhenie"]
+    line = f'<span class="toapp">{text} <a href="/{APPS[name]["key"]}/?ct={ct(slug)}">See&nbsp;{name}&nbsp;→</a></span>'
+    if '<p class="sum">' in h:      # ".steps": the last table
+        return re.sub(r'<p class="sum">.*?</p>', lambda m: m[0] + f"<p>{line}</p>", h, count=1)
+    new = re.sub(r'data-done="([^"]*)"', lambda m: f'data-done="{m[1]}{html.escape(" " + line)}"', h, count=1)   # ".vp": uprazhnenie.js puts it in .end
+    assert new != h, f"{slug}: no place for posle_uprazhneniya"
+    return new
 
 def page(title, desc, url, kind, body, extra="", cls=""):
     return f"""<!doctype html>
@@ -308,11 +332,14 @@ def article(p, posts):
     url, app = f"{SITE}/blog/{slug}/", meta.get("prilozhenie")
     bl = list(blocks(md))
     out, toc, used, in_src, first = [], [], set(), False, True
+    top = top_line(app, slug) if app and meta.get("stroka") == "da" else ""
     for kind, data in bl:
+        if top and kind in ("h2", "exercise"):
+            out.append(top); top = ""
         if kind == "h2":
             in_src = data.lower() == "sources"
             if in_src:
-                out.append(app_block(app, slug) if app else "")
+                out.append(app_block(app, slug, meta.get("blok", "")) if app else "")
                 out.append('<section class="notes"><h2>Sources</h2>')
                 continue
             hid = slugify(data)
@@ -328,7 +355,7 @@ def article(p, posts):
         elif kind == "cap":
             out.append(f'<p class="cap">{inline(data)}</p>')
         elif kind == "exercise":
-            out.append((SRC / "uprazhneniya" / f"{slug}.html").read_text(encoding="utf-8").strip())
+            out.append(exercise((SRC / "uprazhneniya" / f"{slug}.html").read_text(encoding="utf-8").strip(), meta, slug))
         elif kind == "p":
             out.append(f"<p>{inline(data) if in_src else italics(link_apps(inline(data), slug, used))}</p>")
         elif kind == "ul" and in_src:
@@ -350,7 +377,7 @@ def article(p, posts):
                 t += f'<tr><th scope="row">{th}</th>' + "".join(cell(c) for c in r[1:]) + "</tr>"
             out.append(f'<div class="grid"><table>{t}</tbody></table></div>')
     if not in_src and app:
-        out.append(app_block(app, slug))
+        out.append(app_block(app, slug, meta.get("blok", "")))
     if in_src:
         out.append('<p class="checked">Written and checked by the <a href="/about/">itoroapps team</a> · '
                    'Found a mistake? <a href="mailto:hello@itoroapps.com">hello@itoroapps.com</a></p></section>')

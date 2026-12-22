@@ -15,6 +15,8 @@ kartinka: “La jota aragonesa”. Gustave Doré, 1874 · Univ. de Sevilla · CC
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22La_jota_aragonesa%22_(19749119248).jpg
 kartinka_spisok: 50% 50%
 kartinka_oblozhka: shir 50% 45%
+blok: More slang than one article can hold. | When you hear a word in a series from Spain and it isn’t on this page, type it into léxito, my dictionary app, the way it sounded. Misspellings are forgiven.
+stroka: da
 ---
 # Spanish slang from Spain: words you will hear
 

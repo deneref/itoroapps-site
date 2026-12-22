@@ -16,6 +16,8 @@ kartinka: “Escuela-Modelo, clase de niñas”. Juan Comba, Madrid, 1885 · pub
 kartinka_url: https://commons.wikimedia.org/wiki/File:Madrid,_Escuela-Modelo,_inaugurada_el_21_de_septiembre_de_1885,_clase_de_ni%C3%B1as_en_el_piso_principal,_de_Comba,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_30-09-1885_(cropped).jpg
 kartinka_spisok: 50% 70%
 kartinka_oblozhka: vert 50% 70%
+posle_uprazhneniya: You can type more preterite forms in Verbisto, and the ones you get wrong come back a few tasks later.
+stroka: da
 ---
 # Spanish past tense irregular verbs
 

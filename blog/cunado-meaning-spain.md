@@ -15,6 +15,8 @@ kartinka: “Almuerzo en el arroyo de Rabia-Vacas”. El Campo, Madrid, 1877 · 
 kartinka_url: https://commons.wikimedia.org/wiki/File:1877-05-01,_El_Campo,_Agricultura,_Jardiner%C3%ADa_y_Sport,_Coto_del_Socor.jpg
 kartinka_spisok: 62% 50%
 kartinka_oblozhka: shir 50% 75%
+blok: A cuñado would say he knew that already. | The rest of us look words up. léxito, my dictionary app, forgives misspellings, so you can type a word the way you heard it.
+stroka: da
 ---
 # What does cuñado mean in Spain?
 

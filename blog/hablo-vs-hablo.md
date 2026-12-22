@@ -15,6 +15,8 @@ kartinka: “Ateneo de Madrid: conferencia del conde de Morphy”. Juan Comba, 1
 kartinka_url: https://commons.wikimedia.org/wiki/File:1887-03-30,_La_Ilustraci%C3%B3n_Espa%C3%B1ola_y_Americana,_Ateneo_de_Madrid,_Conferencia_dada_por_el_conde_de_Morphy,_Comba,_Rico.jpg
 kartinka_spisok: 78% 50%
 kartinka_oblozhka: shir 50% 45%
+posle_uprazhneniya: In Verbisto you type forms like these yourself, and if only the accent mark is missing, it says so instead of calling the answer wrong.
+stroka: da
 ---
 # Hablo vs habló: the accent mark that changes the tense
 

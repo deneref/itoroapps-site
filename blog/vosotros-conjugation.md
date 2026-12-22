@@ -17,6 +17,8 @@ kartinka: “Étudiants de la tuna donnant une sérénade”. Gustave Doré, 187
 kartinka_url: https://commons.wikimedia.org/wiki/File:%22%C3%89tudiants_de_la_tuna_donnat_une_s%C3%A9r%C3%A9nade%22_(19314390214).jpg
 kartinka_spisok: 50% 60%
 kartinka_oblozhka: vert 50% 22%
+posle_uprazhneniya: Verbisto asks you for vosotros in the other past tenses and the future too.
+stroka: da
 ---
 # Vosotros conjugation in every tense
 
