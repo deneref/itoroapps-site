@@ -414,7 +414,8 @@ def index(posts):
     crumbs = [crumbs, blog]
     (OUT / "index.html").write_text(page("Spain Spanish blog · itoroapps", desc, url, "website", body,
         f'<meta property="og:image" content="{SITE}/blog/{posts[0]["slug"]}/og.jpg">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n' + "".join(ld(x) for x in crumbs)), encoding="utf-8")
+        '<meta name="twitter:card" content="summary_large_image">\n<script src="/app-banner.js?v=2" defer></script>\n'  # no app here: only remembers the network
+        + "".join(ld(x) for x in crumbs)), encoding="utf-8")
 
 def feed(posts, desc):
     from email.utils import format_datetime

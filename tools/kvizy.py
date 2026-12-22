@@ -123,6 +123,7 @@ bracket = lambda form, reg: mark(form, reg).replace("<mark>", "[").replace("</ma
 
 
 LASTMOD = "__LASTMOD__"
+METKA = '<script src="/app-banner.js?v=2" defer></script>\n'  # no data-app: no strip, only the network's mark on App Store links
 PUBLISHER = {"@type": "Organization", "name": "itoroapps", "url": f"{SITE}/"}
 DATES = Path(__file__).with_name("kvizy-daty.json")  # page → hash and the day its content last changed (sitemap lastmod)
 
@@ -175,7 +176,7 @@ ZARAN = r'''<script>(function(){var u=navigator.userAgent;try{if((/iPhone|iPod|i
 def page_head(title, desc, url, crumbs, node, scripts="", banner=True, og=None):
     """The <head> every page of the section shares: titles, canonical, social tags, the stylesheet, JSON-LD."""
     trail = [("Verbisto", f"{SITE}/verbisto/")] + crumbs
-    banner = '<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>\n' if banner else ""  # the practice pages have no banner: it takes 65 px from the exercise
+    banner = '<script src="/app-banner.js?v=2" data-app="6836263523" defer></script>\n' if banner else METKA  # the practice pages have no banner: it takes 65 px from the exercise
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": k + 1, "name": n, "item": u} for k, (n, u) in enumerate(trail)]}
     if node:  # what the page is, for search and AI answers; LASTMOD is filled in by main() from the page's hash
@@ -536,7 +537,7 @@ def main(args):
     today = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     def write(path, html):  # lastmod moves only when the page itself changed, so the date stays honest
         key = path.parent.relative_to(OUT.parent.parent).as_posix() + "/"
-        h = hashlib.sha256(html.encode()).hexdigest()[:16]
+        h = hashlib.sha256(html.replace(METKA, "").encode()).hexdigest()[:16]  # a service line is not a change of content
         if dates.get(key, {}).get("h") != h:
             dates[key] = {"h": h, "d": today}
         path.parent.mkdir(parents=True, exist_ok=True)

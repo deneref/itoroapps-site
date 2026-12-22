@@ -49,9 +49,16 @@
   document.body.insertBefore(bn, document.body.firstChild);
 })();
 
-// Visitors from our pins (utm_source=pinterest): every App Store link on the page, the strip above included, gets ct=pinterest,
-// so App Store Connect shows them as one campaign. Outside the strip's function: that one returns early off iPhone and once closed.
-if (/[?&]utm_source=pinterest(&|$)/.test(location.search))
+// Which network the visitor came from: a link with utm_source=threads (instagram, pinterest, x and so on) gives every App Store
+// link on the page, the strip above included, ct=threads, so App Store Connect shows each network as one campaign, for each app.
+// Kept in sessionStorage until the tab closes, so the next pages know it too; nothing is sent anywhere. Any other source: links stay
+// as they are. Outside the strip's function: that one returns early off iPhone, once closed, and on pages without data-app.
+(function () {
+  var m = /[?&]utm_source=([^&#]+)/.exec(location.search), s = m ? m[1].toLowerCase().replace(/^www\./, "").replace(/\.(com|net|app)$/, "") : "";
+  s = { twitter: "x", bsky: "bluesky" }[s] || (/^ig(_|$)/.test(s) ? "instagram" : s);  // Instagram's own mark is ig, ig_...
+  try { if (s) sessionStorage.setItem("utm-source", s); else s = sessionStorage.getItem("utm-source"); } catch (e) {}
+  if (!/^(pinterest|threads|instagram|x|bluesky|tiktok|youtube|reddit|facebook|telegram|linkedin|chatgpt)$/.test(s)) return;
   document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
-    var u = new URL(a.href); u.searchParams.set("ct", "pinterest"); a.href = u.href;
+    var u = new URL(a.href); u.searchParams.set("ct", s); a.href = u.href;
   });
+})();
