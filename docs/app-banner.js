@@ -56,6 +56,8 @@
 (function () {
   var m = /[?&]utm_source=([^&#]+)/.exec(location.search), s = m ? m[1].toLowerCase().replace(/^www\./, "").replace(/\.(com|net|app)$/, "") : "";
   s = { twitter: "x", bsky: "bluesky" }[s] || (/^ig(_|$)/.test(s) ? "instagram" : s);  // Instagram's own mark is ig, ig_...
+  // the Pinterest profile strips the mark from our link, but a click there still says where it came from (22.12.2026, on the web)
+  if (!m && /^https?:\/\/([a-z-]+\.)*(pinterest\.[a-z.]+|pin\.it)(\/|$)/.test(document.referrer)) s = "pinterest";
   try { if (s) sessionStorage.setItem("utm-source", s); else s = sessionStorage.getItem("utm-source"); } catch (e) {}
   if (!/^(pinterest|threads|instagram|x|bluesky|tiktok|youtube|reddit|facebook|telegram|linkedin|chatgpt)$/.test(s)) return;
   document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
