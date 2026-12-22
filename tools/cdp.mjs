@@ -17,6 +17,7 @@ const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `
   '--no-first-run', '--force-color-profile=srgb', 'about:blank'], { stdio: 'ignore' });
 // профиль Chrome удаляется на любом выходе: без этого каждый запуск оставлял ~15 МБ в $TMPDIR (607 папок, 8,5 ГБ к 22.11)
 process.on('exit', () => { try { ch.kill('SIGKILL') } catch { } try { rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }) } catch { } });
+for (const s of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(s, () => process.exit(1));  // 'exit' does not fire on a signal: runs cut by timeout left the profile behind
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let ws, id = 0, traceEv = [], traceDone; const wait = new Map();
