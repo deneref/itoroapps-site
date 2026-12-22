@@ -48,3 +48,10 @@
   document.head.appendChild(st);
   document.body.insertBefore(bn, document.body.firstChild);
 })();
+
+// Visitors from our pins (utm_source=pinterest): every App Store link on the page, the strip above included, gets ct=pinterest,
+// so App Store Connect shows them as one campaign. Outside the strip's function: that one returns early off iPhone and once closed.
+if (/[?&]utm_source=pinterest(&|$)/.test(location.search))
+  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+    var u = new URL(a.href); u.searchParams.set("ct", "pinterest"); a.href = u.href;
+  });
