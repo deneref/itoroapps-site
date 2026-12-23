@@ -14,6 +14,8 @@ kartinka: “La nevada”. Francisco de Goya, 1786–1787 · Museo del Prado · 
 kartinka_url: https://commons.wikimedia.org/wiki/File:La_nevada,_Francisco_de_Goya.jpg
 kartinka_spisok: 40% 50%
 kartinka_oblozhka: shir 50% 62%
+stroka: da
+blok: *Friolero* takes English a whole sentence. | Words like that are worth having around. léxito, my dictionary app, has a word-of-the-hour widget, so there’s a Spanish word on your Home Screen whenever you pick up your phone.
 ---
 # What does friolero mean?
 

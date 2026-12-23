@@ -260,6 +260,8 @@ def exercise(h, meta, slug):
     line = f'<span class="toapp">{text} <a href="/{APPS[name]["key"]}/?ct={ct(slug)}">See&nbsp;{name}&nbsp;→</a></span>'
     if '<p class="sum">' in h:      # ".steps": the last table
         return re.sub(r'<p class="sum">.*?</p>', lambda m: m[0] + f"<p>{line}</p>", h, count=1)
+    if 'class="play"' in h:         # a game with its own script: uprazhnenie.js shows the line after the last task
+        return h + f'\n<p class="posle" hidden>{line}</p>'
     new = re.sub(r'data-done="([^"]*)"', lambda m: f'data-done="{m[1]}{html.escape(" " + line)}"', h, count=1)   # ".vp": uprazhnenie.js puts it in .end
     assert new != h, f"{slug}: no place for posle_uprazhneniya"
     return new

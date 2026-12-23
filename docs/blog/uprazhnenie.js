@@ -139,3 +139,17 @@
     show();
   });
 })();
+
+// A game with its own script (.play): the line about the app goes above "Start again" and shows only while the last task is solved
+document.querySelectorAll(".posle").forEach(function (p) {
+  var play = document.querySelector(".vp .play"), next = play && play.querySelector(".nxt"), row = next;
+  if (!next) return;
+  while (row.parentNode !== play) row = row.parentNode;
+  play.insertBefore(p, row);
+  new MutationObserver(function () {
+    var end = next.textContent === "Start again" && !next.classList.contains("wait");
+    if (p.hidden !== end) return;
+    p.hidden = !end;
+    if (end) next.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }).observe(next, { childList: true, attributes: true, attributeFilter: ["class"] });
+});
