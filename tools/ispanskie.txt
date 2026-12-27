@@ -42,3 +42,4 @@ ayer|este año|=viajé|=hablo|=hable|=hablaras|=hablare|=hablan|=hablado|=hablar
 ser|estar|ir|tener|=irse|=iros|=idos|haber|=decir|dar|ver|=deber|=dejar|=pensar|=esperar|=mirar|=hacer|=poder|=querer|=saber|=creer|=sentir|=venir|=buscar|=llegar|=empezar|leer|=caer|=construir|pedir|=dormir|=repetir|=servir|=seguir|=preferir|=morir|salir|poner|=conducir|=mantener|=obtener|=detener|=contener|=sostener|=suponer|=proponer|=imponer|=componer|=producir|=reducir|=traducir|=introducir|=realizar|=satisfacer|=deshacer|=caber|=valer
 =amaos|=poneos|=fui|=fuimos|=fue|=fueron|=di|=dio|=vi|=vio|tuve|dije|=dijeron|=dijieron|=trajeron|=condujeron|=pidieron|=durmieron|=hice|=hizo|paseamos|=avisaron|=bajabas
 =trabajo|=compro|=estudio|=parte(?=, libros)|=libros|=dicen
+=Por(?= vs para)|=(?<=vs )para(?=: how)
