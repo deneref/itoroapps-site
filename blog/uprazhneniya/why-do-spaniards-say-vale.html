@@ -1,0 +1,109 @@
+<style>
+/* vale: one word in wood type that never moves; the pieces come to it. Loaded after interaktivy.css */
+.va .ask{outline:0}.body .va .vp-h{text-wrap:balance}
+.va .sheet{container-type:inline-size;padding:0 0 18px}
+.body .va .press{--f:27cqi;margin:0;height:calc(var(--f)*2.72);position:relative;font:400 var(--f)/1 var(--serif);letter-spacing:-.03em;color:var(--pa);overflow:hidden}
+.va .press span{position:absolute;left:50%;white-space:nowrap}
+.va .top{top:.72em;font-size:.29em;letter-spacing:-.01em;width:9em;margin-left:-4.5em}
+.va .mid{top:.6em;width:1.74em;margin-left:-.87em}
+.va .low{top:1.56em;width:1.74em;margin-left:-.87em}.va .low [data-p=pero]{font-size:.72em;margin-top:.1em}
+.va .press b{font-weight:400}
+.va .press i{position:absolute;top:0;font-style:normal;opacity:0;transition:transform .85s cubic-bezier(.3,0,.1,1),opacity .55s}
+.va .press .on{opacity:1;transition-delay:.12s}
+.va .top i{left:0;right:0;text-align:center;transform:translateY(-1.1em)}
+.va .l{right:100%;transform:translateX(-.5em)}.va .r{left:100%;transform:translateX(.5em)}
+.va .low i{left:0;transform:translateY(.7em)}
+.va .r[data-p=ah],.va .r[data-p=pero]{margin-left:-.09em}
+.va .press i.on{transform:none}
+.body .va .en{margin:0;padding:12px 20px 14px;min-height:1.4em;font:14px/1.4 var(--mono);color:var(--dim);text-align:center}
+.va .en span{display:inline-block;animation:sh-in .6s .2s ease both}.va .en .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* the type case: four paper sorts; the one in use leaves its place empty */
+.va .case{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 20px}
+.vp.va .case button{position:relative;height:72px;display:grid;place-items:center;background:var(--pa);color:var(--ink);font:400 30px/1 var(--serif);letter-spacing:-.02em;border:1.5px solid var(--pa);transition:background-color .45s,color .45s}
+.va .case button::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1.5px;background:var(--ink);transition:background-color .45s}
+.va .case button span{transition:translate .45s;translate:0 -4px}
+.vp.va .case button[aria-pressed=true]{background:transparent;color:color-mix(in srgb,var(--pa) 45%,transparent)}.va .case button[aria-pressed=true]::after{background:transparent}
+.va .case button[aria-pressed=true] span{translate:0 0}
+.va.done .case button{cursor:default}
+.vp.va .case button:focus-visible{outline-offset:3px}
+@media (hover:hover){.va:not(.done) .case button[aria-pressed=false]:hover span{translate:0 -9px}}
+.vp.va .nxt{margin:12px 0 6px}.vp.va .nxt.wait{visibility:hidden}
+@container (max-width:480px){.body .va .press{--f:33cqi}.va .case{gap:8px;padding:0 12px}.vp.va .case button{height:64px;font-size:23px}}
+@container (max-width:330px){.body .va .en{min-height:calc(2.8em + 26px)}.vp.va .case button{font-size:20px}.va .case{gap:6px;padding:0 8px}}
+@media (prefers-reduced-motion:reduce){.va .press i,.va .press i.on{transform:none}.va .case button span,.va .case button:hover span{transition:none;translate:0 -4px!important}}
+@media (max-width:389px){.body .va .ask{min-height:2.5em}}
+</style>
+<div class="vp sh va" id="vale">
+<p class="vp-k">One word, five jobs</p>
+<div class="play" hidden>
+<p class="ask" tabindex="-1"></p>
+<p class="vp-h">Pick a piece and make <i lang="es">vale</i> do the job.</p>
+<div class="sheet">
+<p class="press" lang="es" aria-hidden="true"><span class="top"><i data-p="ask">Mañana te lo traigo,</i><i data-p="ah">¡Ah,</i><i data-p="pero">Sí,</i></span><span class="mid"><i class="l" data-p="ask">¿</i><b>vale</b><i class="r" data-p="ask">?</i><i class="r" data-p="ah">!</i><i class="r" data-p="pero">,</i></span><span class="low"><i data-p="pero">pero…</i><i data-p="twice">vale</i></span></p>
+<p class="en" role="status"></p>
+<div class="case" role="group" aria-label="Pieces of type">
+<button type="button" data-p="ask" aria-label="Question marks"><span aria-hidden="true">¿&#8201;?</span></button>
+<button type="button" data-p="ah" lang="es"><span>¡Ah,&#8201;!</span></button>
+<button type="button" data-p="pero" lang="es"><span>pero…</span></button>
+<button type="button" data-p="twice" lang="es"><span>vale</span></button>
+</div>
+</div>
+<p class="out" role="status"></p>
+<button type="button" class="go nxt wait"></button>
+</div>
+<table class="plain">
+<thead><tr><th>You hear</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row" lang="es">Mañana te lo traigo, ¿vale?</th><td>asks for a yes</td></tr>
+<tr><th scope="row" lang="es">Sí, vale, pero…</th><td>agrees, with an objection on the way</td></tr>
+<tr><th scope="row" lang="es">¡Ah, vale!</th><td>something has just become clear</td></tr>
+<tr><th scope="row" lang="es">vale vale</th><td>agrees more strongly, or shows doubt: the voice decides</td></tr>
+</tbody></table>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("vale"), $ = function (s) { return box.querySelector(s); };
+  var ask = $(".ask"), en = $(".en"), out = $(".out"), next = $(".nxt"), sheet = $(".sheet"), keys = [].slice.call(box.querySelectorAll(".case button")), step, done;
+  var P = { // what each piece makes the word say
+    ask: ["Mañana te lo traigo, ¿vale?", "I’ll bring it to you tomorrow, OK?", "That asks for a yes."],
+    ah: ["¡Ah, vale!", "Oh, I see!", "That says something has just become clear."],
+    pero: ["Sí, vale, pero…", "Yes, OK, but…", "That’s a yes with an objection on the way."],
+    twice: ["Vale vale.", "OK, OK.", "That’s a stronger yes."]
+  };
+  var T = [
+    ["You want a yes.", "ask", "<b>With question marks it asks.</b> It’s a polite way to get a yes out of somebody."],
+    ["You agree, but not quite.", "pero", '<b>It’s only a partial yes.</b> When you hear <i lang="es">pero</i> after <i lang="es">vale</i>, wait for the rest.'],
+    ["Something just became clear.", "ah", "<b>You aren’t accepting a plan here.</b> You’re letting the other person know that you’ve got it."],
+    ["You agree, and you mean it.", "twice", "<b>Say it twice and the yes gets stronger.</b> Normally."],
+    ["Now you aren’t convinced.", "twice", "<b>Yes, the same two words.</b> On paper you can’t tell them apart. The voice does it."]
+  ];
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function see(el, block) { el.scrollIntoView({ block: block, behavior: calm.matches ? "auto" : "smooth" }); } // moves only if it is out of view
+  function peek() { // only as far as the text goes, so the task stays on screen
+    var t = document.createRange(); t.selectNodeContents(out); var r = t.getBoundingClientRect(), d = r.bottom + 16 - innerHeight;
+    if (d > 0 || (d = r.top) < 0) scrollBy({ top: d, behavior: calm.matches ? "auto" : "smooth" });
+  }
+  function show(p) {
+    [].forEach.call(box.querySelectorAll(".press [data-p]"), function (x) { x.classList.toggle("on", x.dataset.p === p); });
+    keys.forEach(function (k) { k.setAttribute("aria-pressed", k.dataset.p === p); });
+    en.innerHTML = p ? '<span class="sr" lang="es">' + P[p][0] + "</span> <span>" + P[p][1] + "</span>" : "<span>OK.</span>";
+  }
+  function pick(p) {
+    if (done) return;
+    show(p);
+    if (p !== T[step][1]) { out.innerHTML = step === 4 && p === "pero" ? "<b>That works too, but you’ve used it.</b> There’s another way, with a piece you already know." : "<b>" + P[p][2] + "</b> Try another piece."; peek(); return; }
+    done = true; box.classList.add("done"); out.innerHTML = T[step][2];
+    next.textContent = step < 4 ? "Next job" : "Start again"; next.classList.remove("wait"); see(next, "nearest");
+  }
+  function task(n, focus) {
+    step = n; done = false; box.classList.remove("done"); next.classList.add("wait"); out.textContent = ""; show("");
+    ask.textContent = T[n][0];
+    if (focus) { ask.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) see(box, "start"); }
+  }
+  keys.forEach(function (k) { k.onclick = function () { pick(k.dataset.p); }; });
+  next.onclick = function () { task((step + 1) % 5, true); };
+  var tapped = -999, hit; // a quick second tap is the same tap, not the next action; two different pieces are two taps
+  box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (e.timeStamp - tapped < 350 && (b === hit || b === next || hit === next)) { e.stopPropagation(); e.preventDefault(); } else { tapped = e.timeStamp; hit = b; } }, true);
+  $(".plain").hidden = true; $(".play").hidden = false; task(0);
+})();
+</script>
