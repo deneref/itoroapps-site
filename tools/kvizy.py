@@ -239,6 +239,16 @@ def app_box(vid, v, where):
             '<img class="fr" src="/verbisto/img/ramka-iphone17-mist-blue.webp" alt="" loading="lazy" width="675" height="1380"></div></section>\n')
 
 
+# the lists' own block: one line and the link with the icon (as in the blog's blocks), no phone, so the verbs stay close. The style is here, not in verbs.css: a change there redraws every verb page
+LIST_CSS = ('<style>.vapp{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:28px;padding-top:22px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}'
+            '.vapp p{flex:1 1 15em;max-width:30em;margin:0;font-size:16px;line-height:1.45}.vapp a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}.vapp img{width:36px;height:36px}</style>\n')
+
+
+def list_app(where):
+    return (f'<aside class="vapp" aria-label="Verbisto"><p>Verbisto, my iPhone app for Spain Spanish, brings back the forms you get wrong until they stick.</p>'
+            f'<a href="{store("list", where)}"><img src="/img/verbisto-icon.webp" alt="" width="36" height="36"><span class="lnk">Get Verbisto on the App Store&nbsp;→</span></a></aside>')
+
+
 def reads(vid, v):
     """Blog articles that answer this verb's questions; an article appears here once it is published."""
     def odd(tid):
@@ -499,13 +509,13 @@ def index(verbs, made, kind):
     body = (bar(base, pole=False) + '<main><div class="svet" id="svet1" aria-hidden="true"></div><script>window.SvetStart&&SvetStart()</script>'
             f'<div class="lh w"><h1>{title}</h1>\n<p class="dek">{dek}</p>\n'
             + poisk(base, "poisk big", ph, ' data-ph="Verb: ir, tener, to go" data-ph-short="Verb"' if quiz else "")
-            + f'<a class="lupa pole" href="{base}" aria-label="Find a verb or form">{LUPA}<span>{ph}</span></a>\n<p class="try">Try:{tryl}</p></div>\n'
+            + f'<a class="lupa pole" href="{base}" aria-label="Find a verb or form">{LUPA}<span>{ph}</span></a>\n<p class="try">Try:{tryl}</p>\n{list_app("quiz" if quiz else "conj")}</div>\n'
             f'<div class="vl w">{groups}</div>{tail}</main>\n<footer class="w"><nav class="trail" aria-label="Breadcrumb">{crumb}</nav>{site_foot()}</footer>\n'
             f'<script src="{asset("/verbisto/conjugation/verbs.js")}" defer></script>\n')
     return (page_head(f"{title}, vosotros included", dek, url, [(title, url)],
                       {"@type": "CollectionPage", "name": title, "description": dek, "mainEntity": {"@type": "ItemList", "numberOfItems": len(made),
                        "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": m, "url": f"{SITE}{base}{quote(m)}/"} for k, m in enumerate(made)]}},
-                      ('<script>document.documentElement.dataset.t="pret"</script>\n' if quiz else "") + ZARAN.replace("{SVETJS}", asset("/verbisto/conjugation/svet.js")))
+                      ('<script>document.documentElement.dataset.t="pret"</script>\n' if quiz else "") + ZARAN.replace("{SVETJS}", asset("/verbisto/conjugation/svet.js")) + LIST_CSS)
             + f'<body class="lst">\n{body}</body>\n</html>\n')
 
 
