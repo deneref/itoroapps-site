@@ -64,8 +64,9 @@ APPS = {
                    top="léxito, my Spain Spanish dictionary for iPhone, tells you what a word means and whether it’s slang, rude or old-fashioned.", k="Look it up"),
 }
 
-def ct(slug):       # Apple takes a campaign token of 40 characters at most
-    return f"blog-{slug}"[:40]
+def ct(slug):       # Apple takes a campaign token of 30 characters at most (App Store Connect Help, 27.12.2026); a longer one is cut at a word
+    t = f"blog-{slug}"
+    return t if len(t) <= 30 else t[:31].rsplit("-", 1)[0]
 
 def store(name, slug):
     a = APPS[name]

@@ -16,8 +16,10 @@
   if (!a) return;
   var key = "appbanner-" + id;
   try { if (localStorage.getItem(key)) return; } catch (e) {}
-  var ct = "site-banner" + location.pathname.replace(/\/+$/, "").replace(/[^a-z0-9]+/gi, "-");
-  var href = "https://apps.apple.com/app/apple-store/id" + id + "?pt=129550662&ct=" + ct.slice(0, 40) + "&mt=8";
+  // Apple takes 30 characters at most: the common part of long addresses is shortened, the rest is cut at a word
+  var ct = "site-banner" + location.pathname.replace(/\/+$/, "").replace(/^\/verbisto\/conjugation(?=\/|$)/, "/conj").replace(/^\/blog\/(?=.)/, "/").replace(/[^a-z0-9]+/gi, "-");
+  if (ct.length > 30) ct = ct.slice(0, 31).replace(/-[^-]*$/, "");
+  var href = "https://apps.apple.com/app/apple-store/id" + id + "?pt=129550662&ct=" + ct + "&mt=8";
   var st = document.createElement("style");
   st.textContent =
     ".appbn{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 8px;background:var(--appbn-bg);color:var(--appbn-fg);" +
