@@ -1,0 +1,122 @@
+<style>
+/* te quiero: a sheet torn along perforations, four lines, three rubber stamps. Loaded after interaktivy.css */
+.tq .ask{outline:0}
+.tq .sheet{container-type:inline-size}
+.body .tq .rows{margin:0;padding:0;list-style:none}
+.body .tq .rows li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;column-gap:16px;align-items:center;margin:0;padding:10px 20px;border:0;min-height:114px;transition:opacity .8s}
+.vp.tq li > *{grid-column:1}
+/* the perforation */
+.tq .rows li::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:6px;background:radial-gradient(circle,var(--pa) 2.1px,transparent 2.6px) 0 0/12px 6px}
+.body .tq .rows li:not(.now,.done){opacity:.5}
+.tq .who{align-self:end;font:13px/1.3 var(--mono);color:var(--dim);grid-row:1}
+.tq .tx{grid-row:2;align-self:start;display:grid;margin-top:5px;font:400 27px/1.22 var(--serif);color:var(--pa);text-wrap:balance}
+.tq .tx > *{grid-area:1/1}
+.tq .es{font-style:italic;animation:sh-in 1s .75s ease both}
+.tq .en{transition:opacity .6s .55s}.tq .done .en{opacity:0}
+.vp.tq .tx u{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.vp.tq li > .spot{grid-column:2;grid-row:1/3;position:relative;width:92px;height:92px}
+.tq .spot::before{content:"";position:absolute;inset:14px;border:1.5px dashed var(--pa);opacity:.55;transition:opacity .5s .5s}
+.tq .done .spot::before,.tq .spot:has(.print:not(.dry))::before{opacity:0}
+.tq .print{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity 1.4s}.tq .print.dry{opacity:0}
+.tq svg{display:block;width:100%;overflow:visible}.tq svg text{font-family:var(--serif)}
+.tq .dock{display:grid;grid-template-columns:repeat(3,116px);justify-content:center;gap:24px;padding:20px 12px 20px}
+.vp.tq .dock button{border-radius:50%;transition:translate .35s,opacity .8s}
+@media (hover:hover){.tq:not(.end) .dock button:hover{translate:0 -5px}}
+.tq.end .dock button{opacity:.4;cursor:default}
+.vp.tq .nxt{margin:12px 0 6px}.vp.tq .nxt.wait{visibility:hidden}
+@container (max-width:480px){.body .tq .rows li{grid-template-columns:minmax(0,1fr) 76px;column-gap:10px;padding:6px 12px 6px 16px;min-height:90px}.tq .tx{font-size:21.5px}.vp.tq li > .spot{width:76px;height:76px}.tq .dock{grid-template-columns:repeat(3,92px);gap:14px;padding:12px 8px}}
+@container (max-width:330px){.body .tq .rows li{padding-left:12px;min-height:84px;grid-template-columns:minmax(0,1fr) 68px}.vp.tq li > .spot{width:68px;height:68px}.tq .tx{font-size:18px;margin-top:3px}.tq .dock{grid-template-columns:repeat(3,76px);gap:12px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.tq .es{animation-delay:0s}.vp.tq .dock button{transition:none}}
+.vp.tq tbody th{width:50%}
+/* the Spanish keeps its place from the start, so a line never changes height */
+.vp.sh.tq .es[hidden]{display:block!important;visibility:hidden}
+</style>
+<div class="vp sh tq" id="tequiero">
+<p class="vp-k">Three stamps</p>
+<div class="play" hidden>
+<p class="ask" tabindex="-1">English has one <i>love</i>. Which stamp does each line need?</p>
+<p class="vp-h">Four lines, three stamps. We’re in Spain.</p>
+<div class="sheet">
+<ol class="rows"></ol>
+<div class="dock" role="group" aria-label="Stamps"></div>
+</div>
+<p class="out" role="status"></p>
+<button type="button" class="go nxt wait">Start again</button>
+</div>
+<table class="plain">
+<thead><tr><th>English</th><th>Spain</th></tr></thead>
+<tbody>
+<tr><th scope="row">I love you so much, Mom.</th><td lang="es">Te quiero mucho, mamá.</td></tr>
+<tr><th scope="row">I love pizza.</th><td lang="es">Me encanta la pizza.</td></tr>
+<tr><th scope="row">Juan loves her, but he hasn’t told her.</th><td lang="es">Juan la quiere, pero no se lo ha dicho.</td></tr>
+<tr><th scope="row">I love you, Lucía. You’re the love of my life. (a wedding vow)</th><td lang="es">Te amo, Lucía. Eres el amor de mi vida.</td></tr>
+</tbody></table>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("tequiero"), $ = function (s) { return box.querySelector(s); };
+  var rows = $(".rows"), dock = $(".dock"), out = $(".out"), next = $(".nxt"), calm = matchMedia("(prefers-reduced-motion: reduce)"), step, timer, wait, busy = 0;
+  var T = [
+    { who: "To your mother", en: "I <u>love</u> you so much, Mom.", es: "<u>Te quiero</u> mucho, mamá.", v: "querer",
+      no: { encantar: "That’s for things and activities.", amar: "In Spain that’s a lot more intense. Keep it for another line." },
+      win: '<b>That’s the everyday one.</b> In Spain you say <i lang="es">te quiero</i> to your mother, your partner or a close friend.' },
+    { who: "About food", en: "I <u>love</u> pizza.", es: "<u>Me encanta</u> la pizza.", v: "encantar",
+      no: { querer: 'With pizza, <i lang="es">querer</i> means you want it. You’ve just ordered one.', amar: "That works with bigger things. The dictionary’s example is nature." },
+      win: '<b>For things and activities it’s <i lang="es">encantar</i>.</b> The other two don’t fit here.' },
+    { who: "About Juan", en: "Juan <u>loves</u> her, but he hasn’t told her.", es: "Juan <u>la quiere</u>, pero no se lo ha dicho.", v: "querer",
+      no: { encantar: "That’s for things and activities.", amar: "That’s a lot more intense. Juan hasn’t found the courage yet." },
+      win: '<b>It’s love, and the verb is <i lang="es">querer</i> again.</b> A person as the object is enough: nobody hears a request in it.' },
+    { who: "A wedding vow", en: "I <u>love</u> you, Lucía. You’re the love of my life.", es: "<u>Te amo</u>, Lucía. Eres el amor de mi vida.", v: "amar",
+      no: { querer: '<b>Nothing wrong with it,</b> but wedding vows are where <i lang="es">te amo</i> does get used.', encantar: "That’s for things and activities." },
+      win: '<b>This is where <i lang="es">te amo</i> fits.</b> You needed <i lang="es">querer</i> twice and <i lang="es">amar</i> once. In Spain <i lang="es">te amo</i> is the rare one, even between partners.' }
+  ];
+  // three rubber stamps, three shapes; f = paper face with the letters cut out, otherwise only the lines
+  var SHAPE = {
+    querer: function (k) { return '<circle cx="50" cy="50" r="' + (46 - k) + '"/>'; },
+    encantar: function (k) { return '<rect x="' + (3 + k) + '" y="' + (19 + k) + '" width="' + (94 - 2 * k) + '" height="' + (62 - 2 * k) + '" rx="' + (k ? 3 : 6) + '"/>'; },
+    amar: function (k) { return '<path transform="translate(50 50) scale(' + (1 - k / 47) + ')" d="M-20 -47H20L47 -20V20L20 47H-20L-47 20V-20Z"/>'; }
+  };
+  function art(v, f) {
+    var c = f ? "#A61E22" : "#f1ece2", s = "", i, y = [30, 34.5, 65.5, 70];
+    for (i = 0; i < 4; i++) { var w = v === "encantar" ? 38 : 26 + (i % 3 ? 4 : 0); s += '<path d="M' + (50 - w) + " " + y[i] + "q" + w / 6 + " -3 " + w / 3 + " 0t" + w / 3 + " 0 " + w / 3 + " 0 " + w / 3 + " 0 " + w / 3 + " 0 " + w / 3 + ' 0" stroke-width="1.3"/>'; }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="' + (f ? "#f1ece2" : "none") + '" stroke="' + (f ? "none" : c) + '" stroke-width="3">' + SHAPE[v](0) + '</g><g fill="none" stroke="' + c + '" stroke-width="1.3">' + SHAPE[v](5) + s + '</g><text x="50" y="56" text-anchor="middle" fill="' + c + '" font-size="' + (v === "encantar" ? 19.5 : 21) + '" font-style="italic">' + v + "</text></svg>";
+  }
+  T.forEach(function (t) { rows.insertAdjacentHTML("beforeend", '<li><span class="who">' + t.who + '</span><span class="tx"><span class="en">' + t.en + '</span><span class="es" lang="es" hidden>' + t.es + '</span></span><span class="spot"></span></li>'); });
+  Object.keys(SHAPE).forEach(function (v) {
+    var b = document.createElement("button"); b.type = "button"; b.lang = "es"; b.setAttribute("aria-label", v); b.innerHTML = art(v, true); b.onclick = function () { press(b, v); }; dock.append(b);
+  });
+  function see(el, block) { el.scrollIntoView({ block: block, behavior: calm.matches ? "auto" : "smooth" }); } // moves only if it is out of view
+  function follow(li, last) { // the stamped line and its answer on one screen; if they don't fit, let the stamp land first
+    clearTimeout(wait); var t = document.createRange(); t.selectNodeContents(out);
+    function need() { var A = li.getBoundingClientRect().top - 8, B = (last || t).getBoundingClientRect().bottom + 20 - innerHeight; return [B > 0 ? B : A < 0 ? Math.max(A, B) : 0, A]; }
+    var n = need(); wait = setTimeout(function () { var d = need()[0]; if (d) scrollBy({ top: d, behavior: calm.matches ? "auto" : "smooth" }); }, n[0] > Math.max(n[1], 0) ? 1700 : 0);
+  }
+  function press(b, v) { // the stamp travels from the dock, comes down on the line and leaves its print
+    if (step > 3 || performance.now() < busy) return; // one stamp in the air at a time
+    busy = performance.now() + (calm.matches ? 400 : 760);
+    var t = T[step], li = rows.children[step], spot = li.lastChild, ok = v === t.v, tilt = [-8, 5, -4, 9][step], p = document.createElement("span");
+    clearTimeout(timer); [].forEach.call(spot.querySelectorAll(".print:not(.kept)"), function (x) { x.remove(); });
+    p.className = "print" + (ok ? " kept" : ""); p.innerHTML = art(v, false); spot.append(p);
+    var B = b.getBoundingClientRect(), S = spot.getBoundingClientRect(), dx = B.left + B.width / 2 - S.left - S.width / 2, dy = B.top + B.height / 2 - S.top - S.height / 2, k = B.width / S.width, end = "rotate(" + tilt + "deg)";
+    if (calm.matches) p.animate([{ opacity: 0 }, { opacity: 1 }], 400);
+    else p.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(" + k + ")", opacity: .9 }, { transform: "translate(0,-6px) scale(1.32) " + end, opacity: 1, offset: .72, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: end, opacity: 1 }], { duration: 760, easing: "cubic-bezier(.4,0,.2,1)" });
+    p.style.transform = end;
+    out.innerHTML = ok ? t.win : (step === 3 && v === "querer" ? "" : "<b>Not on this line.</b> ") + t.no[v];
+    if (!ok) { follow(li); timer = setTimeout(function () { p.classList.add("dry"); }, 1500); return; }
+    li.classList.add("done"); li.classList.remove("now"); li.querySelector(".es").hidden = false; li.querySelector(".en").setAttribute("aria-hidden", "true");
+    step++;
+    if (step < 4) rows.children[step].classList.add("now"); else { next.classList.remove("wait"); box.classList.add("end"); }
+    follow(li, step > 3 && next);
+  }
+  function start(focus) {
+    step = 0; clearTimeout(timer); clearTimeout(wait); next.classList.add("wait"); box.classList.remove("end"); out.textContent = "";
+    [].forEach.call(rows.children, function (li, i) { li.className = i ? "" : "now"; li.lastChild.textContent = ""; li.querySelector(".es").hidden = true; li.querySelector(".en").removeAttribute("aria-hidden"); });
+    if (focus) { $(".ask").focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 0) see(box, "start"); }
+  }
+  dock.onkeydown = function (e) { if (e.repeat) e.preventDefault(); }; // a key held down is one press
+  next.onclick = function () { start(true); };
+  var tapped = -999; // a quick second tap is the same tap, not the next action
+  box.addEventListener("click", function (e) { if (e.timeStamp - tapped < 350) { e.stopPropagation(); e.preventDefault(); } else tapped = e.timeStamp; }, true);
+  $(".plain").hidden = true; $(".play").hidden = false; start();
+})();
+</script>
